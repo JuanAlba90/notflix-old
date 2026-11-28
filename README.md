@@ -26,13 +26,17 @@ Notflix is a fan-made presentation layer for Nuvio. It keeps everything Nuvio do
 > [!IMPORTANT]
 > Notflix hosts, indexes and distributes **no content**. It only shows what the addons and services you set up return. It is an independent fan project, **not affiliated with any streaming service**, and not an official Nuvio release.
 
-## What's new in 1.0.5
+## What's new in 1.0.6
 
-- **Like / Not interested** on title pages, so *For You* learns what each profile likes.
-- **Theme colour** (red, blue, green, purple, orange or pink), and on TV an **interface size** setting from 60% to 130%.
-- **Episode ratings for almost every show**, with SeriesGraph and TMDB as fallbacks when IMDb has none.
-- **Trap videos skipped**: placeholder videos and uncached links are skipped automatically, and episodes start faster.
-- **Subtitle style stays per device**, hideable Top 10 rows, add-on renaming and reorganized settings.
+> [!WARNING]
+> On TV with 1.0.5? That build can't check for updates. Install 1.0.6 once manually with Downloader (codes [below](#install)); it installs over your app and you keep everything.
+
+- **Plex Media Server**: sign in with a code at plex.tv/link, then pick your server and Plex Home user.
+- **Custom poster source** (BetterPoster, RPDB…), synced between TV and phone, and you can hide the *My list* and *For you* rows.
+- **Parental guide almost always**: when IMDb has none, the age rating is shown.
+- **Instant next episode**: its sources are preloaded two minutes before the end.
+- **TV:** Trakt, TMDB and Simkl and in-app updates work again, trap videos are skipped faster, the next-episode card follows credits chapters, new torrent engine with a memory-only cache, mark a whole series as watched.
+- **Phone:** subtitles show their real name and format, separate ASS/SSA style, optional audio-based subtitle sync.
 
 1.0 brought the Android phone app and took the TV app out of beta. Full list in the [release notes](https://github.com/DaoeZ/notflix/releases/latest).
 

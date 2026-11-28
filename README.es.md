@@ -26,13 +26,17 @@ Notflix es una capa visual hecha por fans para Nuvio. Conserva todo lo que hace 
 > [!IMPORTANT]
 > Notflix **no aloja, indexa ni distribuye contenido**. Solo muestra lo que devuelven los complementos y servicios que configures. Es un proyecto independiente de fans, **sin relación con ningún servicio de streaming**, y no es una versión oficial de Nuvio.
 
-## Novedades de la 1.0.5
+## Novedades de la 1.0.6
 
-- **Me gusta / No me interesa** en las fichas, para que «Para ti» aprenda lo que le gusta a cada perfil.
-- **Color del tema** (rojo, azul, verde, morado, naranja o rosa) y, en la tele, **tamaño de la interfaz** del 60 % al 130 %.
-- **Notas de episodios en casi todas las series**, con SeriesGraph y TMDB como respaldo cuando IMDb no las tiene.
-- **Adiós a los vídeos trampa**: los vídeos de relleno y los enlaces sin caché se saltan solos, y los episodios arrancan antes.
-- **Subtítulos con su propio estilo en cada dispositivo**, filas Top 10 que se pueden ocultar, complementos que se pueden renombrar y Ajustes reorganizados.
+> [!WARNING]
+> ¿Tienes la 1.0.5 en la tele? Esa versión no puede buscar actualizaciones. Instala la 1.0.6 una vez a mano con Downloader (códigos [más abajo](#instalación)); se instala encima y no pierdes nada.
+
+- **Plex Media Server**: inicia sesión con un código en plex.tv/link y elige tu servidor y tu usuario de Plex Home.
+- **Fuente de pósters propia** (BetterPoster, RPDB…), sincronizada entre tele y móvil, y puedes ocultar las filas «Mi lista» y «Para ti».
+- **Guía parental casi siempre**: si IMDb no la tiene, sale la calificación por edad.
+- **Siguiente episodio al instante**: sus fuentes se precargan dos minutos antes del final.
+- **Tele:** vuelven a funcionar Trakt, TMDB, Simkl y las actualizaciones desde la app; los vídeos trampa se saltan antes, la tarjeta de siguiente episodio sigue los capítulos de créditos, motor de torrents nuevo con caché solo en memoria y puedes marcar una serie entera como vista.
+- **Móvil:** subtítulos con su nombre y formato reales, estilo propio para ASS/SSA y sincronización opcional de subtítulos por audio.
 
 La 1.0 trajo la app para móviles Android y sacó de beta la de la tele. Lista completa en las [notas de la versión](https://github.com/DaoeZ/notflix/releases/latest).
 
