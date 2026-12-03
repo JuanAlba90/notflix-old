@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Nyheder i denne version</string>
     <string name="notflix_whats_new_about_subtitle">Se ændringerne i version %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Temafarvevælger med tonet mørk baggrund og brugerdefineret TV-brugerfladestørrelse (60 %–130 %) i Udseende.</item>
-        <item>«Synes godt om» og «Ikke noget for mig» på detaljer og banner for bedre anbefalinger pr. profil.</item>
-        <item>Episodebedømmelser bruger nu SeriesGraph og TMDB som reserve, så næsten alle serier viser bedømmelser.</item>
-        <item>Automatisk overspring af falske eller ikke-cachede streams (op til 10 forsøg) og hurtigere autoafspilning af episoder.</item>
-        <item>Omdøb tilføjelser, vis/skjul Top 10-rækker og vælg mellem Notflix- eller systemtastatur i Søg.</item>
-        <item>Bedre lokaliserede plakater og stabilitetsrettelser.</item>
+        <item>Ny gruppe-"Match" i sidemenuen: scan QR-koden fra jeres telefoner, swipe, og find sammen ud af, hvad I skal se.</item>
+        <item>Understøttelse af Plex Media Server, marker en hel serie som set, og torrent-cache kun i hukommelsen.</item>
+        <item>Forbedrede undertekster (ASS, PGS, VOBSUB, DVB, separat ASS/SSA-stil og valgfri lydsynk) samt hjælpeskærm uden tilføjelser.</item>
+        <item>Mere flydende Start og smartere "Til dig": hakfri banner, smart forudindlæsning af plakater og anbefalinger ud fra Min liste.</item>
+        <item>Valgfri "Kun afspil"-tilstand i Indstillinger til øjeblikkelig afspilning ved klik (hold inde for detaljer).</item>
+        <item>Stærkere børneprofiler: aldersfilteret gælder nu også for anbefalinger under "Lignende".</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-nøgle</string>
     <string name="notflix_tmdb_attribution">Dette produkt bruger TMDB API, men er ikke godkendt eller certificeret af TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Ingen af dine tilføjelser leverer videoer</string>
 </resources>

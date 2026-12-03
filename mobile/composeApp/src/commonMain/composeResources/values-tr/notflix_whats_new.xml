@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Sürüm %1$s</string>
     <string name="notflix_tv_whats_new_ack">Anladım</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: plex.tv/link adresinde bir kodla giriş yapın.</item>
-        <item>Özel posterler (BetterPoster, RPDB…) TV ile telefon arasında eşitlenir, “Listem” ve “Sana özel” satırlarını gizleyebilirsin.</item>
-        <item>Altyazılar gerçek adını ve biçimini gösteriyor; ASS/SSA için ayrı stil ve isteğe bağlı sese göre eşitleme var.</item>
-        <item>Neredeyse her zaman ebeveyn rehberi var, sonraki bölüm de hemen başlaması için önceden yükleniyor.</item>
+        <item>Yeni Fragmanlar sekmesi: popüler yapımların tam ekran fragmanları arasında kaydırın. Ayarlar › Ana Sayfa’dan kapatabilirsiniz.</item>
+        <item>Bölüm sonunda yeni "Sonraki bölüm" kartı ("Jeneriği izle" ve 5 sn geri sayım); izlendi işaretlemek içeriği "İzlemeye Devam Et"ten kaldırır.</item>
+        <item>Plex Media Server desteği, biçim rozetli gerçek altyazı adları (ASS, PGS, VOBSUB, DVB) ve eklenti yokken yardım ekranı.</item>
+        <item>Daha hızlı Ana Sayfa ve daha akıllı "Senin İçin": düzeltilen banner (boş Debrid klasörleri olmadan 6 gerçek başlık), tam boyutlu poster ön yükleme ve Listem’den öneriler.</item>
+        <item>İsteğe bağlı "Yalnızca Oynat" modu ve yerel JSON tercih dışa/içe aktarımı (eklenti veya özel anahtar içermez).</item>
+        <item>Daha güvenli çocuk profilleri (bitiş önerilerinde yaş filtresi) ve oturumu kapatınca uygulama dili artık sıfırlanmıyor.</item>
     </string-array>
 </resources>

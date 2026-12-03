@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Verzió: %1$s</string>
     <string name="notflix_tv_whats_new_ack">Értem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: jelentkezz be egy kóddal a plex.tv/link oldalon.</item>
-        <item>Egyéni poszterek (BetterPoster, RPDB…) szinkronban a tévé és a telefon között, és elrejtheted a „Saját lista” és a „Neked” sort.</item>
-        <item>A feliratok a valódi nevüket és formátumukat mutatják, külön ASS/SSA stílussal és választható hang alapú szinkronnal.</item>
-        <item>Szülői útmutató szinte mindig, és a következő rész előre betöltődik, így azonnal indul.</item>
+        <item>Új Előzetesek lap: görgess a népszerű címek teljes képernyős előzetesei között. Kikapcsolható a Beállítások › Kezdőlap menüben.</item>
+        <item>Új „Következő epizód” kártya a rész végén („Stáblista megtekintése” és 5 mp visszaszámlálás), és a megtekintettnek jelölés eltávolítja a címet a Folytatásból.</item>
+        <item>Plex Media Server támogatás, valódi feliratnevek formátumjelvényel (ASS, PGS, VOBSUB, DVB) és súgóképernyő bővítmények nélkül.</item>
+        <item>Gyorsabb Kezdőlap és okosabb „Neked”: javított banner (akár 6 valódi cím üres Debrid mappák nélkül), pontos poszter-előbetöltés és ajánlások a Saját listából is.</item>
+        <item>Opcionális „Csak lejátszás” mód és helyi JSON beállítás-export/import (bővítmények és privát kulcsok nélkül).</item>
+        <item>Erősebb gyerekprofilok (korhatárszűrő a lejátszás végi ajánlásokon) és kijelentkezéskor már nem áll vissza az app nyelve.</item>
     </string-array>
 </resources>

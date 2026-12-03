@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Verzija %1$s</string>
     <string name="notflix_tv_whats_new_ack">Razumijem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: prijavite se kodom na plex.tv/link.</item>
-        <item>Vlastiti posteri (BetterPoster, RPDB…) sinkronizirani između televizora i mobitela, a retke „Moj popis” i „Za tebe” možete sakriti.</item>
-        <item>Titlovi prikazuju svoje pravo ime i format, s posebnim stilom za ASS/SSA i neobaveznom sinkronizacijom prema zvuku.</item>
-        <item>Roditeljski vodič gotovo uvijek, a sljedeća epizoda se unaprijed učitava da krene odmah.</item>
+        <item>Nova kartica Najave: povlačite najave popularnih naslova preko cijelog zaslona. Možete je isključiti u Postavke › Početak.</item>
+        <item>Nova kartica "Sljedeća epizoda" na kraju epizode ("Gledaj odjavnu špicu" i odbrojavanje 5 s), a označavanje kao pogledano uklanja naslov iz "Nastavi gledati".</item>
+        <item>Podrška za Plex Media Server, stvarni nazivi titlova s oznakama formata (ASS, PGS, VOBSUB, DVB) i zaslon pomoći bez dodataka.</item>
+        <item>Brži Početak i pametnije "Za tebe": popravljen baner (do 6 stvarnih naslova bez praznih Debrid mapa), precizno predučitavanje postera i preporuke iz Moje liste.</item>
+        <item>Opcionalni način "Samo reprodukcija" i lokalni JSON izvoz/uvoz postavki (bez dodataka i privatnih ključeva).</item>
+        <item>Jači dječji profili (dobni filtar na završnim preporukama) i jezik aplikacije se više ne poništava pri odjavi.</item>
     </string-array>
 </resources>

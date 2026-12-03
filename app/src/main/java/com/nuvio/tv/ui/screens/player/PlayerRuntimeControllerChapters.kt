@@ -65,7 +65,9 @@ internal fun PlayerRuntimeController.loadExoChapters() {
     val url = currentStreamUrl
     val headers = currentHeaders
     exoChapterLoadJob = scope.launch {
-        if (!playerSettingsDataStore.playerSettings.first().exoChaptersEnabled) return@launch
+        // Episodes always read them: a "Credits" chapter times the next-episode card (promoter, 28-11).
+        val isEpisode = currentSeason != null && currentEpisode != null
+        if (!isEpisode && !playerSettingsDataStore.playerSettings.first().exoChaptersEnabled) return@launch
         val chapters = MatroskaChapterLoader.load(url, headers)
         if (chapters.isEmpty() || isUsingMpvEngine() || currentStreamUrl != url) return@launch
         _uiState.update { it.copy(chapters = chapters) }

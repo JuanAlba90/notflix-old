@@ -193,13 +193,14 @@
     <string name="notflix_whats_new_about_title">What\'s new in this version</string>
     <string name="notflix_whats_new_about_subtitle">See the changes in version %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Theme colour selector with tinted dark background and customizable TV interface size (60%–130%) in Appearance.</item>
-        <item>Like / Not for me buttons on details and banner to refine your recommendations per profile.</item>
-        <item>Episode ratings now fall back to SeriesGraph and TMDB so almost every show displays ratings.</item>
-        <item>Automatic skip of placeholder or uncached streams (up to 10 attempts) and faster episode autoplay.</item>
-        <item>Rename add-ons in Add-on Manager, toggle Top 10 rows, and choose between the Notflix or system search keyboard.</item>
-        <item>Improved localized posters (prefers titled artwork over textless covers) and stability fixes.</item>
+        <item>New group "Match" in the sidebar: scan the QR code from your phones, swipe, and find what to watch together.</item>
+        <item>Plex Media Server support, mark an entire series as watched, and memory-only torrent cache option.</item>
+        <item>Improved subtitles (ASS, PGS, VOBSUB, DVB, separate ASS/SSA style, and optional audio sync) plus a help screen when no add-ons are installed.</item>
+        <item>Smoother Home and smarter "For You": stutter-free banner, smart poster preloading, and recommendations that also use your My List.</item>
+        <item>Optional Direct Play (Play only) mode in Settings to start playback on click (long-press to open details).</item>
+        <item>Stronger kids profiles: age filter now also applies to "Similar" recommendations.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix key</string>
     <string name="notflix_tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+    <string name="notflix_no_stream_addons_title">None of your add-ons provides videos</string>
 </resources>

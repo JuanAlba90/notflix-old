@@ -3449,4 +3449,16 @@
     <string name="notflix_billboard_play_description">הפעל %1$s</string>
     <string name="notflix_billboard_info_description">מידע נוסף: %1$s</string>
     <string name="notflix_billboard_select">בחר כותרת %1$d מתוך %2$d</string>
+    <string name="settings_p2p_cache_memory_only">זיכרון בלבד</string>
+    <string name="settings_p2p_cache_memory_only_description">נתוני הטורנט נשארים ב-RAM ואף פעם לא נכתבים לאחסון. חזרה אחורה מורידה אותם שוב.</string>
+    <string name="subtitle_style_customize_ass">התאמה אישית של סגנון ASS/SSA</string>
+    <string name="autosync_status_title">מצב סנכרון אוטומטי</string>
+    <string name="autosync_status_synced">מסונכרן</string>
+    <string name="autosync_status_not_needed">לא נדרש</string>
+    <string name="autosync_status_in_progress">בתהליך</string>
+    <string name="autosync_status_no_fit">ייתכן שלא מתאים</string>
+    <string name="autosync_status_no_reference">אין כתוביות מוטמעות</string>
+    <string name="autosync_status_failed">נכשל</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

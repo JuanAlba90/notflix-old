@@ -26,17 +26,14 @@ Notflix es una capa visual hecha por fans para Nuvio. Conserva todo lo que hace 
 > [!IMPORTANT]
 > Notflix **no aloja, indexa ni distribuye contenido**. Solo muestra lo que devuelven los complementos y servicios que configures. Es un proyecto independiente de fans, **sin relación con ningún servicio de streaming**, y no es una versión oficial de Nuvio.
 
-## Novedades de la 1.0.6
+## Novedades de la 1.0.7
 
-> [!WARNING]
-> ¿Tienes la 1.0.5 en la tele? Esa versión no puede buscar actualizaciones. Instala la 1.0.6 una vez a mano con Downloader (códigos [más abajo](#instalación)); se instala encima y no pierdes nada.
-
-- **Plex Media Server**: inicia sesión con un código en plex.tv/link y elige tu servidor y tu usuario de Plex Home.
-- **Fuente de pósters propia** (BetterPoster, RPDB…), sincronizada entre tele y móvil, y puedes ocultar las filas «Mi lista» y «Para ti».
-- **Guía parental casi siempre**: si IMDb no la tiene, sale la calificación por edad.
-- **Siguiente episodio al instante**: sus fuentes se precargan dos minutos antes del final.
-- **Tele:** vuelven a funcionar Trakt, TMDB, Simkl y las actualizaciones desde la app; los vídeos trampa se saltan antes, la tarjeta de siguiente episodio sigue los capítulos de créditos, motor de torrents nuevo con caché solo en memoria y puedes marcar una serie entera como vista.
-- **Móvil:** subtítulos con su nombre y formato reales, estilo propio para ASS/SSA y sincronización opcional de subtítulos por audio.
+- **Inicio más rápido y fluido:** precarga inteligente de pósters por tamaño, banner sin tirones, menor uso de memoria y arranque más ágil.
+- **Modo «Solo Play»** (opcional): un clic o toque y empieza a reproducir al instante (mantén pulsado para abrir la ficha).
+- **«Para ti» y perfiles infantiles mejorados:** las recomendaciones ahora también tienen en cuenta tu *Mi lista*, y el filtro por edad se aplica en *Similares* y recomendaciones al terminar.
+- **Pantalla de ayuda sin complementos:** explica qué falta con un botón directo a Complementos.
+- **Tele:** nuevo **Match en grupo** en el menú lateral (escanea el código QR desde los móviles en la misma Wi-Fi, deslizad y ved qué ver juntos), además de etiquetas de formato en subtítulos (ASS, PGS, VOBSUB, DVB), estilo propio para ASS/SSA y sincronización por audio opcional.
+- **Móvil:** nueva pestaña vertical **Tráileres** a pantalla completa (desactivable en Ajustes › Inicio), nueva tarjeta de **Siguiente episodio** con cuenta atrás de 5 s, banner principal corregido (ignora carpetas Debrid vacías y completa hasta 6 títulos reales), exportación/importación local de preferencias en JSON (sin complementos ni claves) y el idioma ya no se reinicia al cerrar sesión.
 
 La 1.0 trajo la app para móviles Android y sacó de beta la de la tele. Lista completa en las [notas de la versión](https://github.com/DaoeZ/notflix/releases/latest).
 

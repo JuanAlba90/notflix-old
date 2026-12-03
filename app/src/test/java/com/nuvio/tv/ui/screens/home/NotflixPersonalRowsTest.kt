@@ -41,6 +41,18 @@ class NotflixPersonalRowsTest {
         assertEquals(listOf("tt11", "tt9", "tt7", "tt5", "tt3", "tt1"), notflixForYouAnchors(history).map { it.contentId })
     }
 
+    @Test fun `my list anchors weigh less than watched and place at most two titles`() {
+        val watched = listOf("w1", "w2", "w3").map { meta(it) }
+        val listed = listOf("l1", "l2", "l3", "l4").map { meta(it) }
+        val merged = mergeWeightedForYou(listOf(listed to FOR_YOU_WEIGHT_MY_LIST, watched to FOR_YOU_WEIGHT_WATCHED), limit = 20)
+        // The rest of the My List titles only fill the end of the row.
+        assertEquals(listOf("l1", "w1", "l2", "w2", "w3", "l3", "l4"), merged.map { it.id })
+        // A liked anchor alone is a strong signal; a My List anchor plus a watched one is not.
+        val liked = mergeWeightedForYou(listOf(listOf(meta("a"), meta("x")) to FOR_YOU_WEIGHT_WATCHED,
+            listOf(meta("x")) to FOR_YOU_WEIGHT_MY_LIST, listOf(meta("z")) to FOR_YOU_WEIGHT_LIKED), limit = 20)
+        assertEquals("z", liked.first().id)
+    }
+
     @Test fun `candidates drop the anchor, watched, unreleased when hidden and duplicates`() {
         val today = LocalDate.of(2026, 11, 6)
         val candidates = listOf(meta("tt-anchor"), meta("tt-seen"), meta("tt-show", ContentType.SERIES), meta("tt-future", released = "2027-05-01"),

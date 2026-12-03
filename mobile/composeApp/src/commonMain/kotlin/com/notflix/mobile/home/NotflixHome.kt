@@ -136,6 +136,10 @@ import com.notflix.mobile.streams.NotflixProfileContext
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.home_empty_no_rows_message
 import nuvio.composeapp.generated.resources.home_empty_no_rows_title
+import nuvio.composeapp.generated.resources.notflix_no_sources_account
+import nuvio.composeapp.generated.resources.notflix_no_sources_action
+import nuvio.composeapp.generated.resources.notflix_no_sources_body
+import nuvio.composeapp.generated.resources.notflix_no_sources_title
 import nuvio.composeapp.generated.resources.notflix_for_you
 import nuvio.composeapp.generated.resources.notflix_continue_watching
 import nuvio.composeapp.generated.resources.notflix_details
@@ -182,6 +186,9 @@ fun NotflixHomeContent(
     collections: List<Pair<Int, com.nuvio.app.features.collection.Collection>> = emptyList(),
     onFolderClick: ((collectionId: String, folderId: String) -> Unit)? = null,
     listState: LazyListState? = null,
+    // No add-on and no server: newcomers get the steps instead of a bare "no content".
+    noSources: Boolean = false,
+    onAddAddonsClick: (() -> Unit)? = null,
 ) {
     // Titles hidden by the profile or above its age limit never reach the screen (emptied rows disappear).
     val filter = rememberTitleFilter()
@@ -208,6 +215,23 @@ fun NotflixHomeContent(
         com.notflix.mobile.library.NotflixMyNotflixState.onOpen = onPosterClick
         com.notflix.mobile.calendar.NotflixCalendarState.upcoming.value = upcoming
     }
+    val warmPlatformContext = coil3.compose.LocalPlatformContext.current
+    val warmOnPosterClick: ((MetaPreview) -> Unit)? = onPosterClick?.let { open ->
+        remember(open, warmPlatformContext) {
+            { item: MetaPreview ->
+                (item.heroBackdrop() ?: item.heroPoster())?.let { url ->
+                    coil3.SingletonImageLoader.get(warmPlatformContext).enqueue(
+                        coil3.request.ImageRequest.Builder(warmPlatformContext)
+                            .data(url)
+                            .size(1280, 720)
+                            .precision(coil3.size.Precision.INEXACT)
+                            .build(),
+                    )
+                }
+                open(item)
+            }
+        }
+    }
     // «What's new» once per version after an update, from the Home (as the TV's M58).
     com.notflix.mobile.updater.NotflixWhatsNewHost(enabled = !isLoading)
     NotflixHomeBody(
@@ -220,7 +244,7 @@ fun NotflixHomeContent(
         isLoading = isLoading || (kids && kidsSections == null),
         maxWidth = maxWidth,
         maxHeight = maxHeight,
-        onPosterClick = onPosterClick,
+        onPosterClick = warmOnPosterClick,
         onPosterLongClick = onPosterLongClick,
         onCatalogClick = onCatalogClick,
         onContinueWatchingClick = onContinueWatchingClick,
@@ -231,6 +255,8 @@ fun NotflixHomeContent(
         collections = if (kids) emptyList() else collections,
         onFolderClick = onFolderClick,
         externalListState = listState,
+        noSources = noSources,
+        onAddAddonsClick = onAddAddonsClick,
     )
 }
 
@@ -264,6 +290,8 @@ private fun NotflixHomeBody(
     collections: List<Pair<Int, com.nuvio.app.features.collection.Collection>>,
     onFolderClick: ((collectionId: String, folderId: String) -> Unit)?,
     externalListState: LazyListState? = null,
+    noSources: Boolean = false,
+    onAddAddonsClick: (() -> Unit)? = null,
 ) {
     var filterName by rememberSaveable { mutableStateOf(NotflixTypeFilter.ALL.name) }
     var genre by rememberSaveable { mutableStateOf<String?>(null) }
@@ -280,13 +308,6 @@ private fun NotflixHomeBody(
     }
     val activeGenre = genre?.let(::notflixGenreKey)?.takeIf { wanted -> genres.any { it.equals(wanted, ignoreCase = true) } }
     val rows = remember(sections, filter, activeGenre) { NotflixHomeRules.filterSections(sections, filter, activeGenre) }
-    val heroMetas by com.nuvio.app.features.home.HomeHeroMetaRepository.metas.collectAsStateWithLifecycle()
-    val heroes = remember(kids, heroItems, sections, filter, activeGenre, heroMetas) {
-        val details = heroMetas.mapNotNull { (key, meta) -> meta.details?.let { key to it } }.toMap()
-        val candidates = if (kids) NotflixHomeRules.kidsBillboardCandidates(sections) else heroItems
-        NotflixHomeRules.heroes(candidates, sections, filter, activeGenre, details)
-    }
-    val hero = heroes.firstOrNull()
     val resume = remember(continueWatching, filter) { NotflixHomeRules.filterContinueWatching(continueWatching, filter) }
     val rawMyList = remember(libraryState.items, filter, activeGenre, titleFilter) {
         NotflixHomeRules.filterPreviews(titleFilter.items(libraryState.items.map { it.toPreview() }), filter, activeGenre)
@@ -348,6 +369,12 @@ private fun NotflixHomeBody(
             .take(8)
     }
     val likedAnchorIds = remember(likedEntries) { likedEntries.mapTo(mutableSetOf()) { it.second.trim().lowercase() } }
+    // Anchors that come only from My List (not watched, not liked) weigh less.
+    val myListOnlyIds = remember(libraryState.items, progressState.entries, watchedState.watchedKeys) {
+        val seen = progressState.entries.mapTo(mutableSetOf()) { it.parentMetaId.trim().lowercase() } +
+            watchedState.watchedKeys.map { it.substringAfter(':').trim().lowercase() }
+        libraryState.items.map { it.toPreview().id.trim().lowercase() }.filterNot { it in seen }.toSet()
+    }
     val initialSimilar = remember(context.profileId, anchorKeys, feedbackRevision) {
         if (NotflixHomeScrollMemory.forYouProfileId == context.profileId) {
             NotflixHomeScrollMemory.forYouItems.filterNot { it.id.trim().lowercase() in dislikedIds }
@@ -382,7 +409,12 @@ private fun NotflixHomeBody(
                                 runCatching { MetaDetailsRepository.fetch(anchorType, anchorId)?.moreLikeThis }
                                     .onFailure { error -> if (error is CancellationException) throw error }.getOrNull()
                             }.orEmpty()
-                            val weight = if (anchorId.trim().lowercase() in likedAnchorIds) 2 else 1
+                            val id = anchorId.trim().lowercase()
+                            val weight = when (id) {
+                                in likedAnchorIds -> NotflixHomeRules.FOR_YOU_WEIGHT_LIKED
+                                in myListOnlyIds -> NotflixHomeRules.FOR_YOU_WEIGHT_MY_LIST
+                                else -> NotflixHomeRules.FOR_YOU_WEIGHT_WATCHED
+                            }
                             items to weight
                         }
                     }.awaitAll()
@@ -544,6 +576,17 @@ private fun NotflixHomeBody(
         }
     }
 
+    val heroMetas by com.nuvio.app.features.home.HomeHeroMetaRepository.metas.collectAsStateWithLifecycle()
+    val heroes = remember(kids, heroItems, sections, filter, activeGenre, heroMetas, top10Movies, top10Series) {
+        val details = heroMetas.mapNotNull { (key, meta) -> meta.details?.let { key to it } }.toMap()
+        val candidates = if (kids) NotflixHomeRules.kidsBillboardCandidates(sections) else heroItems
+        // The Top 10 completes the 6 when the catalogs give fewer (promoter 01-12: only 2 with Debrid rows).
+        val top10 = (0 until maxOf(top10Movies.size, top10Series.size))
+            .flatMap { listOfNotNull(top10Movies.getOrNull(it), top10Series.getOrNull(it)) }
+        NotflixHomeRules.heroes(candidates, sections, filter, activeGenre, details, top10)
+    }
+    val hero = heroes.firstOrNull()
+
     // Play on the featured title starts playback: what is in progress, the film, or the first episode.
     var heroBusy by remember(context) { mutableStateOf(false) }
     val playHero: (MetaPreview) -> Unit = { item ->
@@ -596,6 +639,21 @@ private fun NotflixHomeBody(
                 }
             }
         }
+    }
+
+    val directPlayRevision by com.notflix.mobile.personal.NotflixDirectPlay.revision.collectAsStateWithLifecycle()
+    val directPlayEnabled = remember(directPlayRevision, context.profileId) {
+        com.notflix.mobile.personal.NotflixDirectPlay.enabled(context.profileId)
+    }
+    val cardPrimaryClick: ((MetaPreview) -> Unit)? = if (directPlayEnabled) {
+        { item -> playHero(item) }
+    } else {
+        onPosterClick
+    }
+    val cardSecondaryLongClick: ((MetaPreview) -> Unit)? = if (directPlayEnabled) {
+        onPosterClick
+    } else {
+        onPosterLongClick
     }
 
     val scrollOwnerKey = "${context.profileId}:$kids:$filterName:${activeGenre.orEmpty()}"
@@ -732,6 +790,35 @@ private fun NotflixHomeBody(
                             }
                         }
                     }
+                } else if (noSources && !kids) {
+                    Box(Modifier.fillMaxSize().padding(24.dp).testTag("notflix-no-sources"), contentAlignment = Alignment.Center) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                stringResource(Res.string.notflix_no_sources_title),
+                                color = NotflixColors.Text, fontWeight = FontWeight.Bold, fontSize = 19.sp,
+                                textAlign = TextAlign.Center,
+                            )
+                            Spacer(Modifier.height(10.dp))
+                            Text(
+                                stringResource(Res.string.notflix_no_sources_body),
+                                color = NotflixColors.Secondary, fontSize = 14.sp, lineHeight = 20.sp, textAlign = TextAlign.Center,
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                stringResource(Res.string.notflix_no_sources_account),
+                                color = NotflixColors.Secondary, fontSize = 14.sp, lineHeight = 20.sp, textAlign = TextAlign.Center,
+                            )
+                            if (onAddAddonsClick != null) {
+                                Spacer(Modifier.height(18.dp))
+                                NotflixButton(
+                                    label = stringResource(Res.string.notflix_no_sources_action),
+                                    icon = null,
+                                    primary = true,
+                                    onClick = onAddAddonsClick,
+                                )
+                            }
+                        }
+                    }
                 } else {
                     Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -817,12 +904,12 @@ private fun NotflixHomeBody(
                 }
                 if (airing.isNotEmpty()) {
                     item(key = "notflix_airing", contentType = "row") {
-                        AiringRow(airing, onPosterClick, onPosterLongClick)
+                        AiringRow(airing, cardPrimaryClick, cardSecondaryLongClick)
                     }
                 }
                 if (shownMyList.isNotEmpty()) {
                     item(key = "notflix_my_list", contentType = "row") {
-                        PosterRow(stringResource(Res.string.notflix_my_list), shownMyList, null, onPosterClick, onPosterLongClick, homeListState)
+                        PosterRow(stringResource(Res.string.notflix_my_list), shownMyList, null, cardPrimaryClick, cardSecondaryLongClick, homeListState)
                     }
                 }
                 if (top10Kids.isNotEmpty()) {
@@ -830,8 +917,8 @@ private fun NotflixHomeBody(
                         Top10Row(
                             title = stringResource(nuvio.composeapp.generated.resources.Res.string.extras_top10_kids_country, countryDisplayName),
                             items = top10Kids,
-                            onPosterClick = onPosterClick,
-                            onPosterLongClick = onPosterLongClick,
+                            onPosterClick = cardPrimaryClick,
+                            onPosterLongClick = cardSecondaryLongClick,
                             homeListState = homeListState,
                         )
                     }
@@ -841,8 +928,8 @@ private fun NotflixHomeBody(
                         Top10Row(
                             title = stringResource(nuvio.composeapp.generated.resources.Res.string.extras_top10_movies_country, countryDisplayName),
                             items = top10Movies,
-                            onPosterClick = onPosterClick,
-                            onPosterLongClick = onPosterLongClick,
+                            onPosterClick = cardPrimaryClick,
+                            onPosterLongClick = cardSecondaryLongClick,
                             homeListState = homeListState,
                         )
                     }
@@ -852,8 +939,8 @@ private fun NotflixHomeBody(
                         Top10Row(
                             title = stringResource(nuvio.composeapp.generated.resources.Res.string.extras_top10_series_country, countryDisplayName),
                             items = top10Series,
-                            onPosterClick = onPosterClick,
-                            onPosterLongClick = onPosterLongClick,
+                            onPosterClick = cardPrimaryClick,
+                            onPosterLongClick = cardSecondaryLongClick,
                             homeListState = homeListState,
                         )
                     }
@@ -862,7 +949,7 @@ private fun NotflixHomeBody(
                     item(key = "notflix_because", contentType = "row") {
                         PosterRow(
                             stringResource(Res.string.notflix_for_you),
-                            shownBecause, null, onPosterClick, onPosterLongClick, homeListState,
+                            shownBecause, null, cardPrimaryClick, cardSecondaryLongClick, homeListState,
                         )
                     }
                 }
@@ -874,8 +961,8 @@ private fun NotflixHomeBody(
                                 items = row.items,
                                 onViewAll = onCatalogClick?.let { open -> { open(row) } },
                                 homeListState = homeListState,
-                                onPosterClick = onPosterClick,
-                                onPosterLongClick = onPosterLongClick,
+                                onPosterClick = cardPrimaryClick,
+                                onPosterLongClick = cardSecondaryLongClick,
                             )
                         }
                         is com.nuvio.app.features.collection.Collection -> item(key = "notflix_collection_${row.id}", contentType = "collection") {
@@ -887,7 +974,7 @@ private fun NotflixHomeBody(
                             item(key = "notflix_folder_${collection.id}:${folder.id}", contentType = "row") {
                                 FolderTitlesRow(
                                     folder, titleFilter, filter, activeGenre,
-                                    onCatalogClick, onPosterClick, onPosterLongClick, homeListState,
+                                    onCatalogClick, cardPrimaryClick, cardSecondaryLongClick, homeListState,
                                 )
                             }
                         }
@@ -1031,6 +1118,14 @@ private fun Chip(label: String, selected: Boolean, trailing: ImageVector? = null
     }
 }
 
+private val HeroWideHorizontalScrim = Brush.horizontalGradient(
+    0f to NotflixColors.Background,
+    0.34f to NotflixColors.Background,
+    0.7f to Color.Transparent,
+)
+private val HeroWideVerticalScrim = Brush.verticalGradient(0.7f to Color.Transparent, 1f to NotflixColors.Background)
+private val HeroPortraitScrim = Brush.verticalGradient(0.42f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.92f))
+
 @Composable
 private fun NotflixHero(
     item: MetaPreview,
@@ -1076,20 +1171,8 @@ private fun NotflixHero(
                 alignment = Alignment.TopCenter,
                 modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.68f),
             )
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.horizontalGradient(
-                        0f to NotflixColors.Background,
-                        0.34f to NotflixColors.Background,
-                        0.7f to Color.Transparent,
-                    ),
-                ),
-            )
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.verticalGradient(0.7f to Color.Transparent, 1f to NotflixColors.Background),
-                ),
-            )
+            Box(Modifier.fillMaxSize().background(HeroWideHorizontalScrim))
+            Box(Modifier.fillMaxSize().background(HeroWideVerticalScrim))
             Column(
                 Modifier.align(Alignment.CenterStart).fillMaxWidth(0.44f).padding(start = SidePadding),
             ) {
@@ -1124,11 +1207,7 @@ private fun NotflixHero(
                 alignment = Alignment.TopCenter,
                 modifier = Modifier.fillMaxSize(),
             )
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.verticalGradient(0.42f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.92f)),
-                ),
-            )
+            Box(Modifier.fillMaxSize().background(HeroPortraitScrim))
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -1296,10 +1375,14 @@ private fun Top10Row(
     val style = rememberNotflixPosterStyle()
     val posterWidth = NotflixPosterSize.fromWidth(style.widthDp).width
     val posterHeight = posterWidth * 1.45f
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val (reqW, reqH) = remember(density, posterWidth, posterHeight) {
+        with(density) { posterWidth.dp.roundToPx() to posterHeight.dp.roundToPx() }
+    }
     val posters = remember(items) { items.distinctBy { it.stableKey() }.take(10) }
     val options = rememberNotflixPosterOptions()
     val rowState = rememberLazyListState()
-    PrefetchNotflixRowPosters(homeListState, rowState, posters, options)
+    PrefetchNotflixRowPosters(homeListState, rowState, posters, options, widthPx = reqW, heightPx = reqH)
     val brandFont = NotflixBrandFont
     val rankOutlineStyle = remember(brandFont) {
         androidx.compose.ui.text.TextStyle(
@@ -1329,10 +1412,24 @@ private fun Top10Row(
             itemsIndexed(posters, key = { _, it -> "t10_${it.stableKey()}" }, contentType = { _, _ -> "top10_card" }) { index, item ->
                 val rankText = (index + 1).toString()
                 val slotExtraWidth = if (index == 9) 56.dp else 36.dp
+                val interactionSource = remember { MutableInteractionSource() }
+                val pressed by interactionSource.collectIsPressedAsState()
+                val pressScale = animateFloatAsState(
+                    targetValue = if (pressed) 0.96f else 1f,
+                    animationSpec = spring(dampingRatio = 0.72f, stiffness = 750f),
+                    label = "notflix-t10-scale",
+                )
                 Box(
                     Modifier
                         .size(width = posterWidth.dp + slotExtraWidth, height = posterHeight.dp)
+                        .graphicsLayer {
+                            val s = pressScale.value
+                            scaleX = s
+                            scaleY = s
+                        }
                         .combinedClickable(
+                            interactionSource = interactionSource,
+                            indication = null,
                             onClick = { onPosterClick?.invoke(item) },
                             onLongClick = onPosterLongClick?.let { { it(item) } },
                         )
@@ -1369,7 +1466,7 @@ private fun Top10Row(
                         val artwork = rememberNotflixPoster(item, options, showRating = style.showPosterRatings)
                         PosterFallbackTitle(item.name)
                         AsyncImage(
-                            model = rememberNotflixPosterRequest(artwork),
+                            model = rememberNotflixPosterRequest(artwork, reqW, reqH),
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
@@ -1396,10 +1493,15 @@ private fun PosterRow(
 ) {
     val style = rememberNotflixPosterStyle()
     val width = NotflixPosterSize.fromWidth(style.widthDp).width
+    val height = width * 1.45f
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val (reqW, reqH) = remember(density, width, height) {
+        with(density) { width.dp.roundToPx() to height.dp.roundToPx() }
+    }
     val posters = remember(items) { items.distinctBy { it.stableKey() } }
     val options = rememberNotflixPosterOptions()
     val rowState = rememberLazyListState()
-    PrefetchNotflixRowPosters(homeListState, rowState, posters, options)
+    PrefetchNotflixRowPosters(homeListState, rowState, posters, options, widthPx = reqW, heightPx = reqH)
     Column(Modifier.padding(bottom = 12.dp)) {
         RowTitle(title, onViewAll)
         LazyRow(
@@ -1408,12 +1510,26 @@ private fun PosterRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(posters, key = { it.stableKey() }, contentType = { "poster_card" }) { item ->
+                val interactionSource = remember { MutableInteractionSource() }
+                val pressed by interactionSource.collectIsPressedAsState()
+                val pressScale = animateFloatAsState(
+                    targetValue = if (pressed) 0.96f else 1f,
+                    animationSpec = spring(dampingRatio = 0.72f, stiffness = 750f),
+                    label = "notflix-poster-scale",
+                )
                 Box(
                     Modifier
-                        .size(width = width.dp, height = (width * 1.45f).dp)
+                        .size(width = width.dp, height = height.dp)
+                        .graphicsLayer {
+                            val s = pressScale.value
+                            scaleX = s
+                            scaleY = s
+                        }
                         .clip(RoundedCornerShape(10.dp))
                         .background(NotflixColors.Card)
                         .combinedClickable(
+                            interactionSource = interactionSource,
+                            indication = null,
                             onClick = { onPosterClick?.invoke(item) },
                             onLongClick = onPosterLongClick?.let { { it(item) } },
                         )
@@ -1422,7 +1538,7 @@ private fun PosterRow(
                     val artwork = rememberNotflixPoster(item, options, showRating = style.showPosterRatings)
                     PosterFallbackTitle(item.name)
                     AsyncImage(
-                        model = rememberNotflixPosterRequest(artwork),
+                        model = rememberNotflixPosterRequest(artwork, reqW, reqH),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
@@ -1520,11 +1636,19 @@ private fun CollectionRow(
                     val emoji = folder.coverEmoji?.takeIf { it.isNotBlank() }
                     if (emoji != null) Text(emoji, fontSize = 40.sp) else if (!folder.hideTitle) PosterFallbackTitle(folder.title)
                     folder.coverImageUrl?.takeIf { it.isNotBlank() }?.let { cover ->
+                        val platformContext = coil3.compose.LocalPlatformContext.current
+                        val blurRequest = remember(cover, platformContext) {
+                            coil3.request.ImageRequest.Builder(platformContext)
+                                .data(cover)
+                                .size(64, 64)
+                                .precision(coil3.size.Precision.INEXACT)
+                                .build()
+                        }
                         // Preserve original artwork aspect ratio inside the folder's chosen tile shape
-                        // (landscape, square or portrait) with a soft blurred fill behind any letterbox.
+                        // (landscape, square or portrait) with a soft blurred fill decoded at 64px for low GPU cost.
                         AsyncImage(
-                            model = cover, contentDescription = null, contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize().blur(20.dp).graphicsLayer { alpha = 0.6f },
+                            model = blurRequest, contentDescription = null, contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize().blur(8.dp).graphicsLayer { alpha = 0.6f },
                         )
                         AsyncImage(
                             model = cover, contentDescription = null, contentScale = ContentScale.Fit,
@@ -1636,14 +1760,19 @@ internal fun ContinueCard(
             PosterFallbackTitle(item.title)
             val cardImage = item.poster ?: item.rawPosterUrl ?: item.imageUrl
             val platformContext = coil3.compose.LocalPlatformContext.current
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val (cwW, cwH) = remember(density) { with(density) { 118.dp.roundToPx() to 160.dp.roundToPx() } }
             // A custom poster (BetterPoster…) that fails falls back to the catalog's own, as the other rows do.
-            val cardRequest = remember(cardImage, item.rawPosterUrl, platformContext) {
+            val cardRequest = remember(cardImage, item.rawPosterUrl, cwW, cwH, platformContext) {
                 cardImage?.let { url ->
-                    coil3.request.ImageRequest.Builder(platformContext).data(url).apply {
-                        item.rawPosterUrl?.takeIf { it.isNotBlank() && it != url }?.let { fallback ->
-                            memoryCacheKeyExtras(mapOf(com.nuvio.app.core.poster.CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallback))
-                        }
-                    }.build()
+                    coil3.request.ImageRequest.Builder(platformContext).data(url)
+                        .size(cwW, cwH)
+                        .precision(coil3.size.Precision.INEXACT)
+                        .apply {
+                            item.rawPosterUrl?.takeIf { it.isNotBlank() && it != url }?.let { fallback ->
+                                memoryCacheKeyExtras(mapOf(com.nuvio.app.core.poster.CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallback))
+                            }
+                        }.build()
                 }
             }
             AsyncImage(
@@ -1739,10 +1868,27 @@ private fun NotflixBillboard(items: List<MetaPreview>, page: @Composable (MetaPr
         kotlinx.coroutines.delay(NotflixHomeRules.BILLBOARD_PERIOD_MS)
         pager.animateScrollToPage((pager.settledPage + 1) % items.size)
     }
-    // Speculatively prefetch full metadata for the active hero item after a short dwell
-    // so tapping Play or Info on the featured title opens instantly.
-    LaunchedEffect(pager.settledPage, items) {
+    // Speculatively prefetch full metadata + detail backdrop for the active hero item, and warm
+    // the next slide's artwork so swiping or auto-rotating paints on Frame 0.
+    val platformContext = coil3.compose.LocalPlatformContext.current
+    LaunchedEffect(pager.settledPage, items, platformContext) {
         val current = items.getOrNull(pager.settledPage) ?: return@LaunchedEffect
+        val loader = coil3.SingletonImageLoader.get(platformContext)
+        current.heroBackdrop()?.let { url ->
+            loader.enqueue(
+                coil3.request.ImageRequest.Builder(platformContext).data(url)
+                    .size(1280, 720).precision(coil3.size.Precision.INEXACT).build(),
+            )
+        }
+        if (items.size > 1) {
+            val next = items[(pager.settledPage + 1) % items.size]
+            (next.heroPoster() ?: next.heroBackdrop())?.let { url ->
+                loader.enqueue(coil3.request.ImageRequest.Builder(platformContext).data(url).build())
+            }
+            next.logo?.takeIf { it.isNotBlank() }?.let { logo ->
+                loader.enqueue(coil3.request.ImageRequest.Builder(platformContext).data(logo).build())
+            }
+        }
         kotlinx.coroutines.delay(350)
         runCatching {
             com.nuvio.app.features.details.MetaDetailsRepository.fetch(current.type, current.id)
@@ -1763,6 +1909,7 @@ private fun NotflixBillboard(items: List<MetaPreview>, page: @Composable (MetaPr
     ) {
         androidx.compose.foundation.pager.HorizontalPager(
             state = pager,
+            beyondViewportPageCount = 1,
             key = { "${items[it].type}:${items[it].id}" },
             modifier = Modifier.testTag("notflix-billboard"),
         ) { index -> page(items[index]) }
@@ -1778,13 +1925,20 @@ private fun NotflixBillboardDots(count: Int, currentPage: () -> Int) {
     Row(
         Modifier.fillMaxWidth().padding(top = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         repeat(count) { index ->
+            val isActive = index == active
+            val dotWidth by androidx.compose.animation.core.animateDpAsState(
+                targetValue = if (isActive) 18.dp else 6.dp,
+                animationSpec = androidx.compose.animation.core.tween(durationMillis = 200),
+                label = "notflix-dot-width",
+            )
             Box(
                 Modifier
-                    .size(if (index == active) 8.dp else 6.dp)
+                    .size(width = dotWidth, height = 6.dp)
                     .clip(CircleShape)
-                    .background(if (index == active) NotflixColors.Text else Muted),
+                    .background(if (isActive) NotflixColors.Text else Muted),
             )
         }
     }

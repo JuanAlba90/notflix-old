@@ -2771,4 +2771,16 @@
     <string name="notflix_billboard_info_description">詳細情報: %1$s</string>
     <string name="notflix_billboard_select">タイトル %1$d / %2$d を選択</string>
     <string name="playback_unavailable_message">この作品を再生できるソースアドオンがありません。設定 › アドオンからインストールしてください（ガイド: r/NotflixTV）。</string>
+    <string name="settings_p2p_cache_memory_only">メモリのみ</string>
+    <string name="settings_p2p_cache_memory_only_description">トレントのデータは RAM にだけ保持され、ストレージには書き込まれません。巻き戻すと再度ダウンロードされます。</string>
+    <string name="subtitle_style_customize_ass">ASS/SSAスタイルをカスタマイズ</string>
+    <string name="autosync_status_title">自動同期の状態</string>
+    <string name="autosync_status_synced">同期済み</string>
+    <string name="autosync_status_not_needed">不要</string>
+    <string name="autosync_status_in_progress">処理中</string>
+    <string name="autosync_status_no_fit">一致しない可能性</string>
+    <string name="autosync_status_no_reference">内蔵字幕なし</string>
+    <string name="autosync_status_failed">失敗</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

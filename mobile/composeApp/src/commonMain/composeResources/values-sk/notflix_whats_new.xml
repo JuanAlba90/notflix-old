@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Verzia %1$s</string>
     <string name="notflix_tv_whats_new_ack">Rozumiem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: prihláste sa kódom na plex.tv/link.</item>
-        <item>Vlastné plagáty (BetterPoster, RPDB…) synchronizované medzi televízorom a telefónom a rady „Môj zoznam“ a „Pre vás“ sa dajú skryť.</item>
-        <item>Titulky ukazujú svoj skutočný názov a formát, s vlastným štýlom pre ASS/SSA a voliteľnou synchronizáciou podľa zvuku.</item>
-        <item>Rodičovský sprievodca takmer vždy a ďalšia časť sa vopred načíta, aby sa spustila hneď.</item>
+        <item>Nová karta Upútavky: listujte upútavkami obľúbených titulov na celú obrazovku. Dá sa vypnúť v Nastavenia › Domov.</item>
+        <item>Nová karta „Ďalšia epizóda“ na konci dielu („Pozrieť titulky“ a 5s odpočet) a označenie ako pozreté odstráni titul z „Pokračovať v pozeraní“.</item>
+        <item>Podpora Plex Media Servera, skutočné názvy titulkov s formátom (ASS, PGS, VOBSUB, DVB) a obrazovka pomoci bez doplnkov.</item>
+        <item>Rýchlejšie Domov a múdrejšie „Pre vás“: opravený banner (až 6 reálnych titulov bez prázdnych priečinkov Debrid), presné prednačítanie plagátov a odporúčania aj z Môjho zoznamu.</item>
+        <item>Voliteľný režim „Len prehrať“ a lokálny JSON export/import predvolieb (bez doplnkov a súkromných kľúčov).</item>
+        <item>Silnejšie detské profily (vekový filter pri odporúčaniach na konci) a jazyk aplikácie sa už pri odhlásení neresetuje.</item>
     </string-array>
 </resources>

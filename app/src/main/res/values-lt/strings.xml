@@ -1075,4 +1075,16 @@ Klaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis gr
     <string name="notflix_billboard_info_description">Daugiau informacijos: %1$s</string>
     <string name="notflix_billboard_select">Pasirinkti pavadinimą %1$d iš %2$d</string>
     <string name="playback_unavailable_message">Nė vienas šaltinių priedas negali paleisti šio įrašo. Įdiekite jį Nustatymai › Priedai (gidai: r/NotflixTV).</string>
+    <string name="settings_p2p_cache_memory_only">Tik atmintis</string>
+    <string name="settings_p2p_cache_memory_only_description">Torrento duomenys lieka RAM ir niekada neįrašomi į saugyklą. Atsukus atgal, jie atsisiunčiami iš naujo.</string>
+    <string name="subtitle_style_customize_ass">Tinkinti ASS/SSA stilių</string>
+    <string name="autosync_status_title">Automatinio sinchronizavimo būsena</string>
+    <string name="autosync_status_synced">Sinchronizuota</string>
+    <string name="autosync_status_not_needed">Nereikia</string>
+    <string name="autosync_status_in_progress">Vyksta</string>
+    <string name="autosync_status_no_fit">Gali neatitikti</string>
+    <string name="autosync_status_no_reference">Nėra įterptų subtitrų</string>
+    <string name="autosync_status_failed">Nepavyko</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

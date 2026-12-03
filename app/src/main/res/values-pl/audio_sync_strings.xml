@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sync_setting_title">Synchronizuj napisy z dźwiękiem</string>
+    <string name="audio_sync_setting_description">Dopasowuje napisy do dialogów, gdy automatyczna synchronizacja nie znajdzie pewnego dopasowania.</string>
+    <string name="audio_sync_model_title">Angielski model mowy (%1$d MB)</string>
+    <string name="audio_sync_model_description">Opcjonalnie. Rozpoznaje mowę po angielsku i dopasowuje ją do zewnętrznych napisów angielskich dla szybszej i dokładniejszej synchronizacji. Zużywa więcej CPU i pamięci.</string>
+    <string name="audio_sync_model_downloading">Pobieranie… %1$d%%</string>
+    <string name="audio_sync_model_ready">Pobrano. Jeśli odtwarzanie się zacina, usuń go, aby synchronizować tylko wykrywaniem mowy.</string>
+    <string name="audio_sync_model_failed">Pobieranie nie powiodło się. Wybierz, aby ponowić. Wykrywanie mowy nadal działa.</string>
+    <string name="audio_sync_model_download">Pobierz</string>
+    <string name="audio_sync_model_delete">Usuń</string>
+    <string name="audio_sync_sampling_title">Próbkowanie dźwięku</string>
+    <string name="audio_sync_sampling_description">Nasłuchuje dialogów z wyprzedzeniem, aby szybciej znaleźć synchronizację.</string>
+    <string name="audio_sync_sampling_off">Wyłączone</string>
+    <string name="audio_sync_sampling_low">Niskie</string>
+    <string name="audio_sync_sampling_high">Wysokie</string>
+    <string name="audio_sync_sampling_off_description">Nasłuchuje tylko bieżącego odtwarzania, więc synchronizacja trwa dłużej. Nie działa z odtwarzaczem mpv.</string>
+    <string name="audio_sync_sampling_low_description">Nasłuchuje z wyprzedzeniem kilku scen dialogowych przez jedno dodatkowe połączenie, do 75 MB na tytuł. Używane też zamiast Wysokiego w sieciach taryfowych.</string>
+    <string name="audio_sync_sampling_high_description">Najszybsza synchronizacja. Nasłuchuje więcej scen przez kilka połączeń, zwykle do 150 MB na tytuł, i zużywa więcej CPU. Niektóre serwery ograniczają liczbę połączeń.</string>
+    <string name="licenses_attributions_audio_sync_title">Synchronizacja napisów z dźwiękiem</string>
+    <string name="licenses_attributions_audio_sync_body">Wykrywanie mowy używa wag Silero VAD v5 (MIT, Silero Team). Opcjonalne rozpoznawanie mowy używa sherpa-onnx (Apache-2.0, k2-fsa) i angielskiego modelu Zipformer GigaSpeech (Apache-2.0). Pełne informacje o licencjach są dołączone do aplikacji w pliku licenses/audio_sync_NOTICE.md.</string>
+</resources>

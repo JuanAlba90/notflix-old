@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Të rejat në këtë version</string>
     <string name="notflix_whats_new_about_subtitle">Shihni ndryshimet e versionit %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Zgjedhësi i ngjyrës së temës me sfond të errët të nuancuar dhe madhësi e personalizueshme e ndërfaqes TV (60%–130%) te Pamja.</item>
-        <item>Butonat «Më pëlqen» dhe «Nuk më intereson» te detajet dhe baneri për rekomandime më të sakta sipas profilit.</item>
-        <item>Vlerësimet e episodeve tani përdorin SeriesGraph dhe TMDB si rezervë që thuajse çdo serial të shfaqë nota.</item>
-        <item>Kapërcim automatik i lidhjeve mashtruese ose pa cache (deri në 10 tentativa) dhe luajtje automatike më e shpejtë e episodeve.</item>
-        <item>Riemërto shtojcat, shfaq/fsheh rreshtat Top 10 dhe zgjidh mes tastierës Notflix ose të sistemit.</item>
-        <item>Posterë të lokalizuar më të mirë dhe rregullime qëndrueshmërie.</item>
+        <item>«Match» i ri në grup në menynë anësore: skanoni kodin QR nga telefonat, rrëshqisni dhe zgjidhni bashkë çfarë të shikoni.</item>
+        <item>Mbështetje për Plex Media Server, shënim i gjithë serialit si i parë dhe opsion i memories së përkohshme torrent vetëm në RAM.</item>
+        <item>Titra të përmirësuara (ASS, PGS, VOBSUB, DVB, stil i veçantë ASS/SSA, sinkronizim audio opsional) dhe ekran ndihme pa shtesa.</item>
+        <item>Kreu më i rrjedhshëm dhe «Për ju» më i zgjuar: baner pa ngecje, parangarkim inteligjent dhe rekomandime edhe nga Lista ime.</item>
+        <item>Modalitet opsional «Vetëm luaj» te Cilësimet për nisje të menjëhershme me një klik (mbajeni shtypur për detaje).</item>
+        <item>Profile më të sigurta për fëmijë: filtri i moshës tani zbatohet edhe te rekomandimet «Të ngjashme».</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Çelësi Notflix</string>
     <string name="notflix_tmdb_attribution">Ky produkt përdor API-n e TMDB, por nuk është miratuar ose certifikuar nga TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Asnjë nga shtesat e tua nuk jep video</string>
 </resources>

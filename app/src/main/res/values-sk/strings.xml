@@ -3483,4 +3483,16 @@
     <string name="notflix_billboard_play_description">Prehrať %1$s</string>
     <string name="notflix_billboard_info_description">Viac informácií: %1$s</string>
     <string name="notflix_billboard_select">Vybrať titul %1$d z %2$d</string>
+    <string name="settings_p2p_cache_memory_only">Len pamäť</string>
+    <string name="settings_p2p_cache_memory_only_description">Dáta torrentu zostávajú v RAM a nikdy sa nezapisujú do úložiska. Pri pretočení späť sa stiahnu znova.</string>
+    <string name="subtitle_style_customize_ass">Prispôsobiť štýl ASS/SSA</string>
+    <string name="autosync_status_title">Stav automatickej synchronizácie</string>
+    <string name="autosync_status_synced">Synchronizované</string>
+    <string name="autosync_status_not_needed">Nie je potrebné</string>
+    <string name="autosync_status_in_progress">Prebieha</string>
+    <string name="autosync_status_no_fit">Nemusí sedieť</string>
+    <string name="autosync_status_no_reference">Žiadne vložené titulky</string>
+    <string name="autosync_status_failed">Zlyhalo</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

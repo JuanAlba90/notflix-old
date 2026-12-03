@@ -190,13 +190,14 @@
     <string name="notflix_whats_new_about_title">Novedades de esta versión</string>
     <string name="notflix_whats_new_about_subtitle">Consulta los cambios de la versión %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Selector de color del tema con fondo teñido y tamaño de interfaz personalizable en la tele (60 %–130 %) en Apariencia.</item>
-        <item>Botones «Me gusta» y «No me interesa» en fichas y banner para afinar tus recomendaciones por perfil.</item>
-        <item>Las notas de episodios ahora usan SeriesGraph y TMDB como respaldo para que casi todas las series tengan puntuación.</item>
-        <item>Salto automático de vídeos trampa y enlaces sin caché (hasta 10 intentos) y autoarranque más rápido de episodios.</item>
-        <item>Renombra complementos en Complementos, oculta o muestra filas Top 10 y elige entre teclado Notflix o teclado del sistema.</item>
-        <item>Mejora en pósters traducidos (evita portadas sin título cuando hay carátula con texto) y correcciones de estabilidad.</item>
+        <item>Nuevo «Match» en grupo en el menú lateral: escanea el código QR desde los móviles, desliza y descubrid qué ver juntos.</item>
+        <item>Soporte para Plex Media Server, opción de marcar una serie entera como vista y caché de torrents solo en memoria.</item>
+        <item>Subtítulos mejorados (ASS, PGS, VOBSUB, DVB, estilo propio para ASS/SSA y sincronización por audio opcional) y pantalla de ayuda cuando no hay complementos.</item>
+        <item>Inicio más fluido y «Para ti» mejorado: banner sin tirones, precarga inteligente de pósters y recomendaciones que también tienen en cuenta tu Mi lista.</item>
+        <item>Modo «Solo Play» opcional en Ajustes para reproducir al instante con un clic (mantén pulsado para abrir la ficha).</item>
+        <item>Perfiles infantiles más completos: el filtro por edad ahora también se aplica en «Similares».</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Clave de Notflix</string>
     <string name="notflix_tmdb_attribution">Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Ninguno de tus complementos da vídeos</string>
 </resources>

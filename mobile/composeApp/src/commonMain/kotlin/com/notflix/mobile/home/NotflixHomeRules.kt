@@ -112,6 +112,24 @@ object NotflixHomeRules {
             sections.mapNotNull { it.items.getOrNull(index) }
         }
 
+    private val nonBillboardIdPrefixes = listOf(
+        "rd:", "realdebrid", "debrid", "torbox", "tb:", "alldebrid", "ad:", "premiumize", "pm:", "offcloud",
+    )
+
+    private fun isBillboardMediaType(type: String): Boolean =
+        type.equals(MOVIE, ignoreCase = true) ||
+            type.equals("series", ignoreCase = true) ||
+            type.equals("tv", ignoreCase = true) ||
+            type.equals("anime", ignoreCase = true)
+
+    private fun isDebridCloudEntry(preview: MetaPreview): Boolean {
+        val id = preview.id.trim().lowercase()
+        if (nonBillboardIdPrefixes.any { id.startsWith(it) }) return true
+        val name = preview.name.trim()
+        if (name.equals("Downloads", ignoreCase = true) && !id.startsWith("tt") && !id.startsWith("tmdb:")) return true
+        return false
+    }
+
     /**
      * The rotating billboard, as the TV's `notflixBillboardItems`: the featured titles that pass the
      * chips and have art, without repeats, at most 6. Fall back to the first eligible catalogue title.
@@ -122,8 +140,10 @@ object NotflixHomeRules {
         filter: NotflixTypeFilter,
         genre: String?,
         details: Map<String, MetaDetails> = emptyMap(),
+        fallback: List<MetaPreview> = emptyList(),
     ): List<MetaPreview> {
         fun eligible(previews: Sequence<MetaPreview>): Sequence<MetaPreview> = previews
+            .filter { isBillboardMediaType(it.type) && !isDebridCloudEntry(it) }
             .mapNotNull { preview ->
                 val meta = details[preview.stableKey()]
                 val title = sequenceOf(preview.name, meta?.name).filterNotNull()
@@ -140,11 +160,21 @@ object NotflixHomeRules {
                 }
             }.filter { matches(it, filter, genre) }
 
-        val featured = eligible(heroItems.asSequence()).distinctBy(MetaPreview::stableKey).take(6).toList()
+        // The same title can come as tt… from one source and tmdb:… from another, even with another name or
+        // genres (promoter 01-12: a repeated poster), so the same type plus title, or the same TMDB image file
+        // (logo, poster or backdrop at any size), also counts as a repeat.
+        val seen = mutableSetOf<String>()
+        fun firstTime(item: MetaPreview): Boolean {
+            val keys = listOf(item.stableKey(), "${item.type.trim().lowercase()}:${item.name.trim().lowercase()}") +
+                listOfNotNull(item.logo, item.poster, item.banner)
+                    .map { "image:" + it.substringAfterLast('/').substringBefore('?') }
+                    .filter { it.length > "image:".length + 4 }
+            return keys.none { it in seen }.also { if (it) seen += keys }
+        }
+        val featured = eligible(heroItems.asSequence()).filter(::firstTime).take(6).toList()
         if (featured.size >= 6) return featured
-        val seen = featured.mapTo(mutableSetOf(), MetaPreview::stableKey)
-        val extra = eligible(sections.asSequence().flatMap { it.items.asSequence() })
-            .filter { seen.add(it.stableKey()) }
+        val extra = eligible(sections.asSequence().flatMap { it.items.asSequence() } + fallback.asSequence())
+            .filter(::firstTime)
             .take(6 - featured.size)
             .toList()
         return featured + extra
@@ -251,10 +281,11 @@ object NotflixHomeRules {
 
         val hMovies = spreadSample(historyPool.filter { it.first == "movie" }.map { it.first to it.second }, 3)
         val hSeries = spreadSample(historyPool.filter { it.first == "series" }.map { it.first to it.second }, 3)
-        val lSample = spreadSample(libraryPool, 4)
+        val lSample = libraryPool.take(2)
         val wSample = spreadSample(watchedPool, 4)
 
-        val buckets = listOf(hSeries, lSample, hMovies, wSample)
+        // My List is a lighter signal (promoter 03-12): its two newest titles, picked last.
+        val buckets = listOf(hSeries, hMovies, wSample, lSample)
         val result = mutableListOf<Pair<String, String>>()
         val maxLen = buckets.maxOfOrNull { it.size } ?: 0
         for (i in 0 until maxLen) {
@@ -276,7 +307,12 @@ object NotflixHomeRules {
      *    so a single recent movie can never flood the entire "For You" row.
      */
     internal fun forYouRecommendations(sources: List<List<MetaPreview>>): List<MetaPreview> =
-        forYouRecommendationsWeighted(sources = sources.map { it to 1 })
+        forYouRecommendationsWeighted(sources = sources.map { it to FOR_YOU_WEIGHT_WATCHED })
+
+    /** «Para ti» weights: a like counts double what you watched, a My List title half. */
+    const val FOR_YOU_WEIGHT_LIKED = 4
+    const val FOR_YOU_WEIGHT_WATCHED = 2
+    const val FOR_YOU_WEIGHT_MY_LIST = 1
 
     internal fun forYouRecommendationsWeighted(
         sources: List<Pair<List<MetaPreview>, Int>>,
@@ -299,7 +335,7 @@ object NotflixHomeRules {
         for ((list, weight) in deduped) {
             for (item in list) {
                 val key = item.stableKey()
-                scores[key] = (scores[key] ?: 0) + (weight * 2)
+                scores[key] = (scores[key] ?: 0) + weight
                 if (key !in firstByKey) {
                     firstByKey[key] = item
                     firstOrder[key] = orderCounter++
@@ -341,7 +377,9 @@ object NotflixHomeRules {
         val maxLen = deduped.maxOfOrNull { it.first.size } ?: 0
         for (idx in 0 until maxLen) {
             for (srcIdx in deduped.indices) {
-                if (perAnchorCount[srcIdx] >= perAnchorLimit) continue
+                // A My List anchor places at most 2 titles here when other anchors exist.
+                val cap = if (deduped[srcIdx].second < FOR_YOU_WEIGHT_WATCHED && deduped.size > 1) minOf(perAnchorLimit, 2) else perAnchorLimit
+                if (perAnchorCount[srcIdx] >= cap) continue
                 val item = deduped[srcIdx].first.getOrNull(idx) ?: continue
                 val key = item.stableKey()
                 if ((scores[key] ?: 0) <= 0) continue

@@ -395,7 +395,7 @@ internal fun CoroutineScope.launchPlayerNextEpisodeAutoPlay(
         onSearchingChanged(false)
         if (selected != null) {
             onSourceNameChanged((selected.name?.takeIf { it.isNotBlank() } ?: selected.addonName).trim())
-            for (i in 3 downTo 1) {
+            for (i in 5 downTo 1) { // Notflix: 5 s, as on Netflix (and the TV).
                 onCountdownChanged(i)
                 delay(1000)
             }

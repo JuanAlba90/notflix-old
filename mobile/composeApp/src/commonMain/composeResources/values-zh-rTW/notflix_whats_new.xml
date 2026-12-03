@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">版本 %1$s</string>
     <string name="notflix_tv_whats_new_ack">知道了</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server：在 plex.tv/link 輸入代碼登入。</item>
-        <item>自訂海報（BetterPoster、RPDB 等）在電視與手機間同步，還可以隱藏「我的片單」和「為你推薦」列。</item>
-        <item>字幕顯示真實名稱與格式，ASS/SSA 有獨立樣式，並可選擇依音訊自動同步。</item>
-        <item>幾乎總能看到家長指引，下一集會提前載入，點開即播。</item>
+        <item>新增「預告片」分頁：全螢幕滑動瀏覽熱門預告片，可在設定 › 首頁中關閉。</item>
+        <item>影集結尾新增「下一集」卡片（「觀看片尾名單」與 5 秒倒數），標記為已看後會從「繼續觀看」移除。</item>
+        <item>支援 Plex Media Server、顯示字幕真實名稱與格式標籤（ASS、PGS、VOBSUB、DVB），並在未安裝外掛時顯示說明畫面。</item>
+        <item>首頁更快、「為你推薦」更聰明：修復頂部橫幅（略過空的 Debrid 資料夾並補足 6 部真實影片）、精準尺寸預載海報，並結合「我的片單」推薦。</item>
+        <item>可選「直接播放」模式與本機 JSON 偏好匯出/匯入（不含外掛與私密金鑰）。</item>
+        <item>兒童檔案更完善（播畢推薦亦套用年齡篩選），登出時不再重設應用程式語言。</item>
     </string-array>
 </resources>

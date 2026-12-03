@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Nyheter i den här versionen</string>
     <string name="notflix_whats_new_about_subtitle">Se ändringarna i version %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Temafärgväljare med tonad mörk bakgrund och anpassningsbar TV-gränssnittsstorlek (60 %–130 %) i Utseende.</item>
-        <item>«Gilla» och «Inte för mig» på detaljer och banner för bättre rekommendationer per profil.</item>
-        <item>Avsnittsbetyg använder nu SeriesGraph och TMDB som reserv så att nästan alla serier visar betyg.</item>
-        <item>Automatisk överhoppning av falska eller ocachade strömmar (upp till 10 försök) och snabbare autouppspelning av avsnitt.</item>
-        <item>Byt namn på tillägg, visa/dölj Topp 10-rader och välj mellan Notflix- eller systemtangentbord.</item>
-        <item>Förbättrade lokaliserade affischer och stabilitetsfixar.</item>
+        <item>Ny grupp-"Match" i sidomenyn: skanna QR-koden med era telefoner, svep och hitta tillsammans vad ni ska se.</item>
+        <item>Stöd för Plex Media Server, markera en hel serie som sedd och torrent-cache endast i arbetsminnet.</item>
+        <item>Förbättrade undertexter (ASS, PGS, VOBSUB, DVB, egen ASS/SSA-stil, valfri ljudsynk) samt hjälpskärm när tillägg saknas.</item>
+        <item>Smidigare Hem och smartare "För dig": hackfri banner, smart förladdning av affischer och rekommendationer även från Min lista.</item>
+        <item>Valfritt "Endast spela"-läge i Inställningar för direktuppspelning med ett klick (håll inne för detaljer).</item>
+        <item>Starkare barnprofiler: åldersfiltret gäller nu även för rekommendationer under "Liknande".</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-nyckel</string>
     <string name="notflix_tmdb_attribution">Den här produkten använder TMDB:s API men är inte godkänd eller certifierad av TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Inget av dina tillägg ger videor</string>
 </resources>

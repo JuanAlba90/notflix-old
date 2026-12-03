@@ -3,6 +3,7 @@ package com.nuvio.tv.data.local
 import android.util.Log
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
@@ -154,7 +155,8 @@ data class SubtitleStyleSettings(
     val outlineWidth: Int = 2, // 1-5
     val hdrStyleEnabled: Boolean = false,
     val hdrTextColor: Int = Color.White.toArgb(),
-    val hdrBrightness: Int = HDR_BRIGHTNESS_DEFAULT // 0-100, see hdrBrightnessFactor
+    val hdrBrightness: Int = HDR_BRIGHTNESS_DEFAULT, // 0-100, see hdrBrightnessFactor
+    val customizeAss: Boolean = false
 ) {
     /**
      * The style to render with: on HDR/Dolby Vision video with the override enabled, the HDR text
@@ -177,6 +179,7 @@ data class SubtitleStyleSettings(
     }
 
     companion object {
+        const val ASS_SIZE_DEFAULT = 100
         const val HDR_BRIGHTNESS_MIN = 0
         const val HDR_BRIGHTNESS_MAX = 100
         const val HDR_BRIGHTNESS_DEFAULT = 40
@@ -263,6 +266,7 @@ data class PlayerSettings(
     val libassRenderType: LibassRenderType = LibassRenderType.OVERLAY_OPEN_GL,
     val libassRenderScale: LibassRenderScale = LibassRenderScale.FULL,
     val subtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(),
+    val assSubtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(size = SubtitleStyleSettings.ASS_SIZE_DEFAULT),
     val bufferSettings: BufferSettings = BufferSettings(),
     // Audio settings
     val decoderPriority: Int = 1, // EXTENSION_RENDERER_MODE_ON (0=off, 1=on, 2=prefer)
@@ -314,12 +318,12 @@ data class PlayerSettings(
     val streamAutoPlayPriorityConfig: StreamAutoPlayPriorityConfig = StreamAutoPlayPriorityConfig(),
     val postPlayRecommendationsEnabled: Boolean = true,
     val postPlayMovieThresholdPercent: Int = DEFAULT_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
-    val streamAutoPlayNextEpisodeEnabled: Boolean = false,
+    val streamAutoPlayNextEpisodeEnabled: Boolean = true, // Notflix: the next episode starts by itself, as on Netflix.
     val streamAutoPlayNextEpisodeFallbackEnabled: Boolean = true,
     val streamAutoPlayPreferBingeGroupForNextEpisode: Boolean = true,
     val streamAutoPlayReuseBingeGroup: Boolean = false,
     val streamAutoPlayTimeoutSeconds: Int = 10,
-    val preloadNextEpisodeSources: Boolean = false,
+    val preloadNextEpisodeSources: Boolean = true,
     val stillWatchingEnabled: Boolean = false,
     val stillWatchingEpisodeThreshold: Int = DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD,
     val nextEpisodeThresholdMode: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE,
@@ -661,6 +665,15 @@ class PlayerSettingsDataStore @Inject constructor(
     private val subtitleHdrStyleEnabledKey = booleanPreferencesKey("subtitle_hdr_style_enabled")
     private val subtitleHdrTextColorKey = intPreferencesKey("subtitle_hdr_text_color")
     private val subtitleHdrBrightnessKey = intPreferencesKey("subtitle_hdr_brightness")
+    private val subtitleCustomizeAssKey = booleanPreferencesKey("subtitle_customize_ass")
+    private val assSubtitleSizeKey = intPreferencesKey("ass_subtitle_size")
+    private val assSubtitleVerticalOffsetKey = intPreferencesKey("ass_subtitle_vertical_offset")
+    private val assSubtitleBoldKey = booleanPreferencesKey("ass_subtitle_bold")
+    private val assSubtitleTextColorKey = intPreferencesKey("ass_subtitle_text_color")
+    private val assSubtitleBackgroundColorKey = intPreferencesKey("ass_subtitle_background_color")
+    private val assSubtitleOutlineEnabledKey = booleanPreferencesKey("ass_subtitle_outline_enabled")
+    private val assSubtitleOutlineColorKey = intPreferencesKey("ass_subtitle_outline_color")
+    private val assSubtitleOutlineWidthKey = intPreferencesKey("ass_subtitle_outline_width")
 
     // Buffer settings keys
     private val minBufferMsKey = intPreferencesKey("min_buffer_ms")
@@ -1011,7 +1024,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     PlayerSettings.MIN_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
                     PlayerSettings.MAX_POST_PLAY_MOVIE_THRESHOLD_PERCENT
                 ),
-                streamAutoPlayNextEpisodeEnabled = prefs[streamAutoPlayNextEpisodeEnabledKey] ?: false,
+                streamAutoPlayNextEpisodeEnabled = prefs[streamAutoPlayNextEpisodeEnabledKey] ?: true,
                 streamAutoPlayNextEpisodeFallbackEnabled = prefs[streamAutoPlayNextEpisodeFallbackEnabledKey] ?: true,
                 streamAutoPlayPreferBingeGroupForNextEpisode =
                     prefs[streamAutoPlayPreferBingeGroupForNextEpisodeKey] ?: true,
@@ -1020,7 +1033,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 streamAutoPlayTimeoutSeconds = PlayerSettings.applyLegacyTimeoutSentinelMigration(
                     prefs[streamAutoPlayTimeoutSecondsKey]
                 ),
-                preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: false,
+                preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: true,
                 stillWatchingEnabled = prefs[stillWatchingEnabledKey] ?: false,
                 stillWatchingEpisodeThreshold = prefs[stillWatchingEpisodeThresholdKey]
                     ?.coerceIn(
@@ -1119,7 +1132,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     backBufferDurationMs = prefs[backBufferDurationMsKey] ?: BufferSettings.DEFAULT_BACK_BUFFER_DURATION_MS,
                     retainBackBufferFromKeyframe = prefs[retainBackBufferFromKeyframeKey] ?: false
                 )
-            )
+            ).withAssSubtitleStyle(prefs)
         } catch (e: ClassCastException) {
             Log.w("PlayerSettingsDataStore", "Corrupt preference value, using defaults", e)
             PlayerSettings()
@@ -1677,14 +1690,62 @@ class PlayerSettingsDataStore @Inject constructor(
             else prefs.remove(subtitleSecondaryLanguageKey)
         }
     }
-    suspend fun setSubtitleSize(size: Int) { store().edit { it[subtitleSizeKey] = size.coerceIn(50, 200) } }
-    suspend fun setSubtitleVerticalOffset(offset: Int) { store().edit { it[subtitleVerticalOffsetKey] = offset.coerceIn(-20, 50) } }
-    suspend fun setSubtitleBold(bold: Boolean) { store().edit { it[subtitleBoldKey] = bold } }
-    suspend fun setSubtitleTextColor(color: Int) { store().edit { it[subtitleTextColorKey] = color } }
-    suspend fun setSubtitleBackgroundColor(color: Int) { store().edit { it[subtitleBackgroundColorKey] = color } }
-    suspend fun setSubtitleOutlineEnabled(enabled: Boolean) { store().edit { it[subtitleOutlineEnabledKey] = enabled } }
-    suspend fun setSubtitleOutlineColor(color: Int) { store().edit { it[subtitleOutlineColorKey] = color } }
-    suspend fun setSubtitleOutlineWidth(width: Int) { store().edit { it[subtitleOutlineWidthKey] = width.coerceIn(1, 5) } }
+    suspend fun setSubtitleSize(size: Int, ass: Boolean = false) {
+        store().edit { it[if (ass) assSubtitleSizeKey else subtitleSizeKey] = size.coerceIn(50, 200) }
+    }
+    suspend fun setSubtitleVerticalOffset(offset: Int, ass: Boolean = false) {
+        store().edit { it[if (ass) assSubtitleVerticalOffsetKey else subtitleVerticalOffsetKey] = offset.coerceIn(-20, 50) }
+    }
+    suspend fun setSubtitleBold(bold: Boolean, ass: Boolean = false) {
+        store().edit { it[if (ass) assSubtitleBoldKey else subtitleBoldKey] = bold }
+    }
+    suspend fun setSubtitleTextColor(color: Int, ass: Boolean = false) {
+        store().edit { it[if (ass) assSubtitleTextColorKey else subtitleTextColorKey] = color }
+    }
+    suspend fun setSubtitleBackgroundColor(color: Int, ass: Boolean = false) {
+        store().edit { it[if (ass) assSubtitleBackgroundColorKey else subtitleBackgroundColorKey] = color }
+    }
+    suspend fun setSubtitleOutlineEnabled(enabled: Boolean, ass: Boolean = false) {
+        store().edit { it[if (ass) assSubtitleOutlineEnabledKey else subtitleOutlineEnabledKey] = enabled }
+    }
+    suspend fun setSubtitleOutlineColor(color: Int, ass: Boolean = false) {
+        store().edit { it[if (ass) assSubtitleOutlineColorKey else subtitleOutlineColorKey] = color }
+    }
+    suspend fun setSubtitleOutlineWidth(width: Int, ass: Boolean = false) {
+        store().edit { it[if (ass) assSubtitleOutlineWidthKey else subtitleOutlineWidthKey] = width.coerceIn(1, 5) }
+    }
+    suspend fun setSubtitleCustomizeAss(enabled: Boolean) {
+        store().edit { it[subtitleCustomizeAssKey] = enabled }
+    }
+    suspend fun resetAssSubtitleAppearance() {
+        store().edit { prefs ->
+            prefs.remove(assSubtitleSizeKey)
+            prefs.remove(assSubtitleVerticalOffsetKey)
+            prefs.remove(assSubtitleBoldKey)
+            prefs.remove(assSubtitleTextColorKey)
+            prefs.remove(assSubtitleBackgroundColorKey)
+            prefs.remove(assSubtitleOutlineEnabledKey)
+            prefs.remove(assSubtitleOutlineColorKey)
+            prefs.remove(assSubtitleOutlineWidthKey)
+            prefs.remove(subtitleCustomizeAssKey)
+        }
+    }
+    private fun PlayerSettings.withAssSubtitleStyle(prefs: Preferences): PlayerSettings {
+        val defaults = SubtitleStyleSettings()
+        return copy(
+            assSubtitleStyle = subtitleStyle.copy(
+                size = prefs[assSubtitleSizeKey] ?: SubtitleStyleSettings.ASS_SIZE_DEFAULT,
+                verticalOffset = prefs[assSubtitleVerticalOffsetKey] ?: defaults.verticalOffset,
+                bold = prefs[assSubtitleBoldKey] ?: defaults.bold,
+                textColor = prefs[assSubtitleTextColorKey] ?: defaults.textColor,
+                backgroundColor = prefs[assSubtitleBackgroundColorKey] ?: defaults.backgroundColor,
+                outlineEnabled = prefs[assSubtitleOutlineEnabledKey] ?: defaults.outlineEnabled,
+                outlineColor = prefs[assSubtitleOutlineColorKey] ?: defaults.outlineColor,
+                outlineWidth = (prefs[assSubtitleOutlineWidthKey] ?: defaults.outlineWidth).coerceIn(1, 5),
+                customizeAss = prefs[subtitleCustomizeAssKey] ?: false
+            )
+        )
+    }
     suspend fun setSubtitleHdrStyleEnabled(enabled: Boolean) { store().edit { it[subtitleHdrStyleEnabledKey] = enabled } }
     suspend fun setSubtitleHdrTextColor(color: Int) { store().edit { it[subtitleHdrTextColorKey] = color } }
     suspend fun setSubtitleHdrBrightness(brightness: Int) {

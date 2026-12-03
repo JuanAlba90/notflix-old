@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versija %1$s</string>
     <string name="notflix_tv_whats_new_ack">Supratau</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: prisijunkite kodu svetainėje plex.tv/link.</item>
-        <item>Savi plakatai (BetterPoster, RPDB…) sinchronizuojami tarp televizoriaus ir telefono, o eilutes „Mano sąrašas“ ir „Tau“ galima paslėpti.</item>
-        <item>Subtitrai rodo tikrąjį pavadinimą ir formatą, su atskiru ASS/SSA stiliumi ir pasirenkamu sinchronizavimu pagal garsą.</item>
-        <item>Tėvų gidas beveik visada, o kita serija įkeliama iš anksto, kad prasidėtų iš karto.</item>
+        <item>Naujas „Anonsai“ skirtukas: braukite populiarių filmų anonsus per visą ekraną. Galima išjungti skiltyje Nustatymai › Pradžia.</item>
+        <item>Nauja „Kita serija“ kortelė serijos pabaigoje („Žiūrėti titrus“ ir 5 s atgalinis skaičiavimas), o pažymėjimas kaip peržiūrėto pašalina iš „Tęsti žiūrėjimą“.</item>
+        <item>„Plex Media Server“ palaikymas, tikri subtitrų pavadinimai su formato žymėmis (ASS, PGS, VOBSUB, DVB) ir pagalbos ekranas be priedų.</item>
+        <item>Greitesnis Pradžios ekranas ir išmanesnis „Tau“: pataisytas baneris (iki 6 tikrų pavadinimų be tuščių Debrid aplankų), tikslus plakatų įkėlimas ir rekomendacijos iš Mano sąrašo.</item>
+        <item>Pasirenkamas „Tik leisti“ režimas ir vietinis JSON nustatymų eksportas/importas (be priedų ir privačių raktų).</item>
+        <item>Saugesni vaikų profiliai (amžiaus filtras pabaigos rekomendacijose), o atsijungus programėlės kalba nebepasikeičia.</item>
     </string-array>
 </resources>

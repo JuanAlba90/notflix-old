@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Compris</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server : connectez-vous avec un code sur plex.tv/link.</item>
-        <item>Affiches personnalisées (BetterPoster, RPDB…) synchronisées entre TV et téléphone, et vous pouvez masquer les rangées « Ma liste » et « Pour vous ».</item>
-        <item>Les sous-titres affichent leur vrai nom et leur format, avec un style séparé pour ASS/SSA et une synchronisation audio facultative.</item>
-        <item>Guide parental presque toujours, et l&apos;épisode suivant est préchargé pour démarrer aussitôt.</item>
+        <item>Nouvel onglet Bandes-annonces : balayez des bandes-annonces plein écran des titres populaires. Désactivable dans Paramètres › Accueil.</item>
+        <item>Nouvelle carte « Épisode suivant » en fin d’épisode (« Voir le générique » et compte à rebours de 5 s), et marquer comme vu retire le titre de « Reprendre la lecture ».</item>
+        <item>Prise en charge de Plex Media Server, vrais noms de sous-titres avec badge de format (ASS, PGS, VOBSUB, DVB) et écran d’aide sans extension.</item>
+        <item>Accueil plus rapide et « Pour vous » plus malin : bannière corrigée (jusqu’à 6 vrais titres sans dossiers Debrid vides), préchargement exact des affiches et recommandations via Ma liste.</item>
+        <item>Mode « Lecture directe » en option et export/import local des préférences en JSON (sans extensions ni clés privées).</item>
+        <item>Profils enfants renforcés (filtre d’âge sur les recommandations de fin) et la langue de l’app ne se réinitialise plus à la déconnexion.</item>
     </string-array>
 </resources>

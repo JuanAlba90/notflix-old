@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">このバージョンの新機能</string>
     <string name="notflix_whats_new_about_subtitle">バージョン %1$s の変更点を見る</string>
     <string-array name="notflix_whats_new_items">
-        <item>外観設定にテーマカラー（色味付きダーク背景）とカスタマイズ可能なTVインターフェースサイズ（60%〜130%）を追加。</item>
-        <item>詳細画面とバナーに「いいね」「興味なし」ボタンを追加し、プロフィールごとのおすすめ精度を向上。</item>
-        <item>エピソード評価にSeriesGraphとTMDBのフォールバックを追加し、ほぼすべての作品で評価を表示。</item>
-        <item>ダミーや未キャッシュのストリームを自動スキップ（最大10回）し、エピソードの自動再生を高速化。</item>
-        <item>アドオン名の変更、Top 10行の表示切替、Notflixまたはシステム検索キーボードの選択に対応。</item>
-        <item>ローカライズされたポスター表示の改善と安定性の向上。</item>
+        <item>サイドバーに新機能「Match」を追加：スマホでQRコードを読み取り、スワイプしてみんなで見る作品を決められます。</item>
+        <item>Plex Media Server対応、シリーズ全体の視聴済みマーク、メモリのみのトレントキャッシュに対応しました。</item>
+        <item>字幕を改善（ASS/PGS/VOBSUB/DVB、ASS/SSA専用スタイル、音声同期オプション）し、アドオン未導入時のヘルプ画面を追加。</item>
+        <item>ホームと「おすすめ」を強化：滑らかなバナー、賢いポスター先読み、マイリストを反映したおすすめ表示。</item>
+        <item>設定にオプションの「直接再生」モードを追加：クリックで即再生（長押しで詳細画面）。</item>
+        <item>キッズプロフィールを強化：年齢フィルターが「似ている作品」にも適用されるようになりました。</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflixキー</string>
     <string name="notflix_tmdb_attribution">この製品はTMDB APIを使用していますが、TMDBによって承認または認定されていません。</string>
+    <string name="notflix_no_stream_addons_title">どのアドオンも動画を提供していません</string>
 </resources>

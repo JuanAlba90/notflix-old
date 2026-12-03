@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Bu sürümdeki yenilikler</string>
     <string name="notflix_whats_new_about_subtitle">%1$s sürümündeki değişikliklere bakın</string>
     <string-array name="notflix_whats_new_items">
-        <item>Görünümde renk tonlu koyu arka planlı tema rengi seçici ve özelleştirilebilir TV arayüz boyutu (%60–%130).</item>
-        <item>Profil bazında önerileri iyileştirmek için ayrıntılar ve afişte «Beğendim» / «Bana göre değil» düğmeleri.</item>
-        <item>Bölüm puanları artık SeriesGraph ve TMDB yedeğini kullanıyor; neredeyse her dizide puan görünüyor.</item>
-        <item>Sahte veya önbelleksiz akışları otomatik atlama (10 denemeye kadar) ve daha hızlı bölüm otomatik oynatma.</item>
-        <item>Eklentileri yeniden adlandırma, Top 10 satırlarını açıp kapatma ve Notflix veya sistem arama klavyesi seçimi.</item>
-        <item>Geliştirilmiş yerelleştirilmiş afişler ve kararlılık düzeltmeleri.</item>
+        <item>Yan menüde yeni grup "Match": telefonlardan QR kodu tarayın, kaydırın ve birlikte ne izleyeceğinizi bulun.</item>
+        <item>Plex Media Server desteği, tüm diziyi izlendi olarak işaretleme ve yalnızca bellekte torrent önbelleği seçeneği.</item>
+        <item>Gelişmiş altyazılar (ASS, PGS, VOBSUB, DVB, ayrı ASS/SSA stili, isteğe bağlı ses senkronu) ve eklenti yokken yardım ekranı.</item>
+        <item>Daha akıcı Ana Sayfa ve daha akıllı "Senin İçin": takılmayan banner, akıllı poster ön yükleme ve Listem’den de öneriler.</item>
+        <item>Ayarlar’da isteğe bağlı "Yalnızca Oynat" modu: tek tıkla anında oynatın (detaylar için basılı tutun).</item>
+        <item>Daha güvenli çocuk profilleri: yaş filtresi artık "Benzer" önerilerinde de uygulanıyor.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix anahtarı</string>
     <string name="notflix_tmdb_attribution">Bu ürün TMDB API\'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.</string>
+    <string name="notflix_no_stream_addons_title">Eklentilerinin hiçbiri video sağlamıyor</string>
 </resources>

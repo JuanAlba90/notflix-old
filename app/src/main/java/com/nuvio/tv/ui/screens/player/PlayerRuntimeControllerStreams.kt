@@ -27,6 +27,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -34,6 +35,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /** Hard ceiling for next-episode stream search to prevent hanging forever. */
 private const val NEXT_EPISODE_HARD_TIMEOUT_MS = 120_000L
+// Notflix: seconds the "Next episode" button fills before the next episode starts (Netflix-like).
+private const val NEXT_EPISODE_COUNTDOWN_SECONDS = 5
 private const val CLOUD_LIBRARY_AUTO_NEXT_TIMEOUT_MS = 65_000L
 
 /**
@@ -1417,39 +1420,43 @@ internal fun PlayerRuntimeController.checkShortPlaceholderSource(durationMs: Lon
         placeholderStreamKeys += failedKeys
         val installedAddonOrder = streamAddonsFor(request.videoId).map { it.displayName }
         val preferredServerNames = serverStreams.preferredSourceNames(request.type, request.videoId)
-        var data: List<AddonStreams> = emptyList()
-        streamRepository.getStreamsFromAllAddons(
+        suspend fun pick(data: List<AddonStreams>): Stream? {
+            val candidates = StreamAutoPlaySelector.orderAddonStreams(data, installedAddonOrder, preferredServerNames)
+                .flatMap { it.streams }
+                .filterNot { stream ->
+                    val candidateUrl = stream.getStreamUrl()
+                    !StreamAutoPlaySelector.isCachedForPriority(stream) ||
+                        candidateUrl == url || placeholderKeysFor(
+                        addonName = stream.addonName,
+                        filename = stream.behaviorHints?.filename,
+                        urlFilename = candidateUrl?.let(::streamFilenameFromUrl),
+                        description = stream.description,
+                        infoHash = stream.infoHash ?: stream.clientResolve?.infoHash
+                    ).any { it in placeholderStreamKeys }
+                }
+            return withContext(Dispatchers.Default) {
+                StreamAutoPlaySelector.selectAutoPlayStream(
+                    streams = candidates,
+                    mode = mode,
+                    regexPattern = settings.streamAutoPlayRegex,
+                    source = settings.streamAutoPlaySource,
+                    installedAddonNames = installedAddonOrder.toSet(),
+                    selectedAddons = settings.streamAutoPlaySelectedAddons,
+                    selectedPlugins = settings.streamAutoPlaySelectedPlugins,
+                    priorityList = settings.streamAutoPlayPriorityList,
+                    carryPriorityAudioLanguage = true
+                )
+            }
+        }
+        // Results arrive add-on by add-on: switch as soon as one fits, like the phone, instead of
+        // waiting for the slowest add-on (promoter, 28-11: the TV took much longer to skip a trap clip).
+        val picked = streamRepository.getStreamsFromAllAddons(
             type = request.type,
             videoId = request.videoId,
             season = request.season,
             episode = request.episode
-        ).collect { result -> if (result is NetworkResult.Success) data = result.data }
-        val candidates = StreamAutoPlaySelector.orderAddonStreams(data, installedAddonOrder, preferredServerNames)
-            .flatMap { it.streams }
-            .filterNot { stream ->
-                val candidateUrl = stream.getStreamUrl()
-                !StreamAutoPlaySelector.isCachedForPriority(stream) ||
-                    candidateUrl == url || placeholderKeysFor(
-                    addonName = stream.addonName,
-                    filename = stream.behaviorHints?.filename,
-                    urlFilename = candidateUrl?.let(::streamFilenameFromUrl),
-                    description = stream.description,
-                    infoHash = stream.infoHash ?: stream.clientResolve?.infoHash
-                ).any { it in placeholderStreamKeys }
-            }
-        val picked = withContext(Dispatchers.Default) {
-            StreamAutoPlaySelector.selectAutoPlayStream(
-                streams = candidates,
-                mode = mode,
-                regexPattern = settings.streamAutoPlayRegex,
-                source = settings.streamAutoPlaySource,
-                installedAddonNames = installedAddonOrder.toSet(),
-                selectedAddons = settings.streamAutoPlaySelectedAddons,
-                selectedPlugins = settings.streamAutoPlaySelectedPlugins,
-                priorityList = settings.streamAutoPlayPriorityList,
-                carryPriorityAudioLanguage = true
-            )
-        } ?: return@launch
+        ).mapNotNull { result -> (result as? NetworkResult.Success)?.data?.let { pick(it) } }
+            .firstOrNull() ?: return@launch
         // The user may have changed source or episode meanwhile.
         if (currentStreamUrl != url) return@launch
         placeholderFallbackAttempts++
@@ -2329,7 +2336,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
             }
             if (streamToPlay != null) {
                 val sourceName = (streamToPlay.name?.takeIf { it.isNotBlank() } ?: streamToPlay.addonName).trim()
-                for (remaining in 3 downTo 1) {
+                for (remaining in NEXT_EPISODE_COUNTDOWN_SECONDS downTo 1) {
                     _uiState.update { current ->
                         val episodeForMode = current.nextEpisode ?: nextInfo
                         current.copy(

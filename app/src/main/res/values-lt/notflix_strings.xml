@@ -193,13 +193,14 @@
     <string name="notflix_whats_new_about_title">Kas naujo šioje versijoje</string>
     <string name="notflix_whats_new_about_subtitle">Peržiūrėkite %1$s versijos pakeitimus</string>
     <string-array name="notflix_whats_new_items">
-        <item>Temos spalvos pasirinkimas su tamsiu atspalviu fonu ir pritaikomu TV sąsajos dydžiu (60 %–130 %) skiltyje Išvaizda.</item>
-        <item>Mygtukai «Patinka» ir «Nedomina» aprašymuose ir juostoje tikslesnėms rekomendacijoms pagal profilį.</item>
-        <item>Serijų įvertinimai dabar naudoja SeriesGraph ir TMDB kaip atsarginius šaltinius, todėl įvertinimai rodomi beveik visiems serialams.</item>
-        <item>Automatinis netikrų ar neišsaugotų talpykloje srautų praleidimas (iki 10 bandymų) ir greitesnis serijų automatinis paleidimas.</item>
-        <item>Priedų pervadinimas, Top 10 eilučių perjungiklis ir Notflix arba sistemos paieškos klaviatūros pasirinkimas.</item>
-        <item>Patobulinti lokalizuoti plakatai ir stabilumo pataisymai.</item>
+        <item>Naujas grupinis „Match“ šoniniame meniu: nuskaitykite QR kodą telefonais, braukite ir kartu išsirinkite, ką žiūrėti.</item>
+        <item>„Plex Media Server“ palaikymas, viso serialo pažymėjimas kaip peržiūrėto ir torentų talpykla tik atmintyje.</item>
+        <item>Patobulinti subtitrai (ASS, PGS, VOBSUB, DVB, atskiras ASS/SSA stilius, pasirenkamas garso sinchronizavimas) ir pagalbos ekranas be priedų.</item>
+        <item>Sklandesnis Pradžios ekranas ir išmanesnis „Tau“: sklandus reklamjuostės judėjimas, išankstinis plakatų įkėlimas ir rekomendacijos iš Mano sąrašo.</item>
+        <item>Pasirenkamas „Tik leisti“ režimas Nustatymuose greitam paleidimui vienu paspaudimu (laikykite paspaudę, kad atidarytumėte aprašymą).</item>
+        <item>Saugesni vaikų profiliai: amžiaus filtras dabar taikomas ir „Panašūs“ rekomendacijoms.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix raktas</string>
     <string name="notflix_tmdb_attribution">Šis produktas naudoja TMDB API, tačiau jo nepalaiko ir nesertifikuoja TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Nė vienas tavo priedas neteikia vaizdo įrašų</string>
 </resources>

@@ -143,6 +143,7 @@ sealed class Screen(val route: String) {
     data object Library : Screen("library")
     data object Downloads : Screen("downloads")
     data object Calendar : Screen("calendar")
+    data object Match : Screen("notflix_match")
     data object Settings : Screen("settings")
     data object Tracking : Screen("trakt")
     data object WatchParty : Screen("watch_party?code={code}") {

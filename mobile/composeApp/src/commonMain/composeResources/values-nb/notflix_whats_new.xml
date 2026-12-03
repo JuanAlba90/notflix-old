@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versjon %1$s</string>
     <string name="notflix_tv_whats_new_ack">Skjønner</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: logg inn med en kode på plex.tv/link.</item>
-        <item>Egne plakater (BetterPoster, RPDB…) synkronisert mellom tv og mobil, og du kan skjule radene «Min liste» og «For deg».</item>
-        <item>Undertekster viser sitt ekte navn og format, med egen ASS/SSA-stil og valgfri synkronisering etter lyden.</item>
-        <item>Foreldreveiledning nesten alltid, og neste episode forhåndslastes så den starter med en gang.</item>
+        <item>Ny Trailere-fane: sveip gjennom fullskjermstrailere for populære titler. Kan slås av under Innstillinger › Hjem.</item>
+        <item>Nytt «Neste episode»-kort på slutten av episoden («Se rulletekst» og 5 s nedtelling), og å merke som sett fjerner tittelen fra Fortsett å se.</item>
+        <item>Støtte for Plex Media Server, ekte undertekstnavn med formatmerker (ASS, PGS, VOBSUB, DVB) og hjelpeskjerm når tillegg mangler.</item>
+        <item>Raskere Hjem og smartere «For deg»: fikset banner (opptil 6 ekte titler uten tomme Debrid-mapper), nøyaktig forhåndslasting av plakater og anbefalinger fra Min liste.</item>
+        <item>Valgfri «Kun spill av»-modus og lokal JSON-eksport/import av innstillinger (uten tillegg eller private nøkler).</item>
+        <item>Sterkere barneprofiler (aldersfilter på anbefalinger etter avspilling) og appspråket tilbakestilles ikke lenger ved utlogging.</item>
     </string-array>
 </resources>

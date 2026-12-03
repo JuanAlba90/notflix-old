@@ -1,6 +1,6 @@
 <resources>
     <string name="settings_media_servers">Máy chủ đa phương tiện</string>
-    <string name="settings_media_servers_subtitle">Kết nối Jellyfin hoặc Emby để duyệt và phát thư viện của riêng bạn.</string>
+    <string name="settings_media_servers_subtitle">Kết nối Jellyfin, Emby hoặc Plex để duyệt và phát thư viện của riêng bạn.</string>
     <string name="servers_section_connected">Máy chủ</string>
     <string name="servers_section_add">Thêm Máy chủ</string>
     <string name="servers_empty">Chưa kết nối máy chủ nào</string>
@@ -57,4 +57,34 @@
     <string name="library_servers_empty_title">Không có thư viện nào được chọn</string>
     <string name="library_servers_empty_message">Chọn thư viện nào sẽ hiển thị trong Cài đặt, tại mục Nội dung &amp; Khám phá, rồi đến Máy chủ đa phương tiện.</string>
     <string name="library_server_load_failed">Không thể tải %1$s</string>
+    <string name="servers_failure_remote_playback">Bên ngoài mạng gia đình, Plex chỉ cho phép phát từ máy chủ này khi có Plex Pass hoặc Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Đang chờ nhập mã…</string>
+    <string name="plex_servers_title">Chọn máy chủ</string>
+    <string name="plex_servers_subtitle">Đã đăng nhập Plex với tên %1$s.</string>
+    <string name="plex_servers_finding">Đang tìm máy chủ của bạn…</string>
+    <string name="plex_servers_checking">Đang kiểm tra cách truy cập từng máy chủ…</string>
+    <string name="plex_servers_none">Không có Plex Media Server nào cho tài khoản này.</string>
+    <string name="plex_server_owned">Máy chủ của bạn</string>
+    <string name="plex_server_shared">Được chia sẻ với bạn</string>
+    <string name="plex_reach_local">Mạng gia đình</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay giới hạn chất lượng video</string>
+    <string name="plex_users_title">Chọn người dùng Plex Home</string>
+    <string name="plex_users_subtitle">Ai đang xem trên %1$s?</string>
+    <string name="plex_user_admin">Quản trị viên</string>
+    <string name="plex_user_managed">Người dùng được quản lý</string>
+    <string name="plex_pin_wrong">Sai PIN. Hãy thử lại.</string>
+    <string name="plex_signing_in">Đang đăng nhập…</string>
+    <string name="plex_add_description">Đăng nhập bằng mã tại plex.tv/link.</string>
+    <string name="plex_sign_in_subtitle">Liên kết TV này với tài khoản Plex của bạn. Mật khẩu Plex không bao giờ được nhập ở đây.</string>
+    <string name="plex_code_starting">Đang lấy mã…</string>
+    <string name="plex_code_instructions">Trên điện thoại hoặc máy tính, mở %1$s, đăng nhập Plex và nhập mã này.</string>
+    <string name="plex_code_expired">Mã này đã hết hạn.</string>
+    <string name="plex_new_code">Mã mới</string>
+    <string name="plex_reach_offline">Ngoại tuyến</string>
+    <string name="plex_reach_offline_detail">Không truy cập được từ TV này</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN của %1$s</string>
 </resources>

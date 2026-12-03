@@ -29,6 +29,8 @@ import com.nuvio.tv.core.network.NoDelaySocketFactory
 import com.nuvio.tv.data.local.ImagePerformancePreferences
 import com.nuvio.tv.data.local.SentrySettingsDataStore
 import com.nuvio.tv.data.mediaserver.ServerUserStateProjection
+import com.nuvio.tv.data.mediaserver.plex.PlexArtworkInterceptor
+import com.nuvio.tv.data.mediaserver.plex.PlexArtworkSigner
 import com.nuvio.tv.data.simkl.SimklAnimeIdPreferenceHolder
 import dagger.hilt.android.HiltAndroidApp
 import okhttp3.Cookie
@@ -48,6 +50,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var imagePerformancePreferences: ImagePerformancePreferences
     @Inject lateinit var simklAnimeIdPreferenceHolder: SimklAnimeIdPreferenceHolder
     @Inject lateinit var serverUserStateProjection: ServerUserStateProjection
+    @Inject lateinit var plexArtworkSigner: PlexArtworkSigner
 
     companion object {
         /**
@@ -83,8 +86,11 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         SentryInitializer.start(this, sentrySettingsDataStore)
         PluginRuntimeHooks.onApplicationCreate(this)
-        androidTvChannelSyncService.start()
         serverUserStateProjection.start()
+        // Defer Android TV channel sync until after the first UI frame so cold start stays snappy on 2 GB boxes.
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            androidTvChannelSyncService.start()
+        }
         // Load locale synchronously so it's available before Activity.attachBaseContext.
         // SharedPreferences reads are fast (cached in memory after first access).
         val tag = getSharedPreferences("app_locale", Context.MODE_PRIVATE)
@@ -94,6 +100,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.ui.appearance.NotflixAccent.initialize(this)
         com.nuvio.tv.ui.screens.search.NotflixSearchModePreference.initialize(this)
         com.nuvio.tv.data.local.NotflixTitleFeedbackStore.initialize(this)
+        com.nuvio.tv.data.local.NotflixWatchLog.initialize(this)
+        com.nuvio.tv.data.local.NotflixDirectPlayPreference.initialize(this)
     }
 
     override fun newImageLoader(context: android.content.Context): ImageLoader {
@@ -104,11 +112,14 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             }
             OkHttpClient.Builder()
                 .dispatcher(imageDispatcher)
+                .connectionPool(okhttp3.ConnectionPool(16, 2, TimeUnit.MINUTES))
                 .dns(IPv4FirstDns())
                 .socketFactory(NoDelaySocketFactory)
                 .connectTimeout(4, TimeUnit.SECONDS)
                 .readTimeout(5, TimeUnit.SECONDS)
                 .callTimeout(8, TimeUnit.SECONDS)
+                .addInterceptor(PlexArtworkInterceptor { if (::plexArtworkSigner.isInitialized) plexArtworkSigner else null })
+                .addNetworkInterceptor(PlexArtworkInterceptor.Token { if (::plexArtworkSigner.isInitialized) plexArtworkSigner else null })
                 .addInterceptor { chain ->
                     try {
                         chain.proceed(chain.request())

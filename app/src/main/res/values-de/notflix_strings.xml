@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Neu in dieser Version</string>
     <string name="notflix_whats_new_about_subtitle">Sieh dir die Änderungen der Version %1$s an</string>
     <string-array name="notflix_whats_new_items">
-        <item>Farbthema-Auswahl mit getöntem dunklem Hintergrund und anpassbarer TV-Oberflächengröße (60 %–130 %) unter Darstellung.</item>
-        <item>«Gefällt mir» und «Nicht mein Fall» in Details und Banner für bessere Empfehlungen je Profil.</item>
-        <item>Episodenbewertungen nutzen jetzt SeriesGraph und TMDB als Rückfall, sodass fast jede Serie Bewertungen zeigt.</item>
-        <item>Automatisches Überspringen von Platzhalter- oder nicht zwischengespeicherten Streams (bis zu 10 Versuche) und schnellerer Episoden-Autoplay.</item>
-        <item>Add-ons umbenennen, Top-10-Reihen ein-/ausblenden und zwischen Notflix- oder Systemtastatur wählen.</item>
-        <item>Verbesserte lokalisierte Poster (bevorzugt Cover mit Titel) und Stabilitätskorrekturen.</item>
+        <item>Neues Gruppen-„Match“ im Seitenmenü: QR-Code mit den Handys scannen, wischen und gemeinsam entscheiden, was läuft.</item>
+        <item>Unterstützung für Plex Media Server, ganze Serie als gesehen markieren und Torrent-Cache nur im Arbeitsspeicher.</item>
+        <item>Verbesserte Untertitel (ASS, PGS, VOBSUB, DVB, eigener ASS/SSA-Stil, optionale Audio-Sync) und Hilfebildschirm ohne Add-ons.</item>
+        <item>Flüssigere Startseite und schlaueres „Für dich“: ruckelfreies Banner, smartes Poster-Vorladen und Empfehlungen auch aus „Meine Liste“.</item>
+        <item>Optionaler „Nur Abspielen“-Modus in den Einstellungen für sofortigen Start per Klick (gedrückt halten für Details).</item>
+        <item>Stärkere Kinderprofile: Der Altersfilter gilt jetzt auch für „Ähnliche“-Empfehlungen.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-Schlüssel</string>
     <string name="notflix_tmdb_attribution">Dieses Produkt verwendet die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.</string>
+    <string name="notflix_no_stream_addons_title">Keines deiner Add-ons liefert Videos</string>
 </resources>

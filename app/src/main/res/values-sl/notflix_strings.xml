@@ -193,13 +193,14 @@
     <string name="notflix_whats_new_about_title">Novosti v tej različici</string>
     <string name="notflix_whats_new_about_subtitle">Oglejte si spremembe v različici %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Izbira barve teme z obarvanim temnim ozadjem in prilagodljiva velikost TV-vmesnika (60 %–130 %) v Videzu.</item>
-        <item>Gumba «Všeč mi je» in «Ne zanima me» pri podrobnostih in pasici za boljša priporočila po profilu.</item>
-        <item>Ocene epizod zdaj kot rezervo uporabljajo SeriesGraph in TMDB, zato ima skoraj vsaka serija ocene.</item>
-        <item>Samodejno preskakovanje lažnih ali nepredpomnjenih tokov (do 10 poskusov) in hitrejše samodejno predvajanje epizod.</item>
-        <item>Preimenovanje dodatkov, preklop vrstic Top 10 in izbira med tipkovnico Notflix ali sistemsko.</item>
-        <item>Izboljšani lokalizirani plakati in popravki stabilnosti.</item>
+        <item>Nov skupinski »Match« v stranskem meniju: skenirajte kodo QR s telefoni, podrsajte in skupaj izberite, kaj boste gledali.</item>
+        <item>Podpora za Plex Media Server, označevanje celotne serije kot ogledane in predpomnilnik torrentov samo v pomnilniku.</item>
+        <item>Izboljšani podnapisi (ASS, PGS, VOBSUB, DVB, ločen slog ASS/SSA in izbirna zvočna sinhronizacija) ter zaslon pomoči brez dodatkov.</item>
+        <item>Bolj tekoč Domov in pametnejši »Za vas«: pasica brez zatikanja, prednalaganje plakatov in priporočila tudi iz Mojega seznama.</item>
+        <item>Izbirni način »Samo predvajanje« v Nastavitvah za takojšen zagon z enim klikom (dolg pritisk za podrobnosti).</item>
+        <item>Močnejši otroški profili: starostni filter zdaj velja tudi za priporočila »Podobno«.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Ključ Notflix</string>
     <string name="notflix_tmdb_attribution">Ta izdelek uporablja API TMDB, vendar ga TMDB ne podpira ali potrjuje.</string>
+    <string name="notflix_no_stream_addons_title">Noben od tvojih dodatkov ne ponuja videoposnetkov</string>
 </resources>

@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versie %1$s</string>
     <string name="notflix_tv_whats_new_ack">Begrepen</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: log in met een code op plex.tv/link.</item>
-        <item>Eigen posters (BetterPoster, RPDB…) gesynchroniseerd tussen tv en telefoon, en je kunt de rijen ‘Mijn lijst’ en ‘Voor jou’ verbergen.</item>
-        <item>Ondertitels tonen hun echte naam en formaat, met een aparte ASS/SSA-stijl en optionele synchronisatie op audio.</item>
-        <item>Bijna altijd een ouderlijke gids, en de volgende aflevering wordt vooraf geladen zodat die meteen start.</item>
+        <item>Nieuw tabblad Trailers: swipe door schermvullende trailers van populaire titels. Uit te zetten via Instellingen › Startscherm.</item>
+        <item>Nieuwe kaart "Volgende aflevering" aan het einde ("Aftiteling kijken" en 5 s aftellen), en markeren als bekeken verwijdert de titel uit Verder kijken.</item>
+        <item>Ondersteuning voor Plex Media Server, echte ondertitelnamen met formaatbadges (ASS, PGS, VOBSUB, DVB) en een hulpscherm zonder add-ons.</item>
+        <item>Sneller Startscherm en slimmer "Voor jou": herstelde banner (tot 6 echte titels zonder lege Debrid-mappen), exact voorladen van posters en aanbevelingen uit Mijn lijst.</item>
+        <item>Optionele "Alleen afspelen"-modus en lokale JSON-export/import van voorkeuren (zonder add-ons of privésleutels).</item>
+        <item>Sterkere kinderprofielen (leeftijdsfilter bij aanbevelingen na afspelen) en de app-taal wordt bij uitloggen niet meer gereset.</item>
     </string-array>
 </resources>

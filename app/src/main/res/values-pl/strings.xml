@@ -1700,6 +1700,8 @@
     <string name="settings_p2p_profile_fast_description">Więcej połączeń z peerami dla trudnych lub wysokobitratowych torrentów</string>
     <string name="settings_p2p_cache_size_title">Rozmiar cache torrentów</string>
     <string name="settings_p2p_cache_size_description">Pobrane dane torrentów przechowywane na urządzeniu w celu szybszego ponownego odtwarzania</string>
+    <string name="settings_p2p_cache_memory_only">Tylko pamięć RAM</string>
+    <string name="settings_p2p_cache_memory_only_description">Dane torrenta zostają w pamięci RAM i nie są zapisywane w pamięci urządzenia. Przewinięcie do tyłu pobiera je ponownie.</string>
     <string name="settings_p2p_cache_none">Brak trwałego cache</string>
     <string name="settings_p2p_cache_2_gb">2 GB</string>
     <string name="settings_p2p_cache_5_gb">5 GB</string>
@@ -3556,4 +3558,14 @@
     <string name="notflix_billboard_play_description">Odtwórz %1$s</string>
     <string name="notflix_billboard_info_description">Więcej informacji: %1$s</string>
     <string name="notflix_billboard_select">Wybierz tytuł %1$d z %2$d</string>
+    <string name="subtitle_style_customize_ass">Dostosuj styl ASS/SSA</string>
+    <string name="autosync_status_title">Stan automatycznej synchronizacji</string>
+    <string name="autosync_status_synced">Zsynchronizowano</string>
+    <string name="autosync_status_not_needed">Niepotrzebna</string>
+    <string name="autosync_status_in_progress">W toku</string>
+    <string name="autosync_status_no_fit">Może nie pasować</string>
+    <string name="autosync_status_no_reference">Brak wbudowanych napisów</string>
+    <string name="autosync_status_failed">Niepowodzenie</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

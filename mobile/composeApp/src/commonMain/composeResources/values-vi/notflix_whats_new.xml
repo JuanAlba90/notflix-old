@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Phiên bản %1$s</string>
     <string name="notflix_tv_whats_new_ack">Đã hiểu</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: đăng nhập bằng mã tại plex.tv/link.</item>
-        <item>Poster tùy chỉnh (BetterPoster, RPDB…) đồng bộ giữa TV và điện thoại, và bạn có thể ẩn hàng “Danh sách của tôi” và “Dành cho bạn”.</item>
-        <item>Phụ đề hiển thị tên và định dạng thật, với kiểu riêng cho ASS/SSA và đồng bộ theo âm thanh (tùy chọn).</item>
-        <item>Hầu như luôn có hướng dẫn phụ huynh, và tập tiếp theo được tải trước để phát ngay.</item>
+        <item>Thẻ Trailer mới: lướt xem trailer toàn màn hình của các phim thịnh hành. Bạn có thể tắt trong Cài đặt › Trang chủ.</item>
+        <item>Thẻ "Tập tiếp theo" mới cuối tập ("Xem danh đề" và đếm ngược 5 giây), và đánh dấu đã xem sẽ gỡ phim khỏi "Xem tiếp".</item>
+        <item>Hỗ trợ Plex Media Server, tên phụ đề thật kèm nhãn định dạng (ASS, PGS, VOBSUB, DVB) và màn hình hướng dẫn khi chưa có tiện ích.</item>
+        <item>Trang chủ nhanh hơn và "Dành cho bạn" thông minh hơn: sửa banner (tối đa 6 phim thật, bỏ qua thư mục Debrid trống), tải trước áp phích đúng kích thước và gợi ý từ Danh sách của tôi.</item>
+        <item>Chế độ "Chỉ phát" tùy chọn và xuất/nhập tùy chọn cục bộ dạng JSON (không kèm tiện ích hay khóa riêng tư).</item>
+        <item>Hồ sơ trẻ em an toàn hơn (lọc độ tuổi ở gợi ý cuối phim) và ngôn ngữ ứng dụng không còn bị đặt lại khi đăng xuất.</item>
     </string-array>
 </resources>

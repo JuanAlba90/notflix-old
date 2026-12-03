@@ -3102,4 +3102,16 @@
     <string name="notflix_billboard_info_description">مزيد من المعلومات: %1$s</string>
     <string name="notflix_billboard_select">اختيار العنوان %1$d من %2$d</string>
     <string name="playback_unavailable_message">لا توجد إضافة مصادر يمكنها تشغيل هذا العنوان. ثبّت واحدة من الإعدادات › الإضافات (أدلة في r/NotflixTV).</string>
+    <string name="settings_p2p_cache_memory_only">الذاكرة فقط</string>
+    <string name="settings_p2p_cache_memory_only_description">تبقى بيانات التورنت في الذاكرة العشوائية ولا تُكتب أبدًا في التخزين. الرجوع للخلف يعيد تنزيلها.</string>
+    <string name="subtitle_style_customize_ass">تخصيص تنسيق ASS/SSA</string>
+    <string name="autosync_status_title">حالة المزامنة التلقائية</string>
+    <string name="autosync_status_synced">تمت المزامنة</string>
+    <string name="autosync_status_not_needed">غير مطلوب</string>
+    <string name="autosync_status_in_progress">قيد التقدم</string>
+    <string name="autosync_status_no_fit">قد لا يتطابق</string>
+    <string name="autosync_status_no_reference">لا توجد ترجمات مدمجة</string>
+    <string name="autosync_status_failed">فشل</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

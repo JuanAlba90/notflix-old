@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Got it</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: sign in with a code at plex.tv/link.</item>
-        <item>Custom posters (BetterPoster, RPDB…) synced between TV and phone, and you can hide the My list and For you rows.</item>
-        <item>Subtitles show their real name and format, with a separate ASS/SSA style and optional audio-based sync.</item>
-        <item>Parental guide almost always, and the next episode is preloaded so it starts at once.</item>
+        <item>New Trailers tab: swipe through full-screen trailers of what is popular. You can turn it off in Settings › Home.</item>
+        <item>New "Next episode" card at the end of an episode ("Watch credits" and 5 s countdown), and marking a title watched removes it from Continue Watching.</item>
+        <item>Plex Media Server support, real subtitle names with format badges (ASS, PGS, VOBSUB, DVB), and a help screen when no add-ons are installed.</item>
+        <item>Faster Home and smarter "For You": fixed hero banner (up to 6 real titles, skipping empty Debrid folders), exact-size poster prefetching, and recommendations that also use My List.</item>
+        <item>Optional Direct Play (Play only) mode and local JSON preferences export/import (no add-ons or private keys).</item>
+        <item>Stronger kids profiles (age filter on end-of-playback recommendations) and app language no longer resets when you sign out.</item>
     </string-array>
 </resources>

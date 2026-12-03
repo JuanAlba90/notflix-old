@@ -193,13 +193,14 @@
     <string name="notflix_whats_new_about_title">Novinky v tejto verzii</string>
     <string name="notflix_whats_new_about_subtitle">Pozrite si zmeny vo verzii %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Výber farby motívu s tónovaným tmavým pozadím a nastaviteľná veľkosť rozhrania TV (60 %–130 %) vo Vzhľade.</item>
-        <item>Tlačidlá «Páči sa mi» a «Nezaujíma ma» v detailoch a banneri pre presnejšie odporúčania na profil.</item>
-        <item>Hodnotenia epizód teraz ako zálohu používajú SeriesGraph a TMDB, takže hodnotenia zobrazuje takmer každý seriál.</item>
-        <item>Automatické preskočenie falošných alebo nekešovaných zdrojov (až 10 pokusov) a rýchlejšie automatické prehrávanie epizód.</item>
-        <item>Premenovanie doplnkov, prepínač riadkov Top 10 a voľba medzi klávesnicou Notflix alebo systémovou.</item>
-        <item>Lepšie lokalizované plagáty a opravy stability.</item>
+        <item>Nový skupinový „Match“ v bočnom menu: naskenujte QR kód z telefónov, potiahnite a vyberte si spolu, čo pozerať.</item>
+        <item>Podpora Plex Media Servera, označenie celého seriálu ako pozretého a torrent cache len v pamäti.</item>
+        <item>Vylepšené titulky (ASS, PGS, VOBSUB, DVB, samostatný štýl ASS/SSA a voliteľná synchronizácia podľa zvuku) a pomoc bez doplnkov.</item>
+        <item>Plynulejšie Domov a múdrejšie „Pre vás“: banner bez sekania, inteligentné prednačítanie plagátov a odporúčania aj z Môjho zoznamu.</item>
+        <item>Voliteľný režim „Len prehrať“ v Nastaveniach na okamžité spustenie jedným kliknutím (podržaním otvoríte detaily).</item>
+        <item>Silnejšie detské profily: vekový filter teraz platí aj pre odporúčania „Podobné“.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Kľúč Notflix</string>
     <string name="notflix_tmdb_attribution">Tento produkt používa rozhranie API TMDB, ale nie je schválený ani certifikovaný spoločnosťou TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Žiadny z tvojich doplnkov neposkytuje videá</string>
 </resources>

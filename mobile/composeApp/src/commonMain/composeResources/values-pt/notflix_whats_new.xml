@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versão %1$s</string>
     <string name="notflix_tv_whats_new_ack">Entendi</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: inicia sessão com um código em plex.tv/link.</item>
-        <item>Pósteres personalizados (BetterPoster, RPDB…) sincronizados entre TV e telemóvel, e podes ocultar as filas «A minha lista» e «Para ti».</item>
-        <item>As legendas mostram o nome real e o formato, com estilo próprio para ASS/SSA e sincronização opcional pelo áudio.</item>
-        <item>Guia parental quase sempre, e o episódio seguinte é pré-carregado para começar logo.</item>
+        <item>Novo separador Trailers: deslize por trailers em ecrã inteiro dos títulos populares. Pode desativar em Definições › Início.</item>
+        <item>Novo cartão «Episódio seguinte» no fim do episódio («Ver créditos» e contagem de 5 s), e marcar como visto remove o título de «Continuar a ver».</item>
+        <item>Suporte para Plex Media Server, nomes reais das legendas com formato (ASS, PGS, VOBSUB, DVB) e ecrã de ajuda sem suplementos.</item>
+        <item>Início mais rápido e «Para si» mais inteligente: banner corrigido (até 6 títulos reais sem pastas Debrid vazias), pré-carregamento exato de pósteres e recomendações via A minha lista.</item>
+        <item>Modo «Só Play» opcional e exportação/importação local de preferências em JSON (sem suplementos nem chaves privadas).</item>
+        <item>Perfis infantis mais completos (filtro de idade nas recomendações finais) e o idioma da app já não reinicia ao terminar sessão.</item>
     </string-array>
 </resources>

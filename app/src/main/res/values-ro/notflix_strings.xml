@@ -191,13 +191,14 @@
     <string name="notflix_whats_new_about_title">Noutăți în această versiune</string>
     <string name="notflix_whats_new_about_subtitle">Vezi modificările din versiunea %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Selector de culoare a temei cu fundal întunecat nuanțat și dimensiune personalizabilă a interfeței TV (60%–130%) în Aspect.</item>
-        <item>Butoane «Îmi place» și «Nu mă interesează» pe detalii și banner pentru recomandări mai bune per profil.</item>
-        <item>Notele episoadelor folosesc acum SeriesGraph și TMDB ca rezervă, astfel încât aproape orice serial afișează note.</item>
-        <item>Sărire automată peste fluxuri false sau fără cache (până la 10 încercări) și redare automată mai rapidă a episoadelor.</item>
-        <item>Redenumește extensiile, activează/dezactivează rândurile Top 10 și alege tastatura Notflix sau de sistem.</item>
-        <item>Afișe localizate îmbunătățite și remedieri de stabilitate.</item>
+        <item>Noua funcție de grup „Match” în meniul lateral: scanați codul QR de pe telefoane, glisați și alegeți împreună ce vizionați.</item>
+        <item>Suport pentru Plex Media Server, marcarea unui serial întreg ca vizionat și cache torrent doar în memorie.</item>
+        <item>Subtitrări îmbunătățite (ASS, PGS, VOBSUB, DVB, stil separat ASS/SSA, sincronizare audio opțională) și ecran de ajutor fără extensii.</item>
+        <item>Acasă mai fluid și „Pentru tine” mai inteligent: banner fără sacadări, preîncărcare postere și recomandări care țin cont și de Lista mea.</item>
+        <item>Mod opțional „Doar redare” în Setări pentru pornire instantanee cu un clic (apăsare lungă pentru detalii).</item>
+        <item>Profiluri pentru copii mai sigure: filtrul de vârstă se aplică acum și recomandărilor „Similare”.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Cheie Notflix</string>
     <string name="notflix_tmdb_attribution">Acest produs folosește API-ul TMDB, dar nu este aprobat sau certificat de TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Niciunul dintre suplimentele tale nu oferă videoclipuri</string>
 </resources>

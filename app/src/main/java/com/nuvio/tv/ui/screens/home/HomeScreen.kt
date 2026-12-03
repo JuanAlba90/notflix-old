@@ -100,7 +100,9 @@ fun HomeScreen(
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
     /** M66: KIDS notice shortcut to Settings → Integraciones → Notflix. */
-    onNavigateToNotflixIntegrations: () -> Unit = {}
+    onNavigateToNotflixIntegrations: () -> Unit = {},
+    /** Empty Home without add-ons: shortcut to the add-on manager (install by link or QR). */
+    onNavigateToAddons: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val notflix = LocalNotflixPresentation.current.active
@@ -336,6 +338,7 @@ fun HomeScreen(
             notflix -> NotflixHomeContent(
                 state = notflixHomeEntryState(uiState), memory = viewModel.notflixMemory, enriched = notflixEnriched,
                 loadLocalizedPoster = viewModel::loadNotflixPoster,
+                localizePick = viewModel::localizeNotflixPick,
                 onDetail = onNavigateToDetailStable,
                 onPlay = { id, type, base -> onNavigateToBillboardPlay(id, type, base, !effectiveAutoplayEnabled) },
                 onContinue = onContinueWatchingClickStable,
@@ -358,6 +361,7 @@ fun HomeScreen(
                 top10SeriesRow = top10SeriesRow,
                 top10KidsRow = top10KidsRow,
                 onOpenIntegrations = onNavigateToNotflixIntegrations,
+                onOpenAddons = onNavigateToAddons,
                 onLongPress = onCatalogItemLongPress,
                 onRetry = { viewModel.onEvent(HomeEvent.OnRetry) }
             )

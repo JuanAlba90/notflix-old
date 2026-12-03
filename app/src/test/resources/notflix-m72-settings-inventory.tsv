@@ -277,3 +277,4 @@ SettingsScreen.integration_mdblist	app/src/main/java/com/nuvio/tv/ui/screens/set
 SettingsScreen.integration_animeskip	app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt:1161
 SettingsScreen.integration_notflix	app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt:1169
 SettingsScreen.experience_mode_switch_to_advanced	app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt:1023
+PlaybackAutoPlaySettings.notflix_direct_play_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:102

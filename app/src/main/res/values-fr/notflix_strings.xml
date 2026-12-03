@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Nouveautés de cette version</string>
     <string name="notflix_whats_new_about_subtitle">Voir les changements de la version %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Sélecteur de couleur du thème avec fond sombre teinté et taille d’interface TV personnalisable (60 %–130 %) dans Apparence.</item>
-        <item>Boutons « J’aime » et « Pas pour moi » sur les fiches et la bannière pour affiner vos recommandations par profil.</item>
-        <item>Les notes d’épisodes s’appuient désormais aussi sur SeriesGraph et TMDB afin que presque chaque série affiche une note.</item>
-        <item>Saut automatique des flux factices ou non mis en cache (jusqu’à 10 essais) et lecture automatique plus rapide des épisodes.</item>
-        <item>Renommage des extensions, affichage/masquage des rangées Top 10 et choix du clavier Notflix ou système.</item>
-        <item>Affiches localisées améliorées (privilégie les couvertures avec titre) et correctifs de stabilité.</item>
+        <item>Nouveau « Match » de groupe dans le menu latéral : scannez le QR code depuis vos téléphones, balayez et trouvez quoi regarder ensemble.</item>
+        <item>Prise en charge de Plex Media Server, marquage d’une série entière comme vue et cache torrent uniquement en mémoire.</item>
+        <item>Sous-titres améliorés (ASS, PGS, VOBSUB, DVB, style ASS/SSA séparé, synchro audio en option) et écran d’aide sans extension.</item>
+        <item>Accueil plus fluide et « Pour vous » plus malin : bannière sans saccade, préchargement intelligent et recommandations issues aussi de Ma liste.</item>
+        <item>Mode « Lecture directe » en option dans les Paramètres pour lancer la lecture en un clic (appui long pour la fiche).</item>
+        <item>Profils enfants renforcés : le filtre d’âge s’applique désormais aussi aux recommandations « Similaires ».</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Clé Notflix</string>
     <string name="notflix_tmdb_attribution">Ce produit utilise l\'API TMDB mais n\'est ni approuvé ni certifié par TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Aucun de vos modules complémentaires ne fournit de vidéos</string>
 </resources>

@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Có gì mới trong phiên bản này</string>
     <string name="notflix_whats_new_about_subtitle">Xem thay đổi ở phiên bản %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Bộ chọn màu chủ đề với nền tối pha màu và tùy chỉnh kích thước giao diện TV (60%–130%) trong Giao diện.</item>
-        <item>Nút «Thích» và «Không phù hợp» ở chi tiết và biểu ngữ để tinh chỉnh đề xuất theo từng hồ sơ.</item>
-        <item>Điểm tập phim nay dùng thêm SeriesGraph và TMDB nên hầu hết mọi phim bộ đều hiển thị đánh giá.</item>
-        <item>Tự động bỏ qua luồng giả hoặc chưa lưu đệm (tối đa 10 lần thử) và tự động phát tập nhanh hơn.</item>
-        <item>Đổi tên tiện ích, bật/tắt hàng Top 10 và chọn giữa bàn phím Notflix hoặc bàn phím hệ thống.</item>
-        <item>Cải thiện áp phích bản địa hóa và sửa lỗi ổn định.</item>
+        <item>Tính năng nhóm "Match" mới ở thanh bên: quét mã QR bằng điện thoại, vuốt và cùng chọn phim để xem.</item>
+        <item>Hỗ trợ Plex Media Server, đánh dấu cả bộ phim là đã xem và tùy chọn bộ đệm torrent chỉ dùng RAM.</item>
+        <item>Phụ đề cải tiến (ASS, PGS, VOBSUB, DVB, kiểu ASS/SSA riêng, đồng bộ âm thanh tùy chọn) cùng màn hình hướng dẫn khi chưa có tiện ích.</item>
+        <item>Trang chủ mượt hơn và "Dành cho bạn" thông minh hơn: banner không giật, tải trước áp phích thông minh và gợi ý từ cả Danh sách của tôi.</item>
+        <item>Chế độ "Chỉ phát" tùy chọn trong Cài đặt để phát ngay chỉ với một lần nhấn (nhấn giữ để mở chi tiết).</item>
+        <item>Hồ sơ trẻ em an toàn hơn: bộ lọc độ tuổi nay áp dụng cả cho mục gợi ý "Tương tự".</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Khóa Notflix</string>
     <string name="notflix_tmdb_attribution">Sản phẩm này sử dụng API của TMDB nhưng không được TMDB chứng thực hoặc công nhận.</string>
+    <string name="notflix_no_stream_addons_title">Không tiện ích nào của bạn cung cấp video</string>
 </resources>

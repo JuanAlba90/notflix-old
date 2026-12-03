@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">此版本的新功能</string>
     <string name="notflix_whats_new_about_subtitle">查看版本 %1$s 的變更</string>
     <string-array name="notflix_whats_new_items">
-        <item>外觀設定新增主題色（搭配微調深色背景）與可自訂的電視介面大小（60%–130%）。</item>
-        <item>詳細頁面與橫幅新增「喜歡 / 不感興趣」按鈕，依個人檔案精準調整推薦內容。</item>
-        <item>劇集評分現已支援 SeriesGraph 與 TMDB 備援，幾乎每部影集都能顯示評分。</item>
-        <item>自動略過假影片或未快取串流（最多嘗試 10 次），並加快劇集自動播放。</item>
-        <item>支援重新命名外掛程式、開關 Top 10 排行列，並可切換 Notflix 或系統搜尋鍵盤。</item>
-        <item>改善在地化海報（優先顯示含片名的封面）並修正穩定性問題。</item>
+        <item>側邊欄新增多人「Match」：用手機掃描 QR 碼並滑動選擇，輕鬆決定一起看什麼。</item>
+        <item>支援 Plex Media Server、整部影集一鍵標記為已看，以及僅使用記憶體的種子快取選項。</item>
+        <item>字幕升級（ASS、PGS、VOBSUB、DVB、獨立 ASS/SSA 樣式與可選音訊同步），並在未安裝外掛時顯示說明畫面。</item>
+        <item>首頁更流暢、「為你推薦」更聰明：橫幅不卡頓、智慧預載海報，並結合「我的片單」提供推薦。</item>
+        <item>設定中新增可選「直接播放」模式：單擊立刻播放（長按開啟詳情頁）。</item>
+        <item>兒童檔案更完善：年齡分級篩選現已同時套用於「相似推薦」。</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix 金鑰</string>
     <string name="notflix_tmdb_attribution">本產品使用 TMDB API，但未經 TMDB 認可或認證。</string>
+    <string name="notflix_no_stream_addons_title">你的外掛都不提供影片</string>
 </resources>

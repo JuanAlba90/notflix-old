@@ -64,6 +64,7 @@ import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
+import com.nuvio.tv.domain.model.isSeriesWithWatchableEpisodes
 import com.nuvio.tv.domain.model.MDBListRatings
 import com.nuvio.tv.domain.model.RatingSource
 import com.nuvio.tv.domain.model.Video
@@ -207,7 +208,7 @@ fun HeroContentSection(
                 onFocused = onHeroActionFocused
             )
 
-            if (meta.apiType == "movie") {
+            if (meta.apiType == "movie" || meta.isSeriesWithWatchableEpisodes()) {
                 ActionIconButton(
                     icon = if (isMovieWatched) {
                         Icons.Default.Visibility

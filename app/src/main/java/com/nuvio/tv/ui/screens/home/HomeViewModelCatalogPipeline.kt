@@ -630,6 +630,8 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
     }
     val collectionsSnapshot = collectionsCache.associateBy { "collection_${it.id}" }
     val heroCatalogKeys = currentHeroCatalogKeys
+    val heroDay = LocalDate.now().toEpochDay()
+    val notflixBillboard = _uiState.value.notflixPresentationActive
     val currentLayout = _uiState.value.homeLayout
     val currentGridItems = _uiState.value.gridItems
     val heroSectionEnabled = _uiState.value.heroSectionEnabled
@@ -685,7 +687,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         }
         fun stableHeroCandidates(row: CatalogRow, candidates: kotlin.collections.Collection<MetaPreview>): List<MetaPreview> {
             return candidates.sortedWith(
-                compareBy<MetaPreview> { stableHeroSortKey(row, it) }
+                compareBy<MetaPreview> { stableHeroSortKey(row, it, heroDay) }
                     .thenBy { it.id }
             )
         }
@@ -738,13 +740,16 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             return result
         }
 
-        val currentHeroOrder = heroItemOrder
+        val currentHeroOrder = if (heroItemOrderDay == heroDay) heroItemOrder else emptyList()
+        // Notflix: poorly rated titles never reach the billboard.
+        val recommendable: (MetaPreview) -> Boolean =
+            if (notflixBillboard) ::isNotflixRecommendable else { _ -> true }
 
         val heroItemsFromSelectedCatalogs = slotShuffled(
-            selectedHeroRows, { it.hasHeroArtwork() }, currentHeroOrder
+            selectedHeroRows, { it.hasHeroArtwork() && recommendable(it) }, currentHeroOrder
         )
         val fallbackHeroItemsFromSelectedCatalogs = slotShuffled(
-            selectedHeroRows, { true }, currentHeroOrder
+            selectedHeroRows, recommendable, currentHeroOrder
         )
         // When orderedRows is empty (all catalogs disabled), include any
         // hero-only loaded catalogs as fallback hero sources.
@@ -762,7 +767,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             })
         }
         val fallbackHeroItemsWithArtwork = slotShuffled(
-            allHeroFallbackRows, { it.hasHeroArtwork() }, currentHeroOrder
+            allHeroFallbackRows, { it.hasHeroArtwork() && recommendable(it) }, currentHeroOrder
         )
 
         val computedHeroItems = when {
@@ -811,6 +816,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
     }
 
     heroItemOrder = baseHeroItems.map { it.id }
+    heroItemOrderDay = heroDay
 
     val computedPresentation = withContext(Dispatchers.Default) {
         val computedHomeRows = buildList {
@@ -982,7 +988,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             if (combined.size < 6) {
                 projected.rows.asSequence()
                     .flatMap { it.catalog?.items.orEmpty().asSequence() }
-                    .filter { !it.background.isNullOrBlank() || !it.poster.isNullOrBlank() }
+                    .filter { (!it.background.isNullOrBlank() || !it.poster.isNullOrBlank()) && isNotflixRecommendable(it) }
                     .forEach { item ->
                         if (combined.size < 6) {
                             combined.putIfAbsent("${item.apiType.lowercase()}:${item.id.lowercase()}", item)
@@ -1091,9 +1097,11 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
 
 private fun stableHeroSortKey(
     row: CatalogRow,
-    item: MetaPreview
+    item: MetaPreview,
+    day: Long
 ): Int {
-    return "${row.addonId}|${row.apiType}|${row.catalogId}|${item.id}".hashCode()
+    // Notflix: the day joins the key so the billboard picks other titles each day, steady within it.
+    return "${row.addonId}|${row.apiType}|${row.catalogId}|${item.id}|$day".hashCode()
 }
 
 internal fun HomeViewModel.schedulePosterStatusReconcilePipeline(rows: List<CatalogRow>) {

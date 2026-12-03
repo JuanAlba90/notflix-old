@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">此版本的新功能</string>
     <string name="notflix_whats_new_about_subtitle">查看版本 %1$s 的更改</string>
     <string-array name="notflix_whats_new_items">
-        <item>外观设置新增主题色（搭配微调深色背景）与可自定义的电视界面大小（60%–130%）。</item>
-        <item>详情页和横幅新增「喜欢 / 不感兴趣」按钮，按个人资料精准优化推荐。</item>
-        <item>剧集评分现已接入 SeriesGraph 和 TMDB 作为后备来源，几乎每部剧集都能显示评分。</item>
-        <item>自动跳过占位视频或未缓存链接（最多尝试 10 次），剧集自动播放更快。</item>
-        <item>支持重命名插件、开关 Top 10 榜单行，并可在 Notflix 键盘与系统键盘间切换。</item>
-        <item>优化本地化海报（优先显示带片名的封面）并提升稳定性。</item>
+        <item>侧边栏新增多人“Match”：用手机扫描二维码并滑动选择，轻松决定一起看什么。</item>
+        <item>支持 Plex Media Server、整部剧集一键标记为已看，以及仅使用内存的种子缓存选项。</item>
+        <item>字幕升级（ASS、PGS、VOBSUB、DVB、独立 ASS/SSA 样式及可选音频同步），并在未安装插件时提供帮助界面。</item>
+        <item>主页更流畅、“为你推荐”更聪明：横幅不卡顿、智能预加载海报，并结合“我的列表”生成推荐。</item>
+        <item>设置中新增可选“直接播放”模式：单击即刻开播（长按打开详情页）。</item>
+        <item>儿童资料更完善：年龄分级过滤现已同时作用于“相似推荐”。</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix 密钥</string>
     <string name="notflix_tmdb_attribution">本产品使用 TMDB API，但未经 TMDB 认可或认证。</string>
+    <string name="notflix_no_stream_addons_title">你的插件都不提供视频</string>
 </resources>

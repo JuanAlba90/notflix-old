@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Nyheter i denne versjonen</string>
     <string name="notflix_whats_new_about_subtitle">Se endringene i versjon %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Temafargevelger med tonet mørk bakgrunn og tilpassbar TV-grensesnittstørrelse (60 %–130 %) i Utseende.</item>
-        <item>«Liker» og «Ikke for meg» på detaljer og banner for bedre anbefalinger per profil.</item>
-        <item>Episodevurderinger bruker nå SeriesGraph og TMDB som reserve slik at nesten alle serier viser vurdering.</item>
-        <item>Automatisk hopping over falske eller ikke-bufrede strømmer (opptil 10 forsøk) og raskere autoavspilling av episoder.</item>
-        <item>Gi tillegg nytt navn, vis/skjul Topp 10-rader og velg mellom Notflix- eller systemtastatur.</item>
-        <item>Forbedrede lokaliserte plakater og stabilitetsrettelser.</item>
+        <item>Ny gruppe-«Match» i sidemenyen: skann QR-koden fra mobilene, sveip og finn sammen ut hva dere skal se.</item>
+        <item>Støtte for Plex Media Server, merk en hel serie som sett og torrent-hurtigbuffer kun i minnet.</item>
+        <item>Forbedrede undertekster (ASS, PGS, VOBSUB, DVB, egen ASS/SSA-stil, valgfri lydsynk) og hjelpeskjerm når tillegg mangler.</item>
+        <item>Jevnere Hjem og smartere «For deg»: hakke-fri banner, smart forhåndslasting av plakater og anbefalinger også fra Min liste.</item>
+        <item>Valgfri «Kun spill av»-modus i Innstillinger for å starte avspilling med ett klikk (hold inne for detaljer).</item>
+        <item>Sterkere barneprofiler: aldersfilteret gjelder nå også for «Lignende»-anbefalinger.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-nøkkel</string>
     <string name="notflix_tmdb_attribution">Dette produktet bruker TMDB API, men er ikke godkjent eller sertifisert av TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Ingen av tilleggene dine gir videoer</string>
 </resources>

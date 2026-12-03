@@ -26,17 +26,14 @@ Notflix is a fan-made presentation layer for Nuvio. It keeps everything Nuvio do
 > [!IMPORTANT]
 > Notflix hosts, indexes and distributes **no content**. It only shows what the addons and services you set up return. It is an independent fan project, **not affiliated with any streaming service**, and not an official Nuvio release.
 
-## What's new in 1.0.6
+## What's new in 1.0.7
 
-> [!WARNING]
-> On TV with 1.0.5? That build can't check for updates. Install 1.0.6 once manually with Downloader (codes [below](#install)); it installs over your app and you keep everything.
-
-- **Plex Media Server**: sign in with a code at plex.tv/link, then pick your server and Plex Home user.
-- **Custom poster source** (BetterPoster, RPDB…), synced between TV and phone, and you can hide the *My list* and *For you* rows.
-- **Parental guide almost always**: when IMDb has none, the age rating is shown.
-- **Instant next episode**: its sources are preloaded two minutes before the end.
-- **TV:** Trakt, TMDB and Simkl and in-app updates work again, trap videos are skipped faster, the next-episode card follows credits chapters, new torrent engine with a memory-only cache, mark a whole series as watched.
-- **Phone:** subtitles show their real name and format, separate ASS/SSA style, optional audio-based subtitle sync.
+- **Faster, smoother Home:** exact-size poster preloading, stutter-free hero banner, lower memory usage and faster startup.
+- **Direct Play (Play only) mode** (optional): click or tap a title to start playback immediately (long-press for details).
+- **Smarter "For You" & kids profiles:** recommendations now also factor in your *My list*, and age filtering applies to *Similar* and end-of-playback recommendations.
+- **Help screen when no add-ons are installed:** explains what's missing with a direct button to Add-ons.
+- **TV:** new **Group Match** in the sidebar (scan the QR from your phones on the same Wi-Fi, swipe, and find what to watch together), plus subtitle format badges (ASS, PGS, VOBSUB, DVB), separate ASS/SSA style and optional audio-based sync.
+- **Phone:** new full-screen vertical **Trailers** tab (toggleable in Settings › Home), Netflix-style **Next episode** card with 5 s countdown, fixed Home hero banner (skips empty Debrid folders and fills up to 6 real titles), local JSON preferences export/import (no add-ons or keys), and app language preserved on sign-out.
 
 1.0 brought the Android phone app and took the TV app out of beta. Full list in the [release notes](https://github.com/DaoeZ/notflix/releases/latest).
 

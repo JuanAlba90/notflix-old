@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Újdonságok ebben a verzióban</string>
     <string name="notflix_whats_new_about_subtitle">Tekintse meg a(z) %1$s verzió változásait</string>
     <string-array name="notflix_whats_new_items">
-        <item>Témaszín-választó színezett sötét háttérrel és testreszabható TV-felületmérettel (60%–130%) a Megjelenésnél.</item>
-        <item>«Tetszik» és «Nem érdekel» gombok az adatlapon és a banneren a profilonkénti ajánlások finomításához.</item>
-        <item>Az epizódértékelések mostantól a SeriesGraph és a TMDB adatait is használják tartalékként, így szinte minden sorozatnál látszanak.</item>
-        <item>Csali vagy nem gyorsítótárazott streamek automatikus átugrása (akár 10 próba) és gyorsabb epizód-automatikus lejátszás.</item>
-        <item>Kiegészítők átnevezése, Top 10 sorok ki-/bekapcsolása és Notflix vagy rendszerbillentyűzet választása.</item>
-        <item>Jobb lokalizált poszterek és stabilitási javítások.</item>
+        <item>Új csoportos „Match” az oldalsávban: olvassátok be a QR-kódot telefonról, húzzatok, és találjátok meg együtt, mit nézzetek.</item>
+        <item>Plex Media Server támogatás, teljes sorozat megtekintettnek jelölése és csak memóriát használó torrent gyorsítótár.</item>
+        <item>Fejlettebb feliratok (ASS, PGS, VOBSUB, DVB, külön ASS/SSA stílus, opcionális hangszinkron) és súgóképernyő bővítmények nélkül.</item>
+        <item>Simább Kezdőlap és okosabb „Neked”: akadásmentes banner, okos poszter-előbetöltés és a Saját listádat is használó ajánlások.</item>
+        <item>Opcionális „Csak lejátszás” mód a Beállításokban az azonnali indításhoz egy kattintással (hosszú nyomás a részletekhez).</item>
+        <item>Erősebb gyerekprofilok: a korhatárszűrő mostantól a „Hasonló” ajánlásokra is érvényes.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-kulcs</string>
     <string name="notflix_tmdb_attribution">Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem tanúsítja.</string>
+    <string name="notflix_no_stream_addons_title">Egyik bővítményed sem ad videókat</string>
 </resources>

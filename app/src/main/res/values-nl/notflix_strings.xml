@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Wat is er nieuw in deze versie</string>
     <string name="notflix_whats_new_about_subtitle">Bekijk de wijzigingen in versie %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Themakleurkiezer met getinte donkere achtergrond en aanpasbare tv-interfacegrootte (60%–130%) in Weergave.</item>
-        <item>Knoppen «Leuk» en «Niet voor mij» op details en banner voor betere aanbevelingen per profiel.</item>
-        <item>Afleveringsbeoordelingen vallen nu terug op SeriesGraph en TMDB zodat bijna elke serie scores toont.</item>
-        <item>Automatisch overslaan van nep- of niet-gecachete streams (tot 10 pogingen) en sneller automatisch afspelen van afleveringen.</item>
-        <item>Add-ons hernoemen, Top 10-rijen aan/uit zetten en kiezen tussen het Notflix- of systeemtoetsenbord.</item>
-        <item>Verbeterde gelokaliseerde posters en stabiliteitsverbeteringen.</item>
+        <item>Nieuwe groeps-"Match" in het zijmenu: scan de QR-code met jullie telefoons, swipe en kies samen wat jullie kijken.</item>
+        <item>Ondersteuning voor Plex Media Server, hele serie als bekeken markeren en torrent-cache alleen in het werkgeheugen.</item>
+        <item>Verbeterde ondertiteling (ASS, PGS, VOBSUB, DVB, aparte ASS/SSA-stijl, optionele audiosync) en een hulpscherm zonder add-ons.</item>
+        <item>Vloeiender Startscherm en slimmer "Voor jou": haperingvrije banner, slim voorladen van posters en aanbevelingen ook uit Mijn lijst.</item>
+        <item>Optionele "Alleen afspelen"-modus in Instellingen om met één klik af te spelen (ingedrukt houden voor details).</item>
+        <item>Sterkere kinderprofielen: het leeftijdsfilter geldt nu ook voor aanbevelingen onder "Vergelijkbaar".</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-sleutel</string>
     <string name="notflix_tmdb_attribution">Dit product gebruikt de TMDB-API, maar wordt niet ondersteund of gecertificeerd door TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Geen van je add-ons levert video\'s</string>
 </resources>

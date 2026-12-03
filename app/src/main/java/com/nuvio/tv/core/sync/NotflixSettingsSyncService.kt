@@ -228,6 +228,10 @@ class NotflixSettingsSyncService @Inject constructor(
                 edit(profileId, feature) { mergeTraktSession(it, incoming) }
                 return@forEach
             }
+            // A copy without a custom poster pattern never removes this TV's (same rule as the Trakt
+            // session). shortcut: clearing the pattern on one device does not clear it on the others.
+            if (feature == LAYOUT_FEATURE && (incoming["custom_poster_url_pattern"] as? JsonObject)
+                    ?.get("value")?.jsonPrimitive?.contentOrNull.isNullOrBlank()) return@forEach
             if (feature in partialFeatures) {
                 edit(profileId, feature) { prefs ->
                     prefs.asMap().keys.filter { travels(feature, it.name) }.forEach { prefs.remove(it) }
@@ -318,7 +322,8 @@ class NotflixSettingsSyncService @Inject constructor(
         /** Device-level keys from NotflixIntegrationStore; not a profile DataStore. */
         const val KEYS_FEATURE = "notflix_keys"
         const val PLAYER_FEATURE = "player_settings"
-        val FEATURES = listOf(HiddenTitlesStore.FEATURE, ProfileAgeLimitStore.FEATURE, NotflixAppearanceStore.FEATURE, TRAKT_FEATURE, PLAYER_FEATURE)
+        const val LAYOUT_FEATURE = "layout_settings"
+        val FEATURES = listOf(HiddenTitlesStore.FEATURE, ProfileAgeLimitStore.FEATURE, NotflixAppearanceStore.FEATURE, TRAKT_FEATURE, PLAYER_FEATURE, LAYOUT_FEATURE)
 
         /**
          * Stores shared with Nuvio's own "tv" blob: only these keys travel in notflix_tv, so the phone
@@ -331,6 +336,9 @@ class NotflixSettingsSyncService @Inject constructor(
             // Languages are the person's, not the device's; Nuvio keeps TV and phone apart.
             "preferred_audio_language", "secondary_preferred_audio_language",
             "subtitle_preferred_language", "subtitle_secondary_language", "subtitle_show_only_preferred_languages",
+        ), LAYOUT_FEATURE to listOf(
+            // Custom poster source (pattern + screens) is the same on the TV and the phone (promoter, 28-11).
+            "custom_poster_url_pattern", "custom_poster_enabled_screens",
         ))
 
         fun travels(feature: String, key: String): Boolean =

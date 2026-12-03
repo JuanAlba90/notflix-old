@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Različica %1$s</string>
     <string name="notflix_tv_whats_new_ack">Razumem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: prijavite se s kodo na plex.tv/link.</item>
-        <item>Lastni plakati (BetterPoster, RPDB…) usklajeni med televizorjem in telefonom, vrsti »Moj seznam« in »Zate« pa lahko skrijete.</item>
-        <item>Podnapisi kažejo svoje pravo ime in obliko, z ločenim slogom za ASS/SSA in neobveznim usklajevanjem po zvoku.</item>
-        <item>Starševski vodnik skoraj vedno, naslednja epizoda pa se vnaprej naloži, da se začne takoj.</item>
+        <item>Nov zavihek Napovedniki: podrsajte po celozaslonskih napovednikih priljubljenih naslovov. Izklopite ga lahko v Nastavitve › Domov.</item>
+        <item>Nova kartica »Naslednja epizoda« na koncu dela (»Ogled odjavne špice« in 5 s odštevanja), oznaka ogledano pa odstrani naslov iz »Nadaljuj ogled«.</item>
+        <item>Podpora za Plex Media Server, prava imena podnapisov z oznakami formata (ASS, PGS, VOBSUB, DVB) in zaslon pomoči brez dodatkov.</item>
+        <item>Hitrejši Domov in pametnejši »Za vas«: popravljena pasica (do 6 pravih naslovov brez praznih map Debrid), natančno prednalaganje plakatov in priporočila iz Mojega seznama.</item>
+        <item>Izbirni način »Samo predvajanje« ter lokalni izvoz/uvoz nastavitev v JSON (brez dodatkov in zasebnih ključev).</item>
+        <item>Močnejši otroški profili (starostni filter v končnih priporočilih) in jezik aplikacije se ob odjavi ne ponastavi več.</item>
     </string-array>
 </resources>

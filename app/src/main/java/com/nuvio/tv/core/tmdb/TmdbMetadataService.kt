@@ -263,7 +263,8 @@ class TmdbMetadataService(
                 } ?: emptyList()
                 // Beta.4: TMDB leaves the overview empty when it has no translation; show the English
                 // one instead of an empty card (titles already fall back the same way).
-                val description = details?.overview?.takeIf { it.isNotBlank() }
+                val localizedOverview = details?.overview?.takeIf { it.isNotBlank() }
+                val description = localizedOverview
                     ?: if (normalizedLanguage.startsWith("en")) null else runCatching {
                         when (tmdbType) {
                             "tv" -> tmdbApi.getTvDetails(numericId, tmdbKey(), "en-US").body()
@@ -547,7 +548,8 @@ class TmdbMetadataService(
                     collectionName = collectionName,
                     originalTitle = originalTitle,
                     alternativeTitles = altTitles,
-                    trailers = trailers
+                    trailers = trailers,
+                    descriptionTranslated = localizedOverview != null || normalizedLanguage.startsWith("en")
                 )
                 enrichmentCache[cacheKey] = enrichment
                 _enrichmentVersion.update { it + 1 }
@@ -1790,7 +1792,9 @@ data class TmdbEnrichment(
     val collectionName: String?,
     val originalTitle: String? = null,
     val alternativeTitles: List<String> = emptyList(),
-    val trailers: List<MetaTrailer> = emptyList()
+    val trailers: List<MetaTrailer> = emptyList(),
+    /** False when [description] is the English fallback because TMDB has no overview in the asked language. */
+    val descriptionTranslated: Boolean = true
 )
 
 data class TmdbEpisodeEnrichment(

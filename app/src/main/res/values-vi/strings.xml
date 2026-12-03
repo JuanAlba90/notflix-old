@@ -3472,4 +3472,16 @@
     <string name="notflix_billboard_play_description">Phát %1$s</string>
     <string name="notflix_billboard_info_description">Thông tin thêm: %1$s</string>
     <string name="notflix_billboard_select">Chọn tiêu đề %1$d / %2$d</string>
+    <string name="settings_p2p_cache_memory_only">Chỉ bộ nhớ</string>
+    <string name="settings_p2p_cache_memory_only_description">Dữ liệu torrent chỉ nằm trong RAM và không bao giờ được ghi vào bộ nhớ lưu trữ. Tua lại sẽ tải lại dữ liệu.</string>
+    <string name="subtitle_style_customize_ass">Tùy chỉnh kiểu ASS/SSA</string>
+    <string name="autosync_status_title">Trạng thái tự đồng bộ</string>
+    <string name="autosync_status_synced">Đã đồng bộ</string>
+    <string name="autosync_status_not_needed">Không cần thiết</string>
+    <string name="autosync_status_in_progress">Đang xử lý</string>
+    <string name="autosync_status_no_fit">Có thể không khớp</string>
+    <string name="autosync_status_no_reference">Không có phụ đề nhúng</string>
+    <string name="autosync_status_failed">Thất bại</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

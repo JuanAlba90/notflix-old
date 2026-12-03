@@ -345,6 +345,7 @@ class PlayerRuntimeController(
     val playbackTimeline: StateFlow<PlaybackTimelineState> = _playbackTimeline.asStateFlow()
 
     internal val liveWatchClock = LivePlaybackWatchClock()
+    internal val notflixPlayingClock = com.nuvio.tv.data.local.NotflixPlayingClock()
     internal var livePlaybackLatched: Boolean = false
 
     internal fun updatePlaybackTimeline(
@@ -389,6 +390,7 @@ class PlayerRuntimeController(
             isPlaying = isPlaying,
             nowElapsedMs = android.os.SystemClock.elapsedRealtime()
         )
+        notflixPlayingClock.tick(isPlaying && hasRenderedFirstFrame, android.os.SystemClock.elapsedRealtime())
         updatePlaybackTimeline(
             currentPosition = currentPosition,
             duration = duration,
@@ -561,7 +563,7 @@ class PlayerRuntimeController(
     internal var resolvedAutoPlayerEngine: InternalPlayerEngine? = null
     internal var currentInternalPlayerEngine: InternalPlayerEngine = InternalPlayerEngine.EXOPLAYER
     internal var streamAutoPlayModeSetting: StreamAutoPlayMode = StreamAutoPlayMode.MANUAL
-    internal var streamAutoPlayNextEpisodeEnabledSetting: Boolean = false
+    internal var streamAutoPlayNextEpisodeEnabledSetting: Boolean = true
     internal var streamAutoPlayPreferBingeGroupForNextEpisodeSetting: Boolean = false
     internal var streamAutoPlayTimeoutSecondsSetting: Int = 10
     internal var preloadNextEpisodeSourcesSetting: Boolean = false

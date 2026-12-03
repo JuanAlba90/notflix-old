@@ -790,7 +790,27 @@ internal fun PlayerRuntimeController.currentWatchProgress(
     lastWatched = lastWatched
 )
 
+/** Adds the time played since the last save to the viewing log kept for a future year summary. */
+private fun PlayerRuntimeController.recordNotflixWatchTime() {
+    val played = notflixPlayingClock.take()
+    val id = contentId?.takeIf { it.isNotBlank() } ?: return
+    if (played < 1_000L) return
+    val entry = com.nuvio.tv.data.local.NotflixWatchLogEntry(
+        epochHour = System.currentTimeMillis() / 3_600_000L,
+        type = contentType.orEmpty(),
+        contentId = id,
+        season = currentSeason,
+        episode = currentEpisode,
+        playedMs = played,
+        name = contentName ?: title
+    )
+    scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching { com.nuvio.tv.data.local.NotflixWatchLog.record(profileId, entry) }
+    }
+}
+
 internal fun PlayerRuntimeController.saveWatchProgressInternal(position: Long, duration: Long, syncRemote: Boolean = true) {
+    recordNotflixWatchTime()
     if (contentType.equals("cloud", ignoreCase = true)) {
         saveCloudLibraryProgress(position, duration, completed = false)
         return
@@ -1831,50 +1851,64 @@ fun PlayerRuntimeController.onEvent(event: PlayerEvent) {
         PlayerEvent.OnStillWatchingContinue -> onStillWatchingContinue()
         PlayerEvent.OnDismissStillWatchingPrompt -> onDismissStillWatchingPrompt()
         is PlayerEvent.OnSetSubtitleSize -> {
-            scope.launch { playerSettingsDataStore.setSubtitleSize(event.size) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleSize(event.size, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleHdrBrightness -> {
             scope.launch { playerSettingsDataStore.setSubtitleHdrBrightness(event.brightness) }
         }
         is PlayerEvent.OnSetSubtitleTextColor -> {
             val editingHdr = _uiState.value.isEditingHdrSubtitleStyle
+            val ass = _uiState.value.isAssSubtitleStyleActive
             scope.launch {
                 if (editingHdr) {
                     playerSettingsDataStore.setSubtitleHdrTextColor(event.color)
                 } else {
-                    playerSettingsDataStore.setSubtitleTextColor(event.color)
+                    playerSettingsDataStore.setSubtitleTextColor(event.color, ass = ass)
                 }
             }
         }
         is PlayerEvent.OnSetSubtitleBold -> {
-            scope.launch { playerSettingsDataStore.setSubtitleBold(event.bold) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleBold(event.bold, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleOutlineEnabled -> {
-            scope.launch { playerSettingsDataStore.setSubtitleOutlineEnabled(event.enabled) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleOutlineEnabled(event.enabled, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleOutlineColor -> {
-            scope.launch { playerSettingsDataStore.setSubtitleOutlineColor(event.color) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleOutlineColor(event.color, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleVerticalOffset -> {
-            scope.launch { playerSettingsDataStore.setSubtitleVerticalOffset(event.offset) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleVerticalOffset(event.offset, ass = ass) }
+        }
+        is PlayerEvent.OnSetSubtitleCustomizeAss -> {
+            scope.launch { playerSettingsDataStore.setSubtitleCustomizeAss(event.enabled) }
         }
         PlayerEvent.OnResetSubtitleDefaults -> {
             val editingHdr = _uiState.value.isEditingHdrSubtitleStyle
+            val ass = _uiState.value.isAssSubtitleStyleActive
             scope.launch {
-                val defaults = SubtitleStyleSettings()
-                playerSettingsDataStore.setSubtitleSize(defaults.size)
-                if (editingHdr) {
-                    playerSettingsDataStore.setSubtitleHdrTextColor(defaults.hdrTextColor)
-                    playerSettingsDataStore.setSubtitleHdrBrightness(defaults.hdrBrightness)
+                if (ass) {
+                    playerSettingsDataStore.resetAssSubtitleAppearance()
                 } else {
-                    playerSettingsDataStore.setSubtitleTextColor(defaults.textColor)
+                    val defaults = SubtitleStyleSettings()
+                    playerSettingsDataStore.setSubtitleSize(defaults.size)
+                    if (editingHdr) {
+                        playerSettingsDataStore.setSubtitleHdrTextColor(defaults.hdrTextColor)
+                        playerSettingsDataStore.setSubtitleHdrBrightness(defaults.hdrBrightness)
+                    } else {
+                        playerSettingsDataStore.setSubtitleTextColor(defaults.textColor)
+                    }
+                    playerSettingsDataStore.setSubtitleBold(defaults.bold)
+                    playerSettingsDataStore.setSubtitleOutlineEnabled(defaults.outlineEnabled)
+                    playerSettingsDataStore.setSubtitleOutlineColor(defaults.outlineColor)
+                    playerSettingsDataStore.setSubtitleOutlineWidth(defaults.outlineWidth)
+                    playerSettingsDataStore.setSubtitleVerticalOffset(defaults.verticalOffset)
+                    playerSettingsDataStore.setSubtitleBackgroundColor(defaults.backgroundColor)
                 }
-                playerSettingsDataStore.setSubtitleBold(defaults.bold)
-                playerSettingsDataStore.setSubtitleOutlineEnabled(defaults.outlineEnabled)
-                playerSettingsDataStore.setSubtitleOutlineColor(defaults.outlineColor)
-                playerSettingsDataStore.setSubtitleOutlineWidth(defaults.outlineWidth)
-                playerSettingsDataStore.setSubtitleVerticalOffset(defaults.verticalOffset)
-                playerSettingsDataStore.setSubtitleBackgroundColor(defaults.backgroundColor)
             }
         }
         PlayerEvent.OnToggleAspectRatio -> {

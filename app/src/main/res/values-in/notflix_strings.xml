@@ -189,13 +189,14 @@
     <string name="notflix_whats_new_about_title">Yang baru di versi ini</string>
     <string name="notflix_whats_new_about_subtitle">Lihat perubahan di versi %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Pemilih warna tema dengan latar gelap bernuansa dan ukuran antarmuka TV yang dapat disesuaikan (60%–130%) di Tampilan.</item>
-        <item>Tombol «Suka» dan «Tidak tertarik» di detail dan banner untuk menyempurnakan rekomendasi per profil.</item>
-        <item>Rating episode kini memakai SeriesGraph dan TMDB sebagai cadangan agar hampir semua serial menampilkan rating.</item>
-        <item>Lewati otomatis stream palsu atau belum di-cache (hingga 10 percobaan) dan putar otomatis episode lebih cepat.</item>
-        <item>Ubah nama add-on, aktifkan/nonaktifkan baris Top 10, dan pilih keyboard Notflix atau sistem.</item>
-        <item>Poster terlokalisasi lebih baik dan perbaikan stabilitas.</item>
+        <item>Fitur grup "Match" baru di bilah samping: pindai kode QR dari ponsel, geser, dan tentukan tontonan bersama.</item>
+        <item>Dukungan Plex Media Server, tandai satu serial penuh sebagai sudah ditonton, dan opsi cache torrent khusus memori.</item>
+        <item>Subtitel lebih baik (ASS, PGS, VOBSUB, DVB, gaya ASS/SSA terpisah, sinkronisasi audio opsional) serta layar bantuan tanpa pengaya.</item>
+        <item>Beranda lebih mulus dan "Untuk Anda" lebih pintar: banner tanpa patah-patah, pramuat poster cerdas, dan rekomendasi dari Daftar Saya.</item>
+        <item>Mode Putar Langsung (Play saja) opsional di Pengaturan untuk langsung memutar saat diklik (tekan lama untuk detail).</item>
+        <item>Profil anak lebih aman: filter usia kini juga berlaku pada rekomendasi "Serupa".</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Kunci Notflix</string>
     <string name="notflix_tmdb_attribution">Produk ini menggunakan API TMDB tetapi tidak didukung atau disertifikasi oleh TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Tidak ada add-on kamu yang menyediakan video</string>
 </resources>

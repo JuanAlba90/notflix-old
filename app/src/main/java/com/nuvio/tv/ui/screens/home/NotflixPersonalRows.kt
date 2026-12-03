@@ -60,6 +60,11 @@ internal const val NOTFLIX_TOP10_MOVIES_KEY = "notflix-top10-movies"
 internal const val NOTFLIX_TOP10_SERIES_KEY = "notflix-top10-series"
 internal const val NOTFLIX_TOP10_KIDS_KEY = "notflix-top10-kids"
 
+/** «Para ti» weights: a like counts double what you watched, a My List title half (promoter 03-12). */
+internal const val FOR_YOU_WEIGHT_LIKED = 4
+internal const val FOR_YOU_WEIGHT_WATCHED = 2
+internal const val FOR_YOU_WEIGHT_MY_LIST = 1
+
 /** «Because you watched X»: the anchor title name and official related titles, already filtered. */
 data class NotflixBecause(val anchorTitle: String, val anchorKey: String, val items: List<MetaPreview>, val profileId: Int? = null)
 
@@ -97,6 +102,7 @@ internal fun notflixForYouAnchors(progress: List<WatchProgress>): List<WatchProg
 private data class ForYouHistory(
     val anchors: List<WatchProgress>,
     val likedAnchorKeys: Set<String>,
+    val myListAnchorKeys: Set<String>,
     val dislikedEntries: List<Pair<String, String>>,
     val watchedIds: Set<String>,
     val limit: AgeLevel?,
@@ -235,8 +241,13 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    private val myListAnchors = libraryRepository.libraryItems
+        .map { entries -> notflixMyList(entries, maxItems = 2).map { it.apiType to it.id } }
+        .distinctUntilChanged()
+        .onStart { emit(emptyList()) }
+
     val becauseYouWatched: StateFlow<NotflixBecause?> = profileManager.activeProfileId.flatMapLatest { profile -> combine(
-        watchProgressRepository.allProgress,
+        combine(watchProgressRepository.allProgress, myListAnchors) { p, l -> p to l },
         ageGate.limit,
         tmdbSettingsDataStore.settings.map { Triple(it.enabled, it.useMoreLikeThis, it.language) }
             .onStart {
@@ -245,7 +256,7 @@ class NotflixPersonalRowsViewModel @Inject constructor(
             },
         traktSettingsDataStore.moreLikeThisSource.onStart { emit(MoreLikeThisSourcePreference.TMDB) },
         com.nuvio.tv.data.local.NotflixTitleFeedbackStore.revision
-    ) { progress, limit, tmdbKey, recSource, _ ->
+    ) { (progress, myListEntries), limit, tmdbKey, recSource, _ ->
         val likedEntries = com.nuvio.tv.data.local.NotflixTitleFeedbackStore.likedEntries(profile)
         val dislikedEntries = com.nuvio.tv.data.local.NotflixTitleFeedbackStore.dislikedEntries(profile)
         val dislikedIds = dislikedEntries.mapTo(mutableSetOf()) { it.second }
@@ -268,14 +279,23 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         }
         val watchedAnchors = notflixForYouAnchors(progress)
             .filterNot { it.contentId.trim().lowercase() in dislikedIds }
+        // The two newest My List titles go last, so they only fill places liked and watched titles leave.
+        val listAnchors = myListEntries
+            .filterNot { (_, id) -> id.trim().lowercase() in dislikedIds }
+            .map { (type, id) -> WatchProgress(contentId = id, contentType = type, name = "", poster = null, backdrop = null,
+                logo = null, videoId = id, season = null, episode = null, episodeTitle = null, position = 0L, duration = 0L, lastWatched = 0L) }
         val mergedAnchors = (likedAnchors + watchedAnchors)
             .distinctBy { it.contentId.trim().lowercase() }
             .take(8)
+            .plus(listAnchors)
+            .distinctBy { it.contentId.trim().lowercase() }
+        val watchedKeySet = watchedAnchors.mapTo(mutableSetOf()) { it.contentId.trim().lowercase() }
         val likedKeySet = likedAnchors.mapTo(mutableSetOf()) { it.contentId.trim().lowercase() }
         Triple(
             ForYouHistory(
                 anchors = mergedAnchors,
                 likedAnchorKeys = likedKeySet,
+                myListAnchorKeys = listAnchors.mapTo(mutableSetOf()) { it.contentId.trim().lowercase() } - likedKeySet - watchedKeySet,
                 dislikedEntries = dislikedEntries.take(3),
                 watchedIds = progress.mapTo(mutableSetOf()) { it.contentId.trim().lowercase() },
                 limit = limit
@@ -287,6 +307,7 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         .distinctUntilChanged { a, b ->
             a.first.anchors.map { it.contentId to it.contentType } == b.first.anchors.map { it.contentId to it.contentType } &&
                 a.first.likedAnchorKeys == b.first.likedAnchorKeys &&
+                a.first.myListAnchorKeys == b.first.myListAnchorKeys &&
                 a.first.dislikedEntries == b.first.dislikedEntries &&
                 a.first.watchedIds == b.first.watchedIds && a.first.limit == b.first.limit &&
                 a.second == b.second && a.third == b.third
@@ -320,7 +341,12 @@ class NotflixPersonalRowsViewModel @Inject constructor(
                             async {
                                 try {
                                     val result = withTimeoutOrNull(14_000L) { load(anchor, limit, history.watchedIds) }
-                                    val weight = if (anchor.contentId.trim().lowercase() in history.likedAnchorKeys) 2 else 1
+                                    val key = anchor.contentId.trim().lowercase()
+                                    val weight = when (key) {
+                                        in history.likedAnchorKeys -> FOR_YOU_WEIGHT_LIKED
+                                        in history.myListAnchorKeys -> FOR_YOU_WEIGHT_MY_LIST
+                                        else -> FOR_YOU_WEIGHT_WATCHED
+                                    }
                                     result?.let { it to weight }
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
@@ -429,12 +455,13 @@ internal fun NotflixBecause.withoutHidden(hidden: Set<String>): NotflixBecause? 
  * so no single recently watched movie floods "For You".
  */
 internal fun mergeBalancedForYou(sources: List<List<MetaPreview>>, limit: Int): List<MetaPreview> =
-    mergeWeightedForYou(sources = sources.map { it to 1 }, limit = limit)
+    mergeWeightedForYou(sources = sources.map { it to FOR_YOU_WEIGHT_WATCHED }, limit = limit)
 
 /**
  * Merges recommendations across multiple weighted anchors:
  * - Disliked titles are excluded completely.
- * - "Like" anchors carry double weight (+4 vs +2) and liked genres add a small boost.
+ * - Each anchor adds its weight: like 4, watched 2, My List 1; liked genres add a small boost.
+ * - A My List anchor places at most 2 titles in the round-robin when other anchors exist.
  * - Items similar to "Not interested" titles (related items or shared genres) are penalized and pushed down.
  */
 internal fun mergeWeightedForYou(
@@ -459,7 +486,7 @@ internal fun mergeWeightedForYou(
     for ((list, weight) in deduped) {
         for (item in list) {
             val key = item.apiType.lowercase() to item.id.trim().lowercase()
-            scores[key] = (scores[key] ?: 0) + (weight * 2)
+            scores[key] = (scores[key] ?: 0) + weight
             if (key !in firstByKey) {
                 firstByKey[key] = item
                 firstOrder[key] = orderCounter++
@@ -501,7 +528,8 @@ internal fun mergeWeightedForYou(
     for (idx in 0 until maxLen) {
         for (srcIdx in deduped.indices) {
             if (result.size >= limit) return result
-            if (perAnchorCount[srcIdx] >= perAnchorLimit) continue
+            val cap = if (deduped[srcIdx].second < FOR_YOU_WEIGHT_WATCHED && deduped.size > 1) minOf(perAnchorLimit, 2) else perAnchorLimit
+            if (perAnchorCount[srcIdx] >= cap) continue
             val item = deduped[srcIdx].first.getOrNull(idx) ?: continue
             val key = item.apiType.lowercase() to item.id.trim().lowercase()
             if ((scores[key] ?: 0) <= 0) continue

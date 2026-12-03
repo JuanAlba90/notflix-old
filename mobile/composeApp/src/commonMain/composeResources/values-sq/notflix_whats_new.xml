@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versioni %1$s</string>
     <string name="notflix_tv_whats_new_ack">Kuptova</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: hyni me një kod në plex.tv/link.</item>
-        <item>Postera vetjakë (BetterPoster, RPDB…) të sinkronizuar mes televizorit dhe telefonit, dhe mund t&apos;i fshehësh rreshtat «Lista ime» dhe «Për ty».</item>
-        <item>Titrat tregojnë emrin dhe formatin e vërtetë, me stil më vete për ASS/SSA dhe sinkronizim opsional sipas zërit.</item>
-        <item>Udhëzues prindëror pothuajse gjithmonë, dhe episodi tjetër ngarkohet paraprakisht që të nisë menjëherë.</item>
+        <item>Skedë e re Trailer-a: rrëshqitni nëpër trailer-a me ekran të plotë të titujve popullorë. Mund ta çaktivizoni te Cilësimet › Kreu.</item>
+        <item>Kartë e re «Episodi tjetër» në fund të episodit («Shiko kreditet» dhe numërim 5 s), dhe shënimi si i parë e heq titullin nga «Vazhdo shikimin».</item>
+        <item>Mbështetje për Plex Media Server, emra realë titrash me format (ASS, PGS, VOBSUB, DVB) dhe ekran ndihme pa shtesa.</item>
+        <item>Kreu më i shpejtë dhe «Për ju» më i zgjuar: baner i rregulluar (deri 6 tituj realë pa dosje Debrid bosh), parangarkim i saktë dhe rekomandime edhe nga Lista ime.</item>
+        <item>Modalitet opsional «Vetëm luaj» dhe eksport/import lokal i preferencave në JSON (pa shtesa apo çelësa privatë).</item>
+        <item>Profile më të sigurta për fëmijë (filtri i moshës te rekomandimet e fundit) dhe gjuha e aplikacionit nuk rivendoset më kur dilni.</item>
     </string-array>
 </resources>

@@ -549,6 +549,10 @@ private fun PlayerScreenRuntime.BindPlayerUiVisibilityEffects() {
         snapshotSignals.isEnded,
         snapshotSignals.durationMs,
     ) {
+        notflixPlayingClock.tick(
+            playing = playbackSnapshot.isPlaying && !playbackSnapshot.isLoading,
+            nowMs = com.nuvio.app.features.watchprogress.WatchProgressClock.nowEpochMs(),
+        )
         ServerPlayback.onPlaybackSnapshot(
             url = activeSourceUrl,
             positionMs = playbackSnapshot.positionMs,

@@ -3444,4 +3444,16 @@
     <string name="notflix_billboard_play_description">%1$s lejátszása</string>
     <string name="notflix_billboard_info_description">További információ: %1$s</string>
     <string name="notflix_billboard_select">Cím kiválasztása: %1$d / %2$d</string>
+    <string name="settings_p2p_cache_memory_only">Csak memória</string>
+    <string name="settings_p2p_cache_memory_only_description">A torrent adatai a RAM-ban maradnak, és soha nem kerülnek a tárhelyre. Visszatekeréskor újra letöltődnek.</string>
+    <string name="subtitle_style_customize_ass">ASS/SSA stílus testreszabása</string>
+    <string name="autosync_status_title">Automatikus szinkron állapota</string>
+    <string name="autosync_status_synced">Szinkronizálva</string>
+    <string name="autosync_status_not_needed">Nem szükséges</string>
+    <string name="autosync_status_in_progress">Folyamatban</string>
+    <string name="autosync_status_no_fit">Lehet, hogy nem egyezik</string>
+    <string name="autosync_status_no_reference">Nincs beágyazott felirat</string>
+    <string name="autosync_status_failed">Sikertelen</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

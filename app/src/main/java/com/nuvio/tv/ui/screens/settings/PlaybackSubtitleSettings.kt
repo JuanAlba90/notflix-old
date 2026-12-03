@@ -71,7 +71,10 @@ internal fun PlaybackSubtitlesSection(
         enabled = languageSelectionEnabled,
         onClick = { onOpenDialog(PlaybackDialog.SECONDARY_SUBTITLE_LANGUAGE) }
     )
-    if (notflixSettingsGroupVisible("AutoSyncSettingsItems.")) autoSyncSettingsItems(enabled = enabled)
+    if (notflixSettingsGroupVisible("AutoSyncSettingsItems.")) {
+        autoSyncSettingsItems(enabled = enabled)
+        audioSyncSettingsItems(enabled = enabled)
+    }
 
     SettingsToggleRow(
         settingId = "PlaybackSubtitleSettings.sub_use_forced_subtitles",
