@@ -189,14 +189,16 @@
     <string name="notflix_whats_new_about_title">此版本的新功能</string>
     <string name="notflix_whats_new_about_subtitle">查看版本 %1$s 的變更</string>
     <string-array name="notflix_whats_new_items">
-        <item>側邊欄新增多人「Match」：用手機掃描 QR 碼並滑動選擇，輕鬆決定一起看什麼。</item>
-        <item>支援 Plex Media Server、整部影集一鍵標記為已看，以及僅使用記憶體的種子快取選項。</item>
-        <item>字幕升級（ASS、PGS、VOBSUB、DVB、獨立 ASS/SSA 樣式與可選音訊同步），並在未安裝外掛時顯示說明畫面。</item>
-        <item>首頁更流暢、「為你推薦」更聰明：橫幅不卡頓、智慧預載海報，並結合「我的片單」提供推薦。</item>
-        <item>設定中新增可選「直接播放」模式：單擊立刻播放（長按開啟詳情頁）。</item>
-        <item>兒童檔案更完善：年齡分級篩選現已同時套用於「相似推薦」。</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix 金鑰</string>
     <string name="notflix_tmdb_attribution">本產品使用 TMDB API，但未經 TMDB 認可或認證。</string>
     <string name="notflix_no_stream_addons_title">你的外掛都不提供影片</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

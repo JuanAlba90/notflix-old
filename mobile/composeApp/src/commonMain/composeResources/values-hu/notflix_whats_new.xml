@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Verzió: %1$s</string>
     <string name="notflix_tv_whats_new_ack">Értem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Új Előzetesek lap: görgess a népszerű címek teljes képernyős előzetesei között. Kikapcsolható a Beállítások › Kezdőlap menüben.</item>
-        <item>Új „Következő epizód” kártya a rész végén („Stáblista megtekintése” és 5 mp visszaszámlálás), és a megtekintettnek jelölés eltávolítja a címet a Folytatásból.</item>
-        <item>Plex Media Server támogatás, valódi feliratnevek formátumjelvényel (ASS, PGS, VOBSUB, DVB) és súgóképernyő bővítmények nélkül.</item>
-        <item>Gyorsabb Kezdőlap és okosabb „Neked”: javított banner (akár 6 valódi cím üres Debrid mappák nélkül), pontos poszter-előbetöltés és ajánlások a Saját listából is.</item>
-        <item>Opcionális „Csak lejátszás” mód és helyi JSON beállítás-export/import (bővítmények és privát kulcsok nélkül).</item>
-        <item>Erősebb gyerekprofilok (korhatárszűrő a lejátszás végi ajánlásokon) és kijelentkezéskor már nem áll vissza az app nyelve.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versi %1$s</string>
     <string name="notflix_tv_whats_new_ack">Mengerti</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Tab Trailer baru: geser trailer layar penuh dari tontonan populer. Bisa dimatikan di Pengaturan › Beranda.</item>
-        <item>Kartu "Episode berikutnya" baru di akhir episode ("Tonton kredit" &amp; hitung mundur 5 dtk), dan menandai sudah ditonton menghapusnya dari Lanjutkan Menonton.</item>
-        <item>Dukungan Plex Media Server, nama subtitel asli dengan lencana format (ASS, PGS, VOBSUB, DVB), dan layar bantuan saat tidak ada pengaya.</item>
-        <item>Beranda lebih cepat &amp; "Untuk Anda" lebih pintar: banner diperbaiki (hingga 6 judul asli tanpa folder Debrid kosong), pramuat poster tepat ukuran, dan rekomendasi dari Daftar Saya.</item>
-        <item>Mode Putar Langsung (Play saja) opsional dan ekspor/impor preferensi JSON lokal (tanpa pengaya atau kunci pribadi).</item>
-        <item>Profil anak lebih aman (filter usia di rekomendasi akhir pemutaran) dan bahasa aplikasi tidak lagi direset saat keluar.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

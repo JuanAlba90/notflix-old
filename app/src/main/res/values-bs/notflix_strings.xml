@@ -193,14 +193,16 @@
     <string name="notflix_whats_new_about_title">Novosti u ovoj verziji</string>
     <string name="notflix_whats_new_about_subtitle">Pogledajte promjene u verziji %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Novi grupni "Match" u bočnom meniju: skenirajte QR kod telefonima, prevlačite i zajedno pronađite šta ćete gledati.</item>
-        <item>Podrška za Plex Media Server, označavanje cijele serije kao pogledane i opcija torrent keša samo u memoriji.</item>
-        <item>Poboljšani titlovi (ASS, PGS, VOBSUB, DVB, zaseban ASS/SSA stil i opcionalna audio sinhronizacija) te ekran pomoći bez dodataka.</item>
-        <item>Glađi Početak i pametnije "Za tebe": baner bez trzanja, pametno predučitavanje postera i preporuke koje koriste i Moju listu.</item>
-        <item>Opcionalni režim "Samo reprodukcija" u Postavkama za trenutno pokretanje jednim klikom (dugi pritisak za detalje).</item>
-        <item>Jači dječiji profili: filter uzrasta sada vrijedi i za preporuke "Slično".</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix ključ</string>
     <string name="notflix_tmdb_attribution">Ovaj proizvod koristi TMDB API, ali ga TMDB ne podržava niti certificira.</string>
     <string name="notflix_no_stream_addons_title">Nijedan od tvojih dodataka ne daje videozapise</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

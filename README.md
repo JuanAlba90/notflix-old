@@ -26,14 +26,15 @@ Notflix is a fan-made presentation layer for Nuvio. It keeps everything Nuvio do
 > [!IMPORTANT]
 > Notflix hosts, indexes and distributes **no content**. It only shows what the addons and services you set up return. It is an independent fan project, **not affiliated with any streaming service**, and not an official Nuvio release.
 
-## What's new in 1.0.7
+## What's new in 1.0.8
 
-- **Faster, smoother Home:** exact-size poster preloading, stutter-free hero banner, lower memory usage and faster startup.
-- **Direct Play (Play only) mode** (optional): click or tap a title to start playback immediately (long-press for details).
-- **Smarter "For You" & kids profiles:** recommendations now also factor in your *My list*, and age filtering applies to *Similar* and end-of-playback recommendations.
-- **Help screen when no add-ons are installed:** explains what's missing with a direct button to Add-ons.
-- **TV:** new **Group Match** in the sidebar (scan the QR from your phones on the same Wi-Fi, swipe, and find what to watch together), plus subtitle format badges (ASS, PGS, VOBSUB, DVB), separate ASS/SSA style and optional audio-based sync.
-- **Phone:** new full-screen vertical **Trailers** tab (toggleable in Settings › Home), Netflix-style **Next episode** card with 5 s countdown, fixed Home hero banner (skips empty Debrid folders and fills up to 6 real titles), local JSON preferences export/import (no add-ons or keys), and app language preserved on sign-out.
+- **Smarter "For You" algorithm (TV & Phone):** recommendations now interleave smoothly across your tastes instead of grouping into genre blocks, while keeping multi-match consensus hits on top.
+- **Custom Posters (RPDB / BetterPoster) everywhere:** fixed custom posters on personal rows (*My list*, *For you*, *Top 10*) on both TV and phone, and clearing a custom poster URL now syncs across devices.
+- **Continue Watching & sync fixes (TV & Phone):** finished series no longer stay stuck on the last episode during end credits (85% completion threshold), and removing a *Next up* show deletes its progress in Supabase so it stays removed across devices.
+- **MDBList OAuth fixed (TV & Phone):** connecting your MDBList account works out of the box again.
+- **Faster Next Episode & stronger Kids profiles:** parallel source lookup during the 5 s Netflix-style countdown (tap/OK to jump right in, *Skip outro* hides automatically), stricter age certification, hard-blocked mature genres for Kids tiers, and age-gated IMDb search on TV.
+- **TV:** fixed official profile avatars (Android TV 14 / Shield Pro), optional toggle to hide the *What to watch today?* button, genres + expandable descriptions + background source preloading in **Group Match**, fixed Ambient Mode fallback & catalog picker, and fixed squished Dislike button on detail screens.
+- **Phone:** fixed background downloads on Android 14/15/16 (WorkManager, VPN & mobile data) and fixed the **Trailers** tab on secondary profiles.
 
 1.0 brought the Android phone app and took the TV app out of beta. Full list in the [release notes](https://github.com/DaoeZ/notflix/releases/latest).
 

@@ -1726,11 +1726,9 @@ internal fun selectMovieAgeRating(
     val preferred = preferredRegions(normalizedLanguage)
     val byRegion = countries.associateBy { it.iso31661?.uppercase(Locale.US) }
     preferred.forEach { region ->
-        val rating = byRegion[region]
-            ?.releaseDates
-            .orEmpty()
-            .mapNotNull { it.certification?.trim() }
-            .firstOrNull { it.isNotBlank() }
+        val regionRatings = byRegion[region]?.releaseDates.orEmpty().map { it.certification }
+        val rating = strictestAgeRating(regionRatings)
+            ?: regionRatings.mapNotNull { it?.trim() }.firstOrNull { it.isNotBlank() }
         if (!rating.isNullOrBlank()) return rating
     }
     // M68: none of the preferred countries has a certificate; use the strictest of all the rest

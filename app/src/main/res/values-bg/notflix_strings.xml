@@ -189,14 +189,16 @@
     <string name="notflix_whats_new_about_title">Новости в тази версия</string>
     <string name="notflix_whats_new_about_subtitle">Вижте промените във версия %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Нов групов „Match“ в страничното меню: сканирайте QR кода от телефоните, плъзгайте и изберете заедно какво да гледате.</item>
-        <item>Поддръжка на Plex Media Server, отбелязване на цял сериал като изгледан и кеш за торенти само в паметта.</item>
-        <item>Подобрени субтитри (ASS, PGS, VOBSUB, DVB, отделен стил за ASS/SSA и опционална аудио синхронизация) и помощен екран без добавки.</item>
-        <item>По-плавно Начало и по-умно „За теб“: банер без накъсване, умно предварително зареждане и препоръки и от „Моят списък“.</item>
-        <item>Опционален режим „Само пускане“ в Настройки за мигновено пускане с клик (задръжте за детайли).</item>
-        <item>По-сигурни детски профили: възрастовият филтър вече важи и за препоръките „Подобни“.</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Ключ на Notflix</string>
     <string name="notflix_tmdb_attribution">Този продукт използва API на TMDB, но не е одобрен или сертифициран от TMDB.</string>
     <string name="notflix_no_stream_addons_title">Нито една от добавките ти не предоставя видеа</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

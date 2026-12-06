@@ -41,6 +41,10 @@ object NotflixCountryPreference {
     private val _showForYou = MutableStateFlow(true)
     val showForYou: StateFlow<Boolean> = _showForYou.asStateFlow()
 
+    private const val SHOW_WATCH_TODAY_KEY = "watch_today_button_visible"
+    private val _showWatchToday = MutableStateFlow(true)
+    val showWatchToday: StateFlow<Boolean> = _showWatchToday.asStateFlow()
+
     fun initialize(context: Context) {
         val sp = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs = sp
@@ -49,6 +53,7 @@ object NotflixCountryPreference {
         _showTop10.value = sp.getBoolean(SHOW_TOP10_KEY, true)
         _showMyList.value = sp.getBoolean(SHOW_MY_LIST_KEY, true)
         _showForYou.value = sp.getBoolean(SHOW_FOR_YOU_KEY, true)
+        _showWatchToday.value = sp.getBoolean(SHOW_WATCH_TODAY_KEY, true)
     }
 
     fun setShowTop10(show: Boolean) {
@@ -64,6 +69,11 @@ object NotflixCountryPreference {
     fun setShowForYou(show: Boolean) {
         _showForYou.value = show
         prefs?.edit()?.putBoolean(SHOW_FOR_YOU_KEY, show)?.apply()
+    }
+
+    fun setShowWatchToday(show: Boolean) {
+        _showWatchToday.value = show
+        prefs?.edit()?.putBoolean(SHOW_WATCH_TODAY_KEY, show)?.apply()
     }
 
     fun select(code: String) {

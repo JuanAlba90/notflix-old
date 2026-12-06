@@ -362,8 +362,51 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
     // Prefer the largest known duration; the per-poll value can drop transiently.
     val effectiveDurationEarly = maxOf(durationMs, lastKnownDuration)
     if (isShortPlaceholderDuration(effectiveDurationEarly)) return
-    // Credits from IntroDB / AniSkip, else from the file's own chapters ("Credits", "Ending"…).
-    val nextEpisodeIntervals = PlayerChapters.withChapterCredits(skipIntervals, _uiState.value.chapters, effectiveDurationEarly)
+    // Credits from IntroDB / AniSkip, else chapters (named or trailing generic), else subtitle dialogue tail.
+    val chapterIntervals = PlayerChapters.withChapterCredits(skipIntervals, _uiState.value.chapters, effectiveDurationEarly)
+    if (chapterIntervals.none { it.type in PlayerNextEpisodeRules.OUTRO_SEGMENT_TYPES }) {
+        val activeSubUrl = _uiState.value.selectedAddonSubtitle?.url?.trim()?.takeIf { it.startsWith("http", ignoreCase = true) }
+        if (activeSubUrl != null && activeSubUrl != subtitleCreditsCheckedUrl) {
+            subtitleCreditsCheckedUrl = activeSubUrl
+            subtitleCreditsLastDialogueEndMs = null
+            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                val endMs = runCatching {
+                    val conn = (java.net.URL(activeSubUrl).openConnection() as java.net.HttpURLConnection).apply {
+                        connectTimeout = 4_000
+                        readTimeout = 4_000
+                        setRequestProperty("Accept", "text/plain, text/vtt, */*")
+                    }
+                    try {
+                        if (conn.responseCode in 200..299) {
+                            val bytes = conn.inputStream.use { input ->
+                                val buf = java.io.ByteArrayOutputStream()
+                                val chunk = ByteArray(8192)
+                                var total = 0
+                                while (total < 512 * 1024) {
+                                    val n = input.read(chunk)
+                                    if (n <= 0) break
+                                    buf.write(chunk, 0, n)
+                                    total += n
+                                }
+                                buf.toByteArray()
+                            }
+                            NotflixCreditsDetector.extractLastDialogueEndMs(String(bytes, Charsets.UTF_8))
+                        } else null
+                    } finally {
+                        conn.disconnect()
+                    }
+                }.getOrNull()
+                if (subtitleCreditsCheckedUrl == activeSubUrl) {
+                    subtitleCreditsLastDialogueEndMs = endMs
+                }
+            }
+        }
+    }
+    val nextEpisodeIntervals = NotflixCreditsDetector.withSubtitleCredits(
+        intervals = chapterIntervals,
+        lastDialogueEndMs = subtitleCreditsLastDialogueEndMs,
+        durationMs = effectiveDurationEarly
+    )
     // Act only after this stream has reported a position away from its end.
     if (!endDetectionArmed) {
         if (!PlayerNextEpisodeRules.isAwayFromEnd(

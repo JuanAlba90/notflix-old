@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">גרסה %1$s</string>
     <string name="notflix_tv_whats_new_ack">הבנתי</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>לשונית טריילרים חדשה: החליקו בין טריילרים במסך מלא של התכנים הפופולריים. ניתן לכבות בהגדרות › בית.</item>
-        <item>כרטיס "הפרק הבא" חדש בסוף הפרק ("צפה בקרדיטים" וספירה לאחור של 5 שניות), וסימון כנצפה מסיר את הכותר מ"המשך צפייה".</item>
-        <item>תמיכה ב-Plex Media Server, שמות כתוביות אמיתיים עם תגי פורמט (ASS, PGS, VOBSUB, DVB) ומסך עזרה כשאין תוספים.</item>
-        <item>מסך בית מהיר יותר ו"בשבילך" חכם יותר: באנר מתוקן (עד 6 כותרים אמיתיים ללא תיקיות Debrid ריקות), טעינה מוקדמת מדויקת והמלצות גם מתוך הרשימה שלי.</item>
-        <item>מצב "ניגון ישיר" אופציונלי וייצוא/ייבוא מקומי של העדפות ב-JSON (ללא תוספים או מפתחות פרטיים).</item>
-        <item>פרופילי ילדים מחוזקים (סינון גיל בהמלצות סיום) ושפת האפליקציה כבר לא מתאפסת בהתנתקות.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

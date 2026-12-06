@@ -849,9 +849,13 @@ private fun PlayerScreenRuntime.BindPlayerMetadataAndSkipEffects() {
         }
     }
 
+    val playbackSecond = playbackSnapshot.positionMs / 1_000L
     LaunchedEffect(
         activePlaybackKey,
-        playbackSnapshot,
+        playbackSecond,
+        playbackSnapshot.durationMs,
+        playbackSnapshot.isLoading,
+        playbackSnapshot.isEnded,
         playbackSnapshotKey,
         initialSeekApplied,
         isScrubbingTimeline,

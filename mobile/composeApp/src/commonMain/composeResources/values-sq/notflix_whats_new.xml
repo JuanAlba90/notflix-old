@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versioni %1$s</string>
     <string name="notflix_tv_whats_new_ack">Kuptova</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Skedë e re Trailer-a: rrëshqitni nëpër trailer-a me ekran të plotë të titujve popullorë. Mund ta çaktivizoni te Cilësimet › Kreu.</item>
-        <item>Kartë e re «Episodi tjetër» në fund të episodit («Shiko kreditet» dhe numërim 5 s), dhe shënimi si i parë e heq titullin nga «Vazhdo shikimin».</item>
-        <item>Mbështetje për Plex Media Server, emra realë titrash me format (ASS, PGS, VOBSUB, DVB) dhe ekran ndihme pa shtesa.</item>
-        <item>Kreu më i shpejtë dhe «Për ju» më i zgjuar: baner i rregulluar (deri 6 tituj realë pa dosje Debrid bosh), parangarkim i saktë dhe rekomandime edhe nga Lista ime.</item>
-        <item>Modalitet opsional «Vetëm luaj» dhe eksport/import lokal i preferencave në JSON (pa shtesa apo çelësa privatë).</item>
-        <item>Profile më të sigurta për fëmijë (filtri i moshës te rekomandimet e fundit) dhe gjuha e aplikacionit nuk rivendoset më kur dilni.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

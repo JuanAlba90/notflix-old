@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versão %1$s</string>
     <string name="notflix_tv_whats_new_ack">Entendi</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Nova aba Trailers: deslize por trailers em tela cheia do que está em alta. Você pode desativar em Configurações › Início.</item>
-        <item>Novo cartão "Próximo episódio" no fim do capítulo ("Ver créditos" e contagem de 5 s), e marcar como assistido remove o título de "Continuar assistindo".</item>
-        <item>Suporte ao Plex Media Server, nomes reais de legendas com selo de formato (ASS, PGS, VOBSUB, DVB) e tela de ajuda sem extensões.</item>
-        <item>Início mais rápido e "Para você" mais esperto: banner corrigido (até 6 títulos reais sem pastas Debrid vazias), pré-carregamento exato de pôsteres e recomendações usando Minha lista.</item>
-        <item>Modo "Só Play" opcional e exportação/importação local de preferências em JSON (sem extensões nem chaves privadas).</item>
-        <item>Perfis infantis mais seguros (filtro de idade nas recomendações finais) e o idioma do app não é mais redefinido ao sair da conta.</item>
+        <item>Ajuda contextual (i) nas Configurações: toque no ícone de informação em qualquer opção para ver o que ela faz.</item>
+        <item>Contagem regressiva de «Próximo episódio» no estilo Netflix: começa na hora com barra de 5 s enquanto busca a fonte em paralelo e pula imediatamente ao tocar.</item>
+        <item>Detecção inteligente de créditos finais usando capítulos, fim de diálogo nas legendas e duração.</item>
+        <item>Busca direta colando um link do IMDb ou um ID tt...</item>
+        <item>Os pôsteres personalizados (BetterPoster, RPDB) agora também aparecem em «Para você», «Top 10» e «Minha lista».</item>
+        <item>Polimento e otimização: «Pular outro» não se sobrepõe mais a «Próximo episódio» e menor carga durante a reprodução.</item>
     </string-array>
 </resources>

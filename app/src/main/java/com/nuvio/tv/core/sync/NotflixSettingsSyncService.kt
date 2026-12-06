@@ -228,10 +228,9 @@ class NotflixSettingsSyncService @Inject constructor(
                 edit(profileId, feature) { mergeTraktSession(it, incoming) }
                 return@forEach
             }
-            // A copy without a custom poster pattern never removes this TV's (same rule as the Trakt
-            // session). shortcut: clearing the pattern on one device does not clear it on the others.
-            if (feature == LAYOUT_FEATURE && (incoming["custom_poster_url_pattern"] as? JsonObject)
-                    ?.get("value")?.jsonPrimitive?.contentOrNull.isNullOrBlank()) return@forEach
+            // An untouched device (key absent) never wipes this TV's custom poster pattern,
+            // while an explicit clear (value == "") does propagate across TV and mobile.
+            if (feature == LAYOUT_FEATURE && "custom_poster_url_pattern" !in incoming) return@forEach
             if (feature in partialFeatures) {
                 edit(profileId, feature) { prefs ->
                     prefs.asMap().keys.filter { travels(feature, it.name) }.forEach { prefs.remove(it) }

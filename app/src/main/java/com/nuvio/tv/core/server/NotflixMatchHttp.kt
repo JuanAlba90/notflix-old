@@ -26,7 +26,27 @@ data class MatchWebStrings(
     val series: String = "Series",
     val top: String = "Most voted",
     val full: String = "The room is full",
-)
+    val showMore: String? = null,
+    val showLess: String? = null,
+) {
+    fun resolvedShowMore(): String = showMore ?: when (langTag.lowercase().substringBefore('-')) {
+        "es" -> "Ver más"
+        "fr" -> "Voir plus"
+        "de" -> "Mehr anzeigen"
+        "it" -> "Mostra di più"
+        "pt" -> "Ver mais"
+        else -> "Show more"
+    }
+
+    fun resolvedShowLess(): String = showLess ?: when (langTag.lowercase().substringBefore('-')) {
+        "es" -> "Ver menos"
+        "fr" -> "Voir moins"
+        "de" -> "Weniger"
+        "it" -> "Mostra meno"
+        "pt" -> "Ver menos"
+        else -> "Show less"
+    }
+}
 
 /**
  * Match routes on the TV companion server. They use the room token instead of the remote pairing
@@ -62,7 +82,8 @@ object NotflixMatchHttp {
                 val cards = JSONArray()
                 r.deck.forEach { c ->
                     cards.put(JSONObject().put("title", c.title).put("year", c.year ?: "").put("type", c.type)
-                        .put("poster", c.poster ?: "").put("overview", c.overview ?: ""))
+                        .put("poster", c.poster ?: "").put("overview", c.overview ?: "")
+                        .put("genres", JSONArray(c.genres)))
                 }
                 json(Response.Status.OK, JSONObject().put("ok", true).put("cards", cards))
             }
@@ -114,6 +135,7 @@ object NotflixMatchHttp {
         val t = JSONObject()
             .put("inRoom", s.inRoom).put("done", s.done).put("ended", s.ended).put("gone", s.gone)
             .put("movie", s.movie).put("series", s.series).put("full", s.full)
+            .put("showMore", s.resolvedShowMore()).put("showLess", s.resolvedShowLess())
         return """
 <!doctype html>
 <html lang="${esc(s.langTag)}">
@@ -135,10 +157,15 @@ input{width:100%;max-width:340px;background:#18181d;border:1px solid #2e2e36;col
 #top{width:100%;display:flex;justify-content:space-between;color:#9e9ea8;font-size:13px;margin-bottom:10px}
 #stack{position:relative;width:100%;max-width:400px;flex:1;min-height:0}
 .card{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#18181d center/cover no-repeat;box-shadow:0 12px 40px rgba(0,0,0,.6);touch-action:none;user-select:none}
-.card .shade{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
+.card .shade{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%);transition:max-height .2s}
+.card .shade.expanded{max-height:78%;overflow-y:auto;padding-top:24px;background:rgba(11,11,13,.94);touch-action:pan-y}
 .card h2{margin:0 0 4px;font-size:24px}
-.card .meta{color:#bbb;font-size:13px;margin-bottom:8px}
+.card .meta{color:#bbb;font-size:13px;margin-bottom:6px}
+.card .genres{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.card .genres span{background:rgba(255,255,255,.14);color:#eee;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px}
 .card .ov{color:#ddd;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .ov.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.card .more{margin-top:6px;padding:2px 0;background:none;border:0;color:#e50914;font-size:12px;font-weight:700;cursor:pointer}
 .stamp{position:absolute;top:28px;padding:6px 14px;border:4px solid;border-radius:10px;font-size:30px;font-weight:900;opacity:0;transform:rotate(-14deg)}
 .stamp.y{left:22px;color:#46d369;border-color:#46d369}
 .stamp.n{right:22px;color:#e50914;border-color:#e50914;transform:rotate(14deg)}
@@ -182,9 +209,15 @@ ${'$'}('nm').addEventListener('keydown',e=>{if(e.key==='Enter')${'$'}('go').clic
 async function loadDeck(){const r=await api('/api/match/deck');deck=r.cards||[]}
 function card(i){const c=deck[i];const el=document.createElement('div');el.className='card';
  if(c.poster)el.style.backgroundImage='url("'+c.poster.replace('w342','w500')+'")';
- el.innerHTML='<div class="stamp y">♥</div><div class="stamp n">✕</div><div class="shade"><h2></h2><div class="meta"></div><div class="ov"></div></div>';
+ el.innerHTML='<div class="stamp y">♥</div><div class="stamp n">✕</div><div class="shade"><h2></h2><div class="meta"></div><div class="genres"></div><div class="ov"></div></div>';
  el.querySelector('h2').textContent=c.title;el.querySelector('.meta').textContent=[c.year,c.type==='series'?T.series:T.movie].filter(Boolean).join(' · ');
- el.querySelector('.ov').textContent=c.overview;drag(el);return el}
+ const gEl=el.querySelector('.genres');if(c.genres&&c.genres.length){for(const g of c.genres){const s=document.createElement('span');s.textContent=g;gEl.appendChild(s)}}else{gEl.style.display='none'}
+ const ovEl=el.querySelector('.ov');ovEl.textContent=c.overview||'';
+ if(c.overview&&c.overview.length>110){const shade=el.querySelector('.shade');const mb=document.createElement('button');mb.type='button';mb.className='more';mb.textContent=T.showMore;
+  mb.addEventListener('pointerdown',e=>e.stopPropagation());
+  mb.onclick=e=>{e.stopPropagation();const open=ovEl.classList.toggle('open');shade.classList.toggle('expanded',open);mb.textContent=open?T.showLess:T.showMore};
+  shade.appendChild(mb)}
+ drag(el);return el}
 function render(){const st=${'$'}('stack');if(next===null||next===undefined){st.innerHTML='';${'$'}('waitmsg').textContent=T.done;show('wait');return}
  show('vote');${'$'}('prog').textContent=(next+1)+' / '+deck.length;
  if(st.dataset.i==String(next))return;st.dataset.i=next;st.innerHTML='';if(next+1<deck.length){const b=card(next+1);b.style.transform='scale(.95)';st.appendChild(b)}st.appendChild(card(next))}

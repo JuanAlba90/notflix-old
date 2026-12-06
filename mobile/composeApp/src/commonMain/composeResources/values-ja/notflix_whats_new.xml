@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">バージョン %1$s</string>
     <string name="notflix_tv_whats_new_ack">了解</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>新しい「予告編」タブ：人気作品の全画面予告編をスワイプで楽しめます。設定 › ホームからオフにできます。</item>
-        <item>エピソード終了時に新しい「次のエピソード」カード（「クレジットを見る」と5秒カウントダウン）を表示。視聴済みにすると「視聴を続ける」から消えます。</item>
-        <item>Plex Media Server対応、字幕の正式名と形式バッジ（ASS/PGS/VOBSUB/DVB）表示、アドオン未導入時のヘルプ画面を追加。</item>
-        <item>ホーム高速化と「おすすめ」強化：バナー修正（空のDebridフォルダを除外し最大6作品）、最適サイズのポスター先読み、マイリスト反映のおすすめ。</item>
-        <item>オプションの「直接再生」モードと設定のローカルJSONエクスポート/インポート（アドオンや秘密鍵は含みません）。</item>
-        <item>キッズプロフィールを強化（再生終了後のおすすめにも年齢フィルター適用）し、サインアウト時に言語がリセットされなくなりました。</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

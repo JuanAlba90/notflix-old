@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versija %1$s</string>
     <string name="notflix_tv_whats_new_ack">Supratau</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Naujas „Anonsai“ skirtukas: braukite populiarių filmų anonsus per visą ekraną. Galima išjungti skiltyje Nustatymai › Pradžia.</item>
-        <item>Nauja „Kita serija“ kortelė serijos pabaigoje („Žiūrėti titrus“ ir 5 s atgalinis skaičiavimas), o pažymėjimas kaip peržiūrėto pašalina iš „Tęsti žiūrėjimą“.</item>
-        <item>„Plex Media Server“ palaikymas, tikri subtitrų pavadinimai su formato žymėmis (ASS, PGS, VOBSUB, DVB) ir pagalbos ekranas be priedų.</item>
-        <item>Greitesnis Pradžios ekranas ir išmanesnis „Tau“: pataisytas baneris (iki 6 tikrų pavadinimų be tuščių Debrid aplankų), tikslus plakatų įkėlimas ir rekomendacijos iš Mano sąrašo.</item>
-        <item>Pasirenkamas „Tik leisti“ režimas ir vietinis JSON nustatymų eksportas/importas (be priedų ir privačių raktų).</item>
-        <item>Saugesni vaikų profiliai (amžiaus filtras pabaigos rekomendacijose), o atsijungus programėlės kalba nebepasikeičia.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

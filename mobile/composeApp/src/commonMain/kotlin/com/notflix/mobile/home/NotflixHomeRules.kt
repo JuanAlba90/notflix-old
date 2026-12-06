@@ -328,76 +328,125 @@ object NotflixHomeRules {
                 .distinctBy(MetaPreview::stableKey)
                 .toList() to weight
         }
-        val scores = mutableMapOf<String, Int>()
-        val firstByKey = linkedMapOf<String, MetaPreview>()
-        val firstOrder = mutableMapOf<String, Int>()
+        data class Candidate(
+            val key: String,
+            val item: MetaPreview,
+            var rawScore: Int,
+            var primarySource: Int,
+            var primaryWeight: Int,
+            var bestRank: Int,
+            var sourceCount: Int,
+            val firstOrder: Int,
+            val primaryGenre: String?,
+        )
+        val candidates = linkedMapOf<String, Candidate>()
         var orderCounter = 0
-        for ((list, weight) in deduped) {
-            for (item in list) {
+        deduped.forEachIndexed { srcIdx, (list, weight) ->
+            list.forEachIndexed { rank, item ->
                 val key = item.stableKey()
-                scores[key] = (scores[key] ?: 0) + weight
-                if (key !in firstByKey) {
-                    firstByKey[key] = item
-                    firstOrder[key] = orderCounter++
+                val existing = candidates[key]
+                if (existing == null) {
+                    candidates[key] = Candidate(
+                        key = key,
+                        item = item,
+                        rawScore = weight,
+                        primarySource = srcIdx,
+                        primaryWeight = weight,
+                        bestRank = rank,
+                        sourceCount = 1,
+                        firstOrder = orderCounter++,
+                        primaryGenre = item.genres.firstOrNull()?.trim()?.lowercase()?.takeIf { it.isNotBlank() },
+                    )
+                } else {
+                    existing.rawScore += weight
+                    existing.sourceCount++
+                    if (rank < existing.bestRank) existing.bestRank = rank
+                    if (weight > existing.primaryWeight) {
+                        existing.primaryWeight = weight
+                        existing.primarySource = srcIdx
+                    }
                 }
             }
         }
-        for ((key, item) in firstByKey) {
+        for (c in candidates.values) {
             var adjustment = 0
-            if (key in dislikedRelatedKeys) adjustment -= 4
+            if (c.key in dislikedRelatedKeys) adjustment -= 4
             if (likedGenres.isNotEmpty() || dislikedGenres.isNotEmpty()) {
                 var likeHits = 0
                 var dislikeHits = 0
-                item.genres.forEach { raw ->
+                c.item.genres.forEach { raw ->
                     val g = raw.trim().lowercase()
                     if (g in likedGenres) likeHits++
                     // One "not interested" must not sink a whole genre (most series are Drama): it takes two, and more dislikes than likes.
-            if ((dislikedGenres[g] ?: 0) >= 2 && (dislikedGenres[g] ?: 0) > (likedGenres[g] ?: 0)) dislikeHits++
+                    if ((dislikedGenres[g] ?: 0) >= 2 && (dislikedGenres[g] ?: 0) > (likedGenres[g] ?: 0)) dislikeHits++
                 }
                 adjustment += minOf(likeHits, 2)
                 adjustment -= minOf(dislikeHits * 2, 4)
             }
-            if (adjustment != 0) scores[key] = (scores[key] ?: 0) + adjustment
+            c.rawScore += adjustment
         }
-        val result = mutableListOf<MetaPreview>()
-        val emitted = mutableSetOf<String>()
 
-        // 1) High-signal matches first (liked anchors or multi-anchor consensus)
-        scores.entries
-            .filter { it.value >= 4 }
-            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { firstOrder[it.key] ?: Int.MAX_VALUE })
-            .forEach { (key, _) ->
-                val item = firstByKey[key] ?: return@forEach
-                if (emitted.add(key)) result += item
-            }
+        val positive = candidates.values.filter { it.rawScore > 0 }.toMutableList()
+        val penalized = candidates.values
+            .filter { it.rawScore <= 0 }
+            .sortedWith(compareByDescending<Candidate> { it.rawScore }.thenBy { it.firstOrder })
 
-        // 2) Fair round-robin across anchors for remaining positive items
-        val perAnchorLimit = if (deduped.size >= 3) 3 else Int.MAX_VALUE
-        val perAnchorCount = IntArray(deduped.size)
-        val maxLen = deduped.maxOfOrNull { it.first.size } ?: 0
-        for (idx in 0 until maxLen) {
-            for (srcIdx in deduped.indices) {
-                // A My List anchor places at most 2 titles here when other anchors exist.
-                val cap = if (deduped[srcIdx].second < FOR_YOU_WEIGHT_WATCHED && deduped.size > 1) minOf(perAnchorLimit, 2) else perAnchorLimit
-                if (perAnchorCount[srcIdx] >= cap) continue
-                val item = deduped[srcIdx].first.getOrNull(idx) ?: continue
-                val key = item.stableKey()
-                if ((scores[key] ?: 0) <= 0) continue
-                if (emitted.add(key)) {
-                    result += item
-                    perAnchorCount[srcIdx]++
+        val result = ArrayList<MetaPreview>(candidates.size)
+        val anchorCounts = IntArray(deduped.size)
+        val genreCounts = HashMap<String, Int>()
+        var lastPrimarySource = -1
+        var lastPrimaryGenre: String? = null
+        var secondLastPrimaryGenre: String? = null
+
+        fun isMyListCapped(c: Candidate): Boolean =
+            deduped.size > 1 &&
+                deduped[c.primarySource].second < FOR_YOU_WEIGHT_WATCHED &&
+                c.sourceCount == 1 &&
+                anchorCounts[c.primarySource] >= 2
+
+        while (positive.isNotEmpty()) {
+            val hasUncapped = positive.any { !isMyListCapped(it) }
+            var bestIdx = 0
+            var bestEff = Double.NEGATIVE_INFINITY
+            var bestOrder = Int.MAX_VALUE
+            for (i in positive.indices) {
+                val c = positive[i]
+                var eff = c.rawScore.toDouble() + 0.35 / (1.0 + c.bestRank * 0.25)
+                if (hasUncapped && isMyListCapped(c)) eff -= 10.0
+                if (deduped.size > 1) {
+                    eff -= 1.6 * anchorCounts[c.primarySource]
+                    if (c.primarySource == lastPrimarySource && c.sourceCount == 1) eff -= 1.5
+                }
+                val g = c.primaryGenre
+                if (g != null) {
+                    eff -= 0.8 * (genreCounts[g] ?: 0)
+                    if (g == lastPrimaryGenre) eff -= 1.2
+                    else if (g == secondLastPrimaryGenre) eff -= 0.4
+                }
+                if (eff > bestEff + 1e-9 || (kotlin.math.abs(eff - bestEff) <= 1e-9 && c.firstOrder < bestOrder)) {
+                    bestEff = eff
+                    bestOrder = c.firstOrder
+                    bestIdx = i
                 }
             }
+            val chosen = positive.removeAt(bestIdx)
+            result += chosen.item
+            if (chosen.sourceCount == 1) {
+                anchorCounts[chosen.primarySource]++
+                lastPrimarySource = chosen.primarySource
+            }
+            val g = chosen.primaryGenre
+            if (g != null) {
+                genreCounts[g] = (genreCounts[g] ?: 0) + 1
+                secondLastPrimaryGenre = lastPrimaryGenre
+                lastPrimaryGenre = g
+            }
         }
 
-        // 3) Penalized items only at the very end, sorted by score descending
-        scores.entries
-            .filter { it.key !in emitted }
-            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { firstOrder[it.key] ?: Int.MAX_VALUE })
-            .forEach { (key, _) ->
-                val item = firstByKey[key] ?: return@forEach
-                if (emitted.add(key)) result += item
-            }
+        // Penalized items only at the very end, sorted by score descending
+        for (c in penalized) {
+            result += c.item
+        }
         return result
     }
 

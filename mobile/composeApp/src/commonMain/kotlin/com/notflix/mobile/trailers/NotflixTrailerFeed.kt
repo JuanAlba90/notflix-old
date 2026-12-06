@@ -238,7 +238,7 @@ private fun TrailerPager(
     val shown = remember(feed, items.size, missing.size) { items.filterNot { missing[it.feedKey] == true } }
     if (shown.isEmpty()) {
         if (!feed.exhausted) {
-            LaunchedEffect(items.size, missing.size) { onNeedMore() }
+            LaunchedEffect(feed, items.size, missing.size) { onNeedMore() }
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = NotflixColors.Accent)
             }
@@ -261,13 +261,13 @@ private fun TrailerPager(
     val libraryState by LibraryRepository.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { LibraryRepository.ensureLoaded() }
     // The next TMDB page is fetched well before the end, so the feed never runs out.
-    LaunchedEffect(pagerState.currentPage, shown.size) {
+    LaunchedEffect(feed, pagerState.currentPage, shown.size) {
         if (shown.size - pagerState.currentPage < 15) onNeedMore()
     }
 
     // The trailer on screen and the next five are looked up ahead (promoter 01-12: slow to load; titles
     // without a trailer in the app language drop out); each address is resolved once.
-    LaunchedEffect(pagerState.currentPage, shown) {
+    LaunchedEffect(feed, pagerState.currentPage, shown) {
         (pagerState.currentPage..pagerState.currentPage + 5)
             .mapNotNull(shown::getOrNull)
             .filter { it.feedKey !in trailers }

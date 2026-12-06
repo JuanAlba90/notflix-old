@@ -189,14 +189,16 @@
     <string name="notflix_whats_new_about_title">இந்தப் பதிப்பில் புதியவை</string>
     <string name="notflix_whats_new_about_subtitle">பதிப்பு %1$s இன் மாற்றங்களைப் பார்</string>
     <string-array name="notflix_whats_new_items">
-        <item>பக்கப்பட்டியில் புதிய குழு "Match": ஃபோன்களில் QR குறியீட்டை ஸ்கேன் செய்து, ஸ்வைப் செய்து ஒன்றாக என்ன பார்ப்பது எனத் தேர்ந்தெடுக்கவும்.</item>
-        <item>Plex Media Server ஆதரவு, முழு தொடரையும் பார்த்ததாகக் குறிக்கும் வசதி மற்றும் நினைவகத்தில் மட்டும் டோரண்ட் கேச்.</item>
-        <item>மேம்படுத்தப்பட்ட துணைத்தலைப்புகள் (ASS, PGS, VOBSUB, DVB, தனி ASS/SSA பாணி, விருப்ப ஒலி ஒத்திசைவு) மற்றும் துணைநிரல்கள் இல்லாதபோது உதவித் திரை.</item>
-        <item>மென்மையான முகப்பு &amp; சிறந்த "உங்களுக்காக": தடையில்லா பேனர், ஸ்மார்ட் போஸ்டர் முன்-ஏற்றம் மற்றும் "என் பட்டியல்" அடிப்படையிலான பரிந்துரைகள்.</item>
-        <item>அமைப்புகளில் விருப்ப "நேரடி பிளே" முறை: ஒரு கிளிக்கில் உடனே இயங்கும் (விவரங்களுக்கு அழுத்திப் பிடிக்கவும்).</item>
-        <item>மேம்பட்ட சிறுவர் சுயவிவரங்கள்: வயது வடிகட்டி இப்போது "ஒத்தவை" பரிந்துரைகளிலும் பொருந்தும்.</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix விசை</string>
     <string name="notflix_tmdb_attribution">இந்தத் தயாரிப்பு TMDB API-ஐப் பயன்படுத்துகிறது, ஆனால் TMDB ஆல் அங்கீகரிக்கப்படவில்லை அல்லது சான்றளிக்கப்படவில்லை.</string>
     <string name="notflix_no_stream_addons_title">உங்கள் எந்த துணை நிரலும் வீடியோக்களை வழங்கவில்லை</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

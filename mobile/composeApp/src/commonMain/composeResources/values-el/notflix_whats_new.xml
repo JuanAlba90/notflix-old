@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Έκδοση %1$s</string>
     <string name="notflix_tv_whats_new_ack">Κατανοητό</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Νέα καρτέλα Τρέιλερ: σύρετε σε τρέιλερ πλήρους οθόνης δημοφιλών τίτλων. Απενεργοποιείται από Ρυθμίσεις › Αρχική.</item>
-        <item>Νέα κάρτα «Επόμενο επεισόδιο» στο τέλος του επεισοδίου («Δείτε τίτλους τέλους» και αντίστροφη μέτρηση 5 δ.) και η σήμανση ως ιδωμένο αφαιρεί τον τίτλο από τη Συνέχεια προβολής.</item>
-        <item>Υποστήριξη Plex Media Server, πραγματικά ονόματα υποτίτλων με ετικέτες μορφής (ASS, PGS, VOBSUB, DVB) και οθόνη βοήθειας χωρίς πρόσθετα.</item>
-        <item>Ταχύτερη Αρχική και εξυπνότερο «Για εσάς»: διορθωμένο banner (έως 6 πραγματικοί τίτλοι χωρίς κενούς φακέλους Debrid), ακριβής προφόρτωση και προτάσεις από τη Λίστα μου.</item>
-        <item>Προαιρετική λειτουργία «Μόνο αναπαραγωγή» και τοπική εξαγωγή/εισαγωγή προτιμήσεων σε JSON (χωρίς πρόσθετα ή ιδιωτικά κλειδιά).</item>
-        <item>Πιο ασφαλή παιδικά προφίλ (φίλτρο ηλικίας στις τελικές προτάσεις) και η γλώσσα δεν επανέρχεται πλέον στην αποσύνδεση.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

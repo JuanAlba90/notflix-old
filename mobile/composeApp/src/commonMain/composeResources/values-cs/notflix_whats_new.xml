@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Verze %1$s</string>
     <string name="notflix_tv_whats_new_ack">Rozumím</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Nová karta Upoutávky: procházejte upoutávky oblíbených titulů přes celou obrazovku. Lze vypnout v Nastavení › Domů.</item>
-        <item>Nová karta „Další epizoda“ na konci dílu („Sledovat titulky“ a 5s odpočet) a označení jako zhlédnuté odebere titul z „Pokračovat ve sledování“.</item>
-        <item>Podpora Plex Media Serveru, skutečné názvy titulků s formátem (ASS, PGS, VOBSUB, DVB) a obrazovka nápovědy bez doplňků.</item>
-        <item>Rychlejší Domů a chytřejší „Pro vás“: opravený banner (až 6 reálných titulů bez prázdných složek Debrid), přesné přednačítání plakátů a doporučení i z Mého seznamu.</item>
-        <item>Volitelný režim „Jen přehrát“ a lokální JSON export/import předvoleb (bez doplňků a soukromých klíčů).</item>
-        <item>Silnější dětské profily (věkový filtr u doporučení po skončení) a jazyk aplikace se už při odhlášení neresetuje.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Версия %1$s</string>
     <string name="notflix_tv_whats_new_ack">Разбрах</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Нов раздел „Трейлъри“: плъзгайте трейлъри на цял екран на популярните заглавия. Можете да го изключите в Настройки › Начало.</item>
-        <item>Нова карта „Следващ епизод“ в края на епизода („Гледай надписите“ и 5 сек. обратно броене), а отбелязването като изгледано го премахва от „Продължи гледането“.</item>
-        <item>Поддръжка на Plex Media Server, реални имена на субтитри с формати (ASS, PGS, VOBSUB, DVB) и помощен екран без добавки.</item>
-        <item>По-бързо Начало и по-умно „За теб“: поправен банер (до 6 реални заглавия без празни Debrid папки), точно зареждане на постери и препоръки от „Моят списък“.</item>
-        <item>Опционален режим „Само пускане“ и локален JSON експорт/импорт на настройки (без добавки и лични ключове).</item>
-        <item>По-сигурни детски профили (възрастов филтър в крайните препоръки) и езикът на приложението вече не се нулира при изход.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

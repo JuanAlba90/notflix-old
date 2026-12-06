@@ -625,7 +625,7 @@ object TmdbMetadataService {
         kidsOnly: Boolean = false,
     ): List<MetaPreview> = withContext(Dispatchers.Default) {
         val settings = TmdbSettingsRepository.snapshot()
-        if (!settings.enabled) return@withContext emptyList()
+        if (TmdbSettingsRepository.effectiveApiKey().isBlank()) return@withContext emptyList()
         val region = countryCode.trim().uppercase().takeIf { it.length == 2 } ?: "US"
         val rawNormalized = normalizeTmdbLanguage(language.ifBlank { settings.language })
         val normalizedLang = when (rawNormalized) {
@@ -774,7 +774,7 @@ object TmdbMetadataService {
      */
     suspend fun fetchTrendingPreviews(language: String, page: Int = 1): List<MetaPreview> = withContext(Dispatchers.Default) {
         val settings = TmdbSettingsRepository.snapshot()
-        if (!settings.enabled) return@withContext emptyList()
+        if (TmdbSettingsRepository.effectiveApiKey().isBlank()) return@withContext emptyList()
         val lang = normalizeTmdbLanguage(language.ifBlank { settings.language })
         // Titles made in the app language nearly always have a trailer in it (promoter 01-12: Polish, Italian…).
         val original = mapOf("with_original_language" to lang.substringBefore('-'), "sort_by" to "popularity.desc")
@@ -2271,21 +2271,25 @@ private fun Double.formatRating(): String =
 
 private fun Int.formatRuntime(): String = "${this}m"
 
+private fun strictestAgeRating(candidates: List<String?>): String? =
+    candidates
+        .mapNotNull { raw -> raw?.trim()?.takeIf { it.isNotBlank() } }
+        .mapNotNull { raw -> com.notflix.mobile.age.ageLevelOf(raw)?.let { raw to it } }
+        .maxByOrNull { it.second.ordinal }
+        ?.first
+
 private fun List<TmdbMovieReleaseDateCountry>.selectMovieAgeRating(normalizedLanguage: String): String? {
     val preferredRegions = preferredAgeRatingRegions(normalizedLanguage)
     val byRegion = associateBy { it.iso31661?.uppercase() }
     preferredRegions.forEach { region ->
-        val rating = byRegion[region]
-            ?.releaseDates
-            .orEmpty()
-            .mapNotNull { it.certification?.trim() }
-            .firstOrNull(String::isNotBlank)
+        val regionRatings = byRegion[region]?.releaseDates.orEmpty().map { it.certification }
+        val rating = strictestAgeRating(regionRatings)
+            ?: regionRatings.mapNotNull { it?.trim() }.firstOrNull(String::isNotBlank)
         if (!rating.isNullOrBlank()) return rating
     }
-    return asSequence()
-        .flatMap { it.releaseDates.asSequence() }
-        .mapNotNull { it.certification?.trim() }
-        .firstOrNull(String::isNotBlank)
+    val allRatings = flatMap { country -> country.releaseDates.map { it.certification } }
+    return strictestAgeRating(allRatings)
+        ?: allRatings.mapNotNull { it?.trim() }.firstOrNull(String::isNotBlank)
 }
 
 private fun List<TmdbTvContentRating>.selectTvAgeRating(normalizedLanguage: String): String? {
@@ -2295,7 +2299,9 @@ private fun List<TmdbTvContentRating>.selectTvAgeRating(normalizedLanguage: Stri
         val rating = byRegion[region]?.rating?.trim()
         if (!rating.isNullOrBlank()) return rating
     }
-    return mapNotNull { it.rating?.trim() }.firstOrNull(String::isNotBlank)
+    val allRatings = map { it.rating }
+    return strictestAgeRating(allRatings)
+        ?: allRatings.mapNotNull { it?.trim() }.firstOrNull(String::isNotBlank)
 }
 
 private fun TmdbCompany.toMetaCompany(): MetaCompany? {

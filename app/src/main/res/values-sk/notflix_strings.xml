@@ -193,14 +193,16 @@
     <string name="notflix_whats_new_about_title">Novinky v tejto verzii</string>
     <string name="notflix_whats_new_about_subtitle">Pozrite si zmeny vo verzii %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Nový skupinový „Match“ v bočnom menu: naskenujte QR kód z telefónov, potiahnite a vyberte si spolu, čo pozerať.</item>
-        <item>Podpora Plex Media Servera, označenie celého seriálu ako pozretého a torrent cache len v pamäti.</item>
-        <item>Vylepšené titulky (ASS, PGS, VOBSUB, DVB, samostatný štýl ASS/SSA a voliteľná synchronizácia podľa zvuku) a pomoc bez doplnkov.</item>
-        <item>Plynulejšie Domov a múdrejšie „Pre vás“: banner bez sekania, inteligentné prednačítanie plagátov a odporúčania aj z Môjho zoznamu.</item>
-        <item>Voliteľný režim „Len prehrať“ v Nastaveniach na okamžité spustenie jedným kliknutím (podržaním otvoríte detaily).</item>
-        <item>Silnejšie detské profily: vekový filter teraz platí aj pre odporúčania „Podobné“.</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Kľúč Notflix</string>
     <string name="notflix_tmdb_attribution">Tento produkt používa rozhranie API TMDB, ale nie je schválený ani certifikovaný spoločnosťou TMDB.</string>
     <string name="notflix_no_stream_addons_title">Žiadny z tvojich doplnkov neposkytuje videá</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

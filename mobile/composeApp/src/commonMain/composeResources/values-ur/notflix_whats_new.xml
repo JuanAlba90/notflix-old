@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">ورژن %1$s</string>
     <string name="notflix_tv_whats_new_ack">سمجھ گیا</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>نیا ٹریلرز ٹیب: مقبول عنوانات کے فل اسکرین ٹریلرز سوائپ کریں۔ آپ اسے سیٹنگز › ہوم سے بند کر سکتے ہیں۔</item>
-        <item>قسط کے آخر میں نیا "اگلی قسط" کارڈ ("کریڈٹس دیکھیں" اور 5 سیکنڈ کاؤنٹ ڈاؤن)، اور دیکھا ہوا نشان زد کرنے سے عنوان "دیکھنا جاری رکھیں" سے ہٹ جاتا ہے۔</item>
-        <item>Plex Media Server سپورٹ، فارمیٹ بیج کے ساتھ اصل سب ٹائٹل نام (ASS, PGS, VOBSUB, DVB) اور ایڈ آن نہ ہونے پر مدد کی اسکرین۔</item>
-        <item>تیز ہوم اور اسمارٹ "آپ کے لیے": درست کیا گیا بینر (خالی Debrid فولڈرز کے بغیر 6 اصل عنوانات)، درست سائز پوسٹر پری لوڈنگ اور "میری فہرست" سے بھی تجاویز۔</item>
-        <item>اختیاری ڈائریکٹ پلے موڈ اور لوکل JSON ترجیحات ایکسپورٹ/امپورٹ (بغیر کسی ایڈ آن یا نجی کلید کے)۔</item>
-        <item>مضبوط بچوں کے پروفائلز (اختتامی تجاویز پر عمر کا فلٹر) اور سائن آؤٹ کرنے پر ایپ کی زبان اب ری سیٹ نہیں ہوتی۔</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

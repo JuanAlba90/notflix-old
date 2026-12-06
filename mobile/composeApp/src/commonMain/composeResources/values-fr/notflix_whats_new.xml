@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Compris</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Nouvel onglet Bandes-annonces : balayez des bandes-annonces plein écran des titres populaires. Désactivable dans Paramètres › Accueil.</item>
-        <item>Nouvelle carte « Épisode suivant » en fin d’épisode (« Voir le générique » et compte à rebours de 5 s), et marquer comme vu retire le titre de « Reprendre la lecture ».</item>
-        <item>Prise en charge de Plex Media Server, vrais noms de sous-titres avec badge de format (ASS, PGS, VOBSUB, DVB) et écran d’aide sans extension.</item>
-        <item>Accueil plus rapide et « Pour vous » plus malin : bannière corrigée (jusqu’à 6 vrais titres sans dossiers Debrid vides), préchargement exact des affiches et recommandations via Ma liste.</item>
-        <item>Mode « Lecture directe » en option et export/import local des préférences en JSON (sans extensions ni clés privées).</item>
-        <item>Profils enfants renforcés (filtre d’âge sur les recommandations de fin) et la langue de l’app ne se réinitialise plus à la déconnexion.</item>
+        <item>Aide contextuelle (i) dans les Paramètres : touchez l’icône d’info sur chaque option pour savoir ce qu’elle fait.</item>
+        <item>Compte à rebours « Épisode suivant » façon Netflix : démarre immédiatement sur 5 s pendant la recherche de source en parallèle et lance tout de suite au toucher.</item>
+        <item>Détection intelligente du générique de fin grâce aux chapitres, à la fin des dialogues des sous-titres et à la durée.</item>
+        <item>Recherche directe en collant un lien IMDb ou un identifiant tt...</item>
+        <item>Les affiches personnalisées (BetterPoster, RPDB) s’appliquent désormais aussi à « Pour vous », « Top 10 » et « Ma liste ».</item>
+        <item>Finitions et optimisation : plus de superposition de « Passer l’outro » au-dessus d’« Épisode suivant » et charge réduite en lecture.</item>
     </string-array>
 </resources>

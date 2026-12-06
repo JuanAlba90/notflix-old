@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Verzija %1$s</string>
     <string name="notflix_tv_whats_new_ack">Razumijem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Nova kartica Najave: prevlačite najave popularnih naslova preko cijelog ekrana. Možete je isključiti u Postavke › Početak.</item>
-        <item>Nova kartica "Sljedeća epizoda" na kraju epizode ("Gledaj odjavnu špicu" i odbrojavanje 5 s), a označavanje kao pogledano uklanja naslov iz "Nastavi gledati".</item>
-        <item>Podrška za Plex Media Server, stvarni nazivi titlova s oznakama formata (ASS, PGS, VOBSUB, DVB) i ekran pomoći bez dodataka.</item>
-        <item>Brži Početak i pametnije "Za tebe": popravljen baner (do 6 stvarnih naslova bez praznih Debrid foldera), precizno predučitavanje postera i preporuke iz Moje liste.</item>
-        <item>Opcionalni režim "Samo reprodukcija" i lokalni JSON izvoz/uvoz postavki (bez dodataka i privatnih ključeva).</item>
-        <item>Jači dječiji profili (filter uzrasta na završnim preporukama) i jezik aplikacije se više ne resetuje pri odjavi.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

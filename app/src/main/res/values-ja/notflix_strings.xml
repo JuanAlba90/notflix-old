@@ -189,14 +189,16 @@
     <string name="notflix_whats_new_about_title">このバージョンの新機能</string>
     <string name="notflix_whats_new_about_subtitle">バージョン %1$s の変更点を見る</string>
     <string-array name="notflix_whats_new_items">
-        <item>サイドバーに新機能「Match」を追加：スマホでQRコードを読み取り、スワイプしてみんなで見る作品を決められます。</item>
-        <item>Plex Media Server対応、シリーズ全体の視聴済みマーク、メモリのみのトレントキャッシュに対応しました。</item>
-        <item>字幕を改善（ASS/PGS/VOBSUB/DVB、ASS/SSA専用スタイル、音声同期オプション）し、アドオン未導入時のヘルプ画面を追加。</item>
-        <item>ホームと「おすすめ」を強化：滑らかなバナー、賢いポスター先読み、マイリストを反映したおすすめ表示。</item>
-        <item>設定にオプションの「直接再生」モードを追加：クリックで即再生（長押しで詳細画面）。</item>
-        <item>キッズプロフィールを強化：年齢フィルターが「似ている作品」にも適用されるようになりました。</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflixキー</string>
     <string name="notflix_tmdb_attribution">この製品はTMDB APIを使用していますが、TMDBによって承認または認定されていません。</string>
     <string name="notflix_no_stream_addons_title">どのアドオンも動画を提供していません</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

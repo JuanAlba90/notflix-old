@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Verstanden</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Neuer Trailer-Tab: Wische durch Vollbild-Trailer beliebter Titel. Abschaltbar unter Einstellungen › Startseite.</item>
-        <item>Neue „Nächste Folge“-Karte am Folgenende („Abspann ansehen“ und 5-s-Countdown), und „Gesehen“ entfernt den Titel aus „Weiterschauen“.</item>
-        <item>Unterstützung für Plex Media Server, echte Untertitelnamen mit Format-Badges (ASS, PGS, VOBSUB, DVB) und Hilfebildschirm ohne Add-ons.</item>
-        <item>Schnellere Startseite und schlaueres „Für dich“: korrigiertes Banner (bis zu 6 echte Titel ohne leere Debrid-Ordner), exaktes Poster-Prefetching und Empfehlungen aus „Meine Liste“.</item>
-        <item>Optionaler „Nur Abspielen“-Modus sowie lokaler JSON-Export/Import von Einstellungen (ohne Add-ons oder private Schlüssel).</item>
-        <item>Stärkere Kinderprofile (Altersfilter bei Empfehlungen am Ende) und die App-Sprache wird beim Abmelden nicht mehr zurückgesetzt.</item>
+        <item>Kontext-Hilfe (i) in den Einstellungen: Tippe auf das Info-Symbol einer Option, um eine kurze Erklärung zu sehen.</item>
+        <item>„Nächste Folge“-Countdown wie bei Netflix: startet sofort mit 5-Sekunden-Balken während die Quelle parallel geladen wird und springt beim Tippen sofort weiter.</item>
+        <item>Schlauere Abspann-Erkennung über Kapitel, Dialogende in Untertiteln und Laufzeit.</item>
+        <item>Direktsuche durch Einfügen eines IMDb-Links oder einer tt...-ID.</item>
+        <item>Eigene Poster (BetterPoster, RPDB) gelten jetzt auch für „Für dich“, „Top 10“ und „Meine Liste“.</item>
+        <item>Feinschliff und Optimierung: kein überlappendes „Outro überspringen“ mehr über „Nächste Folge“ und geringere Last bei der Wiedergabe.</item>
     </string-array>
 </resources>

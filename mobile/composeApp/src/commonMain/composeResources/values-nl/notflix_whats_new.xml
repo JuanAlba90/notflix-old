@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versie %1$s</string>
     <string name="notflix_tv_whats_new_ack">Begrepen</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Nieuw tabblad Trailers: swipe door schermvullende trailers van populaire titels. Uit te zetten via Instellingen › Startscherm.</item>
-        <item>Nieuwe kaart "Volgende aflevering" aan het einde ("Aftiteling kijken" en 5 s aftellen), en markeren als bekeken verwijdert de titel uit Verder kijken.</item>
-        <item>Ondersteuning voor Plex Media Server, echte ondertitelnamen met formaatbadges (ASS, PGS, VOBSUB, DVB) en een hulpscherm zonder add-ons.</item>
-        <item>Sneller Startscherm en slimmer "Voor jou": herstelde banner (tot 6 echte titels zonder lege Debrid-mappen), exact voorladen van posters en aanbevelingen uit Mijn lijst.</item>
-        <item>Optionele "Alleen afspelen"-modus en lokale JSON-export/import van voorkeuren (zonder add-ons of privésleutels).</item>
-        <item>Sterkere kinderprofielen (leeftijdsfilter bij aanbevelingen na afspelen) en de app-taal wordt bij uitloggen niet meer gereset.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

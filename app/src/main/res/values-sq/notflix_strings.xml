@@ -189,14 +189,16 @@
     <string name="notflix_whats_new_about_title">Të rejat në këtë version</string>
     <string name="notflix_whats_new_about_subtitle">Shihni ndryshimet e versionit %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>«Match» i ri në grup në menynë anësore: skanoni kodin QR nga telefonat, rrëshqisni dhe zgjidhni bashkë çfarë të shikoni.</item>
-        <item>Mbështetje për Plex Media Server, shënim i gjithë serialit si i parë dhe opsion i memories së përkohshme torrent vetëm në RAM.</item>
-        <item>Titra të përmirësuara (ASS, PGS, VOBSUB, DVB, stil i veçantë ASS/SSA, sinkronizim audio opsional) dhe ekran ndihme pa shtesa.</item>
-        <item>Kreu më i rrjedhshëm dhe «Për ju» më i zgjuar: baner pa ngecje, parangarkim inteligjent dhe rekomandime edhe nga Lista ime.</item>
-        <item>Modalitet opsional «Vetëm luaj» te Cilësimet për nisje të menjëhershme me një klik (mbajeni shtypur për detaje).</item>
-        <item>Profile më të sigurta për fëmijë: filtri i moshës tani zbatohet edhe te rekomandimet «Të ngjashme».</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Çelësi Notflix</string>
     <string name="notflix_tmdb_attribution">Ky produkt përdor API-n e TMDB, por nuk është miratuar ose certifikuar nga TMDB.</string>
     <string name="notflix_no_stream_addons_title">Asnjë nga shtesat e tua nuk jep video</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

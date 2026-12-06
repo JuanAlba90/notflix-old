@@ -200,6 +200,9 @@ internal class PlayerScreenRuntime(
     var playerMeta by mutableStateOf<MetaDetails?>(null)
     var skipIntervals by mutableStateOf<List<SkipInterval>>(emptyList())
     var chapterSkipIntervals: List<SkipInterval> = emptyList()
+    var subtitleCreditsLastDialogueEndMs: Long? = null
+    var subtitleCreditsCheckedUrl: String? = null
+    var nextEpisodeCountdownSkipSignal: kotlinx.coroutines.CompletableDeferred<Unit>? = null
     var apiSkipIntervals: List<SkipInterval> = emptyList()
     var skipDetectionChapters: List<PlayerChapter> = emptyList()
     var skipChaptersComputedForDuration: Long = 0L

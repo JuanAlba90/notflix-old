@@ -269,9 +269,13 @@ class NotflixSettingsSyncServiceTest {
         assertEquals("https://poster.example/{imdb_id}", b[stringPreferencesKey("custom_poster_url_pattern")])
         assertEquals("home,details", b[stringPreferencesKey("custom_poster_enabled_screens")])
         assertEquals("b-only", b[stringPreferencesKey("home_layout")])
-        // A device with no pattern does not wipe this one's.
+        // An untouched device (key absent) does not wipe this one's.
         val (_, syncEmpty) = device()
         syncB.importFeatures(1, syncEmpty.exportFeatures(1))
         assertEquals("https://poster.example/{imdb_id}", tvB.get(1, layout).data.first()[stringPreferencesKey("custom_poster_url_pattern")])
+        // An explicit clear (empty string) DOES propagate to other devices.
+        tvA.get(1, layout).edit { it[stringPreferencesKey("custom_poster_url_pattern")] = "" }
+        syncB.importFeatures(1, syncA.exportFeatures(1))
+        assertEquals("", tvB.get(1, layout).data.first()[stringPreferencesKey("custom_poster_url_pattern")])
     }
 }

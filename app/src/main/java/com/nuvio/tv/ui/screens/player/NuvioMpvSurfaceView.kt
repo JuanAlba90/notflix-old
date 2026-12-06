@@ -584,6 +584,12 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
     private fun applySubtitleStyleForCodec(codec: String?) {
         val isAss = isAssSubtitleCodec(codec)
         val style = if (isAss) lastAppliedAssSubtitleStyle else lastAppliedSubtitleStyle
+        val customFont = SubtitleFonts.mpvFontConfig(context, lastAppliedSubtitleStyle.customFontId)
+        if (customFont != null) {
+            mpv.setPropertyString("sub-font", customFont.second)
+        } else {
+            mpv.setPropertyString("sub-font", "Roboto")
+        }
         val scale = subtitleScale(style)
         val outlineSize = when {
             !style.outlineEnabled -> 0.0
@@ -989,7 +995,12 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         // Preserve native ASS/SSA styling behavior on MPV.
         mpv.setOptionString("sub-ass-override", "no")
         mpv.setOptionString("sub-codepage", "auto:utf-8")
-        mpv.setOptionString("sub-font", "Roboto")
+        val customFontDir = SubtitleFonts.fontDir(context)
+        if (customFontDir.isDirectory) {
+            mpv.setOptionString("sub-fonts-dir", customFontDir.absolutePath)
+        }
+        val initialFont = SubtitleFonts.mpvFontConfig(context, lastAppliedSubtitleStyle.customFontId)?.second ?: "Roboto"
+        mpv.setOptionString("sub-font", initialFont)
         mpv.setOptionString("sub-use-margins", "yes")
         mpv.setOptionString("sub-ass-force-margins", "yes")
         mpv.setOptionString(

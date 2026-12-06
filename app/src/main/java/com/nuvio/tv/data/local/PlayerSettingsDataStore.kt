@@ -156,7 +156,8 @@ data class SubtitleStyleSettings(
     val hdrStyleEnabled: Boolean = false,
     val hdrTextColor: Int = Color.White.toArgb(),
     val hdrBrightness: Int = HDR_BRIGHTNESS_DEFAULT, // 0-100, see hdrBrightnessFactor
-    val customizeAss: Boolean = false
+    val customizeAss: Boolean = false,
+    val customFontId: String? = null
 ) {
     /**
      * The style to render with: on HDR/Dolby Vision video with the override enabled, the HDR text
@@ -666,6 +667,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val subtitleHdrTextColorKey = intPreferencesKey("subtitle_hdr_text_color")
     private val subtitleHdrBrightnessKey = intPreferencesKey("subtitle_hdr_brightness")
     private val subtitleCustomizeAssKey = booleanPreferencesKey("subtitle_customize_ass")
+    private val subtitleCustomFontIdKey = stringPreferencesKey("subtitle_custom_font_id")
     private val assSubtitleSizeKey = intPreferencesKey("ass_subtitle_size")
     private val assSubtitleVerticalOffsetKey = intPreferencesKey("ass_subtitle_vertical_offset")
     private val assSubtitleBoldKey = booleanPreferencesKey("ass_subtitle_bold")
@@ -1120,7 +1122,8 @@ class PlayerSettingsDataStore @Inject constructor(
                         outlineWidth = prefs[subtitleOutlineWidthKey] ?: 2,
                         hdrStyleEnabled = prefs[subtitleHdrStyleEnabledKey] ?: false,
                         hdrTextColor = prefs[subtitleHdrTextColorKey] ?: Color.White.toArgb(),
-                        hdrBrightness = prefs[subtitleHdrBrightnessKey] ?: SubtitleStyleSettings.HDR_BRIGHTNESS_DEFAULT
+                        hdrBrightness = prefs[subtitleHdrBrightnessKey] ?: SubtitleStyleSettings.HDR_BRIGHTNESS_DEFAULT,
+                        customFontId = prefs[subtitleCustomFontIdKey]?.takeIf { it.isNotBlank() }
                     )
                 },
                 bufferSettings = BufferSettings(
@@ -1716,6 +1719,13 @@ class PlayerSettingsDataStore @Inject constructor(
     }
     suspend fun setSubtitleCustomizeAss(enabled: Boolean) {
         store().edit { it[subtitleCustomizeAssKey] = enabled }
+    }
+    suspend fun setSubtitleCustomFontId(fontId: String?) {
+        store().edit { prefs ->
+            val clean = fontId?.trim()?.takeIf { it.isNotEmpty() }
+            if (clean == null) prefs.remove(subtitleCustomFontIdKey)
+            else prefs[subtitleCustomFontIdKey] = clean
+        }
     }
     suspend fun resetAssSubtitleAppearance() {
         store().edit { prefs ->

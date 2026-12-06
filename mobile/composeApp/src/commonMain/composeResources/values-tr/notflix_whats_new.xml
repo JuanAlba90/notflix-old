@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Sürüm %1$s</string>
     <string name="notflix_tv_whats_new_ack">Anladım</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Yeni Fragmanlar sekmesi: popüler yapımların tam ekran fragmanları arasında kaydırın. Ayarlar › Ana Sayfa’dan kapatabilirsiniz.</item>
-        <item>Bölüm sonunda yeni "Sonraki bölüm" kartı ("Jeneriği izle" ve 5 sn geri sayım); izlendi işaretlemek içeriği "İzlemeye Devam Et"ten kaldırır.</item>
-        <item>Plex Media Server desteği, biçim rozetli gerçek altyazı adları (ASS, PGS, VOBSUB, DVB) ve eklenti yokken yardım ekranı.</item>
-        <item>Daha hızlı Ana Sayfa ve daha akıllı "Senin İçin": düzeltilen banner (boş Debrid klasörleri olmadan 6 gerçek başlık), tam boyutlu poster ön yükleme ve Listem’den öneriler.</item>
-        <item>İsteğe bağlı "Yalnızca Oynat" modu ve yerel JSON tercih dışa/içe aktarımı (eklenti veya özel anahtar içermez).</item>
-        <item>Daha güvenli çocuk profilleri (bitiş önerilerinde yaş filtresi) ve oturumu kapatınca uygulama dili artık sıfırlanmıyor.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

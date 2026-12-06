@@ -150,7 +150,8 @@ internal fun BoxScope.PlayerPlaybackOverlays(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (!playerControlsLocked && initialLoadCompleted && !hideNotflixSkip && errorMessage == null) {
+            if (!playerControlsLocked && initialLoadCompleted && !hideNotflixSkip && errorMessage == null && !(isSeries && showNext)) {
+                // Notflix never stacks Skip (e.g. Skip outro) above the Next episode buttons, same as TV.
                 NotflixSkipSegmentButton(
                     interval = activeSkipInterval,
                     skipsToPostCredits = skipsToPostCredits,

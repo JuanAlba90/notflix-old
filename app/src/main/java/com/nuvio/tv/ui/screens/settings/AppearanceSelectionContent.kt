@@ -216,6 +216,15 @@ fun AppearanceSelectionContent(
                     modifier = Modifier.testTag("for-you-show-toggle"),
                     expandSubtitleOnFocus = true
                 )
+                val showWatchToday by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.showWatchToday.collectAsState()
+                SettingsToggleRow(
+                    title = stringResource(R.string.notflix_show_watch_today_title),
+                    subtitle = stringResource(R.string.notflix_show_watch_today_desc),
+                    checked = showWatchToday,
+                    onToggle = { com.nuvio.tv.ui.screens.home.NotflixCountryPreference.setShowWatchToday(!showWatchToday) },
+                    modifier = Modifier.testTag("watch-today-show-toggle"),
+                    expandSubtitleOnFocus = true
+                )
                 val countryOverride by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.selectedCountry.collectAsState()
                 val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
                 val autoCode = remember(locale) { com.nuvio.tv.ui.screens.home.notflixSystemCountryCode(locale) }

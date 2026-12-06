@@ -11,6 +11,7 @@ data class MatchCard(
     val poster: String?,
     val backdrop: String?,
     val overview: String?,
+    val genres: List<String> = emptyList(),
 )
 
 enum class MatchPhase { LOBBY, VOTING, MATCH, RESULTS, ENDED }

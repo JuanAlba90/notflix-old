@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Wersja %1$s</string>
     <string name="notflix_tv_whats_new_ack">Rozumiem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Nowa karta Zwiastuny: przeglądaj pełnoekranowe zwiastuny popularnych tytułów. Możesz ją wyłączyć w Ustawienia › Ekran główny.</item>
-        <item>Nowa karta „Następny odcinek” na końcu odcinka („Obejrzyj napisy” i 5 s odliczania), a oznaczenie jako obejrzane usuwa tytuł z „Oglądaj dalej”.</item>
-        <item>Obsługa Plex Media Server, prawdziwe nazwy napisów z formatem (ASS, PGS, VOBSUB, DVB) oraz ekran pomocy bez dodatków.</item>
-        <item>Szybszy ekran główny i mądrzejsze „Dla Ciebie”: poprawiony baner (do 6 realnych tytułów bez pustych folderów Debrid), dokładne ładowanie plakatów i polecenia z Mojej listy.</item>
-        <item>Opcjonalny tryb „Tylko odtwarzaj” oraz lokalny eksport/import ustawień w JSON (bez dodatków i prywatnych kluczy).</item>
-        <item>Bezpieczniejsze profile dziecięce (filtr wiekowy w poleceniach po zakończeniu), a język aplikacji nie resetuje się już po wylogowaniu.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

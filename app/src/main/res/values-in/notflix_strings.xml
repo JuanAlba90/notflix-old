@@ -189,14 +189,16 @@
     <string name="notflix_whats_new_about_title">Yang baru di versi ini</string>
     <string name="notflix_whats_new_about_subtitle">Lihat perubahan di versi %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Fitur grup "Match" baru di bilah samping: pindai kode QR dari ponsel, geser, dan tentukan tontonan bersama.</item>
-        <item>Dukungan Plex Media Server, tandai satu serial penuh sebagai sudah ditonton, dan opsi cache torrent khusus memori.</item>
-        <item>Subtitel lebih baik (ASS, PGS, VOBSUB, DVB, gaya ASS/SSA terpisah, sinkronisasi audio opsional) serta layar bantuan tanpa pengaya.</item>
-        <item>Beranda lebih mulus dan "Untuk Anda" lebih pintar: banner tanpa patah-patah, pramuat poster cerdas, dan rekomendasi dari Daftar Saya.</item>
-        <item>Mode Putar Langsung (Play saja) opsional di Pengaturan untuk langsung memutar saat diklik (tekan lama untuk detail).</item>
-        <item>Profil anak lebih aman: filter usia kini juga berlaku pada rekomendasi "Serupa".</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Kunci Notflix</string>
     <string name="notflix_tmdb_attribution">Produk ini menggunakan API TMDB tetapi tidak didukung atau disertifikasi oleh TMDB.</string>
     <string name="notflix_no_stream_addons_title">Tidak ada add-on kamu yang menyediakan video</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

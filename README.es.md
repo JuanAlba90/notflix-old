@@ -26,14 +26,15 @@ Notflix es una capa visual hecha por fans para Nuvio. Conserva todo lo que hace 
 > [!IMPORTANT]
 > Notflix **no aloja, indexa ni distribuye contenido**. Solo muestra lo que devuelven los complementos y servicios que configures. Es un proyecto independiente de fans, **sin relación con ningún servicio de streaming**, y no es una versión oficial de Nuvio.
 
-## Novedades de la 1.0.7
+## Novedades de la 1.0.8
 
-- **Inicio más rápido y fluido:** precarga inteligente de pósters por tamaño, banner sin tirones, menor uso de memoria y arranque más ágil.
-- **Modo «Solo Play»** (opcional): un clic o toque y empieza a reproducir al instante (mantén pulsado para abrir la ficha).
-- **«Para ti» y perfiles infantiles mejorados:** las recomendaciones ahora también tienen en cuenta tu *Mi lista*, y el filtro por edad se aplica en *Similares* y recomendaciones al terminar.
-- **Pantalla de ayuda sin complementos:** explica qué falta con un botón directo a Complementos.
-- **Tele:** nuevo **Match en grupo** en el menú lateral (escanea el código QR desde los móviles en la misma Wi-Fi, deslizad y ved qué ver juntos), además de etiquetas de formato en subtítulos (ASS, PGS, VOBSUB, DVB), estilo propio para ASS/SSA y sincronización por audio opcional.
-- **Móvil:** nueva pestaña vertical **Tráileres** a pantalla completa (desactivable en Ajustes › Inicio), nueva tarjeta de **Siguiente episodio** con cuenta atrás de 5 s, banner principal corregido (ignora carpetas Debrid vacías y completa hasta 6 títulos reales), exportación/importación local de preferencias en JSON (sin complementos ni claves) y el idioma ya no se reinicia al cerrar sesión.
+- **Nuevo algoritmo «Para ti» (TV y Móvil):** las recomendaciones ahora mezclan tus distintos gustos de forma equilibrada en lugar de agruparse por bloques de género, manteniendo arriba los títulos con más coincidencias.
+- **Pósters personalizados (RPDB / BetterPoster) en todas las filas:** arreglados en *Mi lista*, *Para ti* y *Top 10* tanto en tele como en móvil; además, quitar la URL de pósters ahora se sincroniza entre dispositivos.
+- **«Continuar viendo» y sincronización (TV y Móvil):** las series terminadas ya no se quedan atascadas en el último episodio durante los créditos finales (umbral del 85%) y quitar una serie en *Siguiente episodio* borra también su progreso en Supabase para que no reaparezca en otros dispositivos.
+- **MDBList OAuth arreglado (TV y Móvil):** ya vuelve a conectar sin errores al vincular cuenta.
+- **Siguiente episodio más rápido y perfiles infantiles más estrictos:** búsqueda de fuentes en paralelo durante la cuenta atrás de 5 s (pulsar OK/tocar salta al instante y *Saltar outro* se oculta solo), clasificación por edad más estricta, bloqueo duro de géneros adultos y filtro de edad en búsqueda directa por IMDb en TV.
+- **Tele:** avatares oficiales de perfil arreglados (Android TV 14 / Shield Pro), opción para ocultar el botón *¿Qué veo hoy?*, géneros + sinopsis desplegable + precarga de fuentes en **Match en grupo**, Modo Ambiente corregido (selector de catálogos y fallback) y botón de *No me gusta* arreglado en la ficha.
+- **Móvil:** descargas en segundo plano arregladas en Android 14/15/16 (WorkManager, VPN y datos móviles) y pestaña **Tráileres** corregida en sub-perfiles.
 
 La 1.0 trajo la app para móviles Android y sacó de beta la de la tele. Lista completa en las [notas de la versión](https://github.com/DaoeZ/notflix/releases/latest).
 

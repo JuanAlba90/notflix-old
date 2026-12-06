@@ -7,6 +7,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.match.MatchCard
 import com.nuvio.tv.core.match.MatchSnapshot
 import com.nuvio.tv.core.match.NotflixMatchRoom
+import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ActiveProfileAgeGate
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.profile.isKidsAgeLimit
@@ -18,11 +19,15 @@ import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.hiddenTitleKey
+import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.repository.HiddenTitlesRepository
+import com.nuvio.tv.domain.repository.MetaRepository
+import com.nuvio.tv.domain.repository.StreamRepository
 import com.nuvio.tv.ui.screens.home.NotflixCountryPreference
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +35,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 
 sealed interface MatchUi {
@@ -57,10 +63,13 @@ class NotflixMatchViewModel @Inject constructor(
     private val profileManager: ProfileManager,
     private val hiddenTitlesRepository: HiddenTitlesRepository,
     private val companionBus: NotflixCompanionBus,
+    private val metaRepository: MetaRepository,
+    private val streamRepository: StreamRepository,
 ) : ViewModel() {
     private val _ui = MutableStateFlow<MatchUi>(MatchUi.Loading)
     val ui: StateFlow<MatchUi> = _ui.asStateFlow()
     private var room: NotflixMatchRoom? = null
+    private val preloadedCards = mutableSetOf<String>()
 
     init {
         NotflixMatchHttp.strings = ::webStrings
@@ -89,8 +98,53 @@ class NotflixMatchViewModel @Inject constructor(
         val link = "$url/match?m=${created.token}"
         while (viewModelScope.isActive) {
             created.tick()
-            _ui.value = MatchUi.Ready(link, deck, created.snapshot())
+            val snapshot = created.snapshot()
+            _ui.value = MatchUi.Ready(link, deck, snapshot)
+            snapshot.matchIndex?.let { idx -> deck.getOrNull(idx)?.let(::preloadCard) }
+            if (snapshot.results.isNotEmpty()) {
+                snapshot.results.take(3).forEach { idx -> deck.getOrNull(idx)?.let(::preloadCard) }
+            }
             delay(400)
+        }
+    }
+
+    /**
+     * Warms metadata and starts the addon stream search session as soon as a title matches
+     * (or lands in the Top 3 results) so pressing Play starts immediately or attaches to the
+     * already-in-flight StreamSearchSessionCache entry.
+     */
+    private fun preloadCard(card: MatchCard) {
+        val key = "${card.type.lowercase()}:${card.id}"
+        if (!preloadedCards.add(key)) return
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching {
+                val meta = metaRepository.getCachedMeta(card.type, card.id)
+                    ?: withTimeoutOrNull(8_000L) {
+                        (metaRepository.getMetaFromAllAddons(type = card.type, id = card.id)
+                            .first { it !is NetworkResult.Loading } as? NetworkResult.Success)?.data
+                    }
+                val isSeries = meta != null && (meta.type == ContentType.SERIES || meta.videos.isNotEmpty())
+                val firstEpisode = if (isSeries) {
+                    meta!!.videos
+                        .filter { (it.season ?: 0) > 0 && (it.episode ?: 0) > 0 }
+                        .minWithOrNull(compareBy({ it.season }, { it.episode }))
+                        ?: meta.videos.firstOrNull()
+                } else null
+                val streamType = meta?.apiType ?: card.type
+                val streamVideoId = firstEpisode?.id
+                    ?: meta?.imdbId?.takeIf { it.isNotBlank() }
+                    ?: meta?.id
+                    ?: card.id
+                withTimeoutOrNull(15_000L) {
+                    streamRepository.getStreamsFromAllAddons(
+                        type = streamType,
+                        videoId = streamVideoId,
+                        season = firstEpisode?.season,
+                        episode = firstEpisode?.episode,
+                        forceRefresh = false,
+                    ).collect { /* Session stays cached in StreamSearchSessionCache */ }
+                }
+            }
         }
     }
 
@@ -114,7 +168,7 @@ class NotflixMatchViewModel @Inject constructor(
             .filterNot { hiddenTitleKey(it.apiType, it.id) in hidden }
         val allowed = if (limit == null) ordered else ageGate.filterForLimit(ordered, limit)
         return allowed.take(40).map {
-            MatchCard(it.id, it.apiType, it.name, it.releaseInfo, it.poster, it.background, it.description)
+            MatchCard(it.id, it.apiType, it.name, it.releaseInfo, it.poster, it.background, it.description, it.genres.take(3))
         }
     }
 

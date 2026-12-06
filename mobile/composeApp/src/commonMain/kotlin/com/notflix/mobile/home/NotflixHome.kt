@@ -458,9 +458,22 @@ private fun NotflixHomeBody(
     val homeRowsRevision by NotflixHomeRowsPreference.revision.collectAsStateWithLifecycle()
     val showTop10 = remember(context.profileId, homeRowsRevision) { NotflixHomeRowsPreference.showTop10(context.profileId) }
     val showAddonName = remember(context.profileId, homeRowsRevision) { NotflixHomeRowsPreference.showAddonName(context.profileId) }
+    val posterPattern by remember {
+        com.nuvio.app.core.poster.CustomPosterUrlRepository.ensureLoaded()
+        com.nuvio.app.core.poster.CustomPosterUrlRepository.pattern
+    }.collectAsStateWithLifecycle()
+    val posterScreens by com.nuvio.app.core.poster.CustomPosterUrlRepository.enabledScreens.collectAsStateWithLifecycle()
+    val homePosterPattern = if (com.nuvio.app.core.poster.CustomPosterScreen.HOME in posterScreens) posterPattern else ""
     // Only the rows hide: the "My list" quick pick keeps using myList.
-    val shownMyList = if (remember(context.profileId, homeRowsRevision) { NotflixHomeRowsPreference.showMyList(context.profileId) }) myList else emptyList()
-    val shownBecause = if (remember(context.profileId, homeRowsRevision) { NotflixHomeRowsPreference.showForYou(context.profileId) }) because else emptyList()
+    // Personal/TMDB rows bypass HomeRepository, so the custom poster source (BetterPoster, RPDB…) is applied here.
+    val showMyListRow = remember(context.profileId, homeRowsRevision) { NotflixHomeRowsPreference.showMyList(context.profileId) }
+    val showForYouRow = remember(context.profileId, homeRowsRevision) { NotflixHomeRowsPreference.showForYou(context.profileId) }
+    val shownMyList = remember(showMyListRow, myList, homePosterPattern) {
+        if (showMyListRow) myList.reapplyCustomPosterUrls(homePosterPattern) else emptyList()
+    }
+    val shownBecause = remember(showForYouRow, because, homePosterPattern) {
+        if (showForYouRow) because.reapplyCustomPosterUrls(homePosterPattern) else emptyList()
+    }
     val countryOverride by NotflixCountryPreference.selectedCountry.collectAsStateWithLifecycle()
     val countryCode = remember(deviceLocale, countryOverride) {
         NotflixCountryPreference.resolveCountryCode(deviceLocale.region, countryOverride)
@@ -534,7 +547,7 @@ private fun NotflixHomeBody(
             }
         }
     }
-    val top10Movies = remember(kids, top10MoviesRemote, sections, filter, activeGenre, titleFilter, showTop10) {
+    val top10Movies = remember(kids, top10MoviesRemote, sections, filter, activeGenre, titleFilter, showTop10, homePosterPattern) {
         if (!showTop10 || kids || filter == NotflixTypeFilter.SERIES || activeGenre != null) emptyList()
         else {
             val raw = top10MoviesRemote.ifEmpty {
@@ -545,10 +558,10 @@ private fun NotflixHomeBody(
                     .take(10)
                     .toList()
             }
-            titleFilter.items(raw).take(10)
+            titleFilter.items(raw).take(10).reapplyCustomPosterUrls(homePosterPattern)
         }
     }
-    val top10Series = remember(kids, top10SeriesRemote, sections, filter, activeGenre, titleFilter, showTop10) {
+    val top10Series = remember(kids, top10SeriesRemote, sections, filter, activeGenre, titleFilter, showTop10, homePosterPattern) {
         if (!showTop10 || kids || filter == NotflixTypeFilter.MOVIES || activeGenre != null) emptyList()
         else {
             val raw = top10SeriesRemote.ifEmpty {
@@ -559,10 +572,10 @@ private fun NotflixHomeBody(
                     .take(10)
                     .toList()
             }
-            titleFilter.items(raw).take(10)
+            titleFilter.items(raw).take(10).reapplyCustomPosterUrls(homePosterPattern)
         }
     }
-    val top10Kids = remember(kids, top10KidsRemote, sections, filter, activeGenre, titleFilter, showTop10) {
+    val top10Kids = remember(kids, top10KidsRemote, sections, filter, activeGenre, titleFilter, showTop10, homePosterPattern) {
         if (!showTop10 || !kids || activeGenre != null) emptyList()
         else {
             val raw = top10KidsRemote.ifEmpty {
@@ -572,7 +585,7 @@ private fun NotflixHomeBody(
                     .take(10)
                     .toList()
             }
-            NotflixHomeRules.filterPreviews(titleFilter.items(raw), filter, null).take(10)
+            NotflixHomeRules.filterPreviews(titleFilter.items(raw), filter, null).take(10).reapplyCustomPosterUrls(homePosterPattern)
         }
     }
 
@@ -973,7 +986,7 @@ private fun NotflixHomeBody(
                             val folder = row.second as com.nuvio.app.features.collection.CollectionFolder
                             item(key = "notflix_folder_${collection.id}:${folder.id}", contentType = "row") {
                                 FolderTitlesRow(
-                                    folder, titleFilter, filter, activeGenre,
+                                    folder, titleFilter, filter, activeGenre, homePosterPattern,
                                     onCatalogClick, cardPrimaryClick, cardSecondaryLongClick, homeListState,
                                 )
                             }
@@ -1563,6 +1576,7 @@ private fun FolderTitlesRow(
     titleFilter: NotflixTitleFilter,
     filter: NotflixTypeFilter,
     genre: String?,
+    homePosterPattern: String,
     onCatalogClick: ((HomeCatalogSection) -> Unit)?,
     onPosterClick: ((MetaPreview) -> Unit)?,
     onPosterLongClick: ((MetaPreview) -> Unit)?,
@@ -1574,10 +1588,7 @@ private fun FolderTitlesRow(
         value = NotflixHomeCollection.loadFolder(folder, addons.addons)
     }
     // Folder rows fetch the catalog themselves, so the custom poster source (BetterPoster…) is applied here.
-    val posterPattern by com.nuvio.app.core.poster.CustomPosterUrlRepository.pattern.collectAsStateWithLifecycle()
-    val posterScreens by com.nuvio.app.core.poster.CustomPosterUrlRepository.enabledScreens.collectAsStateWithLifecycle()
-    val homePattern = if (com.nuvio.app.core.poster.CustomPosterScreen.HOME in posterScreens) posterPattern else ""
-    val loaded = remember(fetched, homePattern) { fetched.reapplyCustomPosterUrls(homePattern) }
+    val loaded = remember(fetched, homePosterPattern) { fetched.reapplyCustomPosterUrls(homePosterPattern) }
     val items = remember(loaded, folder, titleFilter, filter, genre) {
         val folderGenre = folder.resolvedSources.singleOrNull()?.addonCatalogSource()?.genre
         val itemGenre = genre?.takeUnless { folderGenre?.let(::notflixGenreKey) == notflixGenreKey(it) }

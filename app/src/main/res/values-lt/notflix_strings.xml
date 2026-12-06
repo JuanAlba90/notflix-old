@@ -193,14 +193,16 @@
     <string name="notflix_whats_new_about_title">Kas naujo šioje versijoje</string>
     <string name="notflix_whats_new_about_subtitle">Peržiūrėkite %1$s versijos pakeitimus</string>
     <string-array name="notflix_whats_new_items">
-        <item>Naujas grupinis „Match“ šoniniame meniu: nuskaitykite QR kodą telefonais, braukite ir kartu išsirinkite, ką žiūrėti.</item>
-        <item>„Plex Media Server“ palaikymas, viso serialo pažymėjimas kaip peržiūrėto ir torentų talpykla tik atmintyje.</item>
-        <item>Patobulinti subtitrai (ASS, PGS, VOBSUB, DVB, atskiras ASS/SSA stilius, pasirenkamas garso sinchronizavimas) ir pagalbos ekranas be priedų.</item>
-        <item>Sklandesnis Pradžios ekranas ir išmanesnis „Tau“: sklandus reklamjuostės judėjimas, išankstinis plakatų įkėlimas ir rekomendacijos iš Mano sąrašo.</item>
-        <item>Pasirenkamas „Tik leisti“ režimas Nustatymuose greitam paleidimui vienu paspaudimu (laikykite paspaudę, kad atidarytumėte aprašymą).</item>
-        <item>Saugesni vaikų profiliai: amžiaus filtras dabar taikomas ir „Panašūs“ rekomendacijoms.</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix raktas</string>
     <string name="notflix_tmdb_attribution">Šis produktas naudoja TMDB API, tačiau jo nepalaiko ir nesertifikuoja TMDB.</string>
     <string name="notflix_no_stream_addons_title">Nė vienas tavo priedas neteikia vaizdo įrašų</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

@@ -2043,6 +2043,12 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
         return
     }
     val activeAutoPlay = state.postPlayMode as? PostPlayMode.AutoPlay
+    if (userInitiated && activeAutoPlay != null &&
+        (activeAutoPlay.searching || activeAutoPlay.countdownSec != null)
+    ) {
+        nextEpisodeCountdownSkipSignal?.complete(Unit)
+        return
+    }
     if (activeAutoPlay != null &&
         (activeAutoPlay.searching || activeAutoPlay.countdownSec != null)
     ) {
@@ -2065,6 +2071,8 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
         )
     }
 
+    val skipSignal = CompletableDeferred<Unit>()
+    nextEpisodeCountdownSkipSignal = skipSignal
     nextEpisodeAutoPlayJob?.cancel()
     nextEpisodeAutoPlayJob = scope.launch {
         try {
@@ -2336,19 +2344,23 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
             }
             if (streamToPlay != null) {
                 val sourceName = (streamToPlay.name?.takeIf { it.isNotBlank() } ?: streamToPlay.addonName).trim()
-                for (remaining in NEXT_EPISODE_COUNTDOWN_SECONDS downTo 1) {
-                    _uiState.update { current ->
-                        val episodeForMode = current.nextEpisode ?: nextInfo
-                        current.copy(
-                            postPlayMode = PostPlayMode.AutoPlay(
-                                nextEpisode = episodeForMode,
-                                searching = false,
-                                sourceName = sourceName,
-                                countdownSec = remaining,
-                            ),
-                        )
+                if (!userInitiated && !skipSignal.isCompleted) {
+                    for (remaining in NEXT_EPISODE_COUNTDOWN_SECONDS downTo 1) {
+                        if (skipSignal.isCompleted) break
+                        _uiState.update { current ->
+                            val episodeForMode = current.nextEpisode ?: nextInfo
+                            current.copy(
+                                postPlayMode = PostPlayMode.AutoPlay(
+                                    nextEpisode = episodeForMode,
+                                    searching = false,
+                                    sourceName = sourceName,
+                                    countdownSec = remaining,
+                                ),
+                            )
+                        }
+                        val skipped = withTimeoutOrNull(1000) { skipSignal.await() }
+                        if (skipped != null) break
                     }
-                    delay(1000)
                 }
                 _uiState.update {
                     it.copy(
@@ -2399,6 +2411,8 @@ private fun PlayerRuntimeController.playNextCloudLibraryFile(
         it.copy(postPlayMode = PostPlayMode.AutoPlay(nextEpisode = nextInfo, searching = true))
     }
 
+    val skipSignal = CompletableDeferred<Unit>()
+    nextEpisodeCountdownSkipSignal = skipSignal
     nextEpisodeAutoPlayJob?.cancel()
     nextEpisodeAutoPlayJob = scope.launch {
         try {

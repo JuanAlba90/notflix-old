@@ -45,12 +45,25 @@ class NotflixPersonalRowsTest {
         val watched = listOf("w1", "w2", "w3").map { meta(it) }
         val listed = listOf("l1", "l2", "l3", "l4").map { meta(it) }
         val merged = mergeWeightedForYou(listOf(listed to FOR_YOU_WEIGHT_MY_LIST, watched to FOR_YOU_WEIGHT_WATCHED), limit = 20)
-        // The rest of the My List titles only fill the end of the row.
-        assertEquals(listOf("l1", "w1", "l2", "w2", "w3", "l3", "l4"), merged.map { it.id })
+        // Watched leads over My List, My List interleaves at most 2 titles, and the rest fill the end of the row.
+        assertEquals(listOf("w1", "l1", "w2", "l2", "w3", "l3", "l4"), merged.map { it.id })
         // A liked anchor alone is a strong signal; a My List anchor plus a watched one is not.
         val liked = mergeWeightedForYou(listOf(listOf(meta("a"), meta("x")) to FOR_YOU_WEIGHT_WATCHED,
             listOf(meta("x")) to FOR_YOU_WEIGHT_MY_LIST, listOf(meta("z")) to FOR_YOU_WEIGHT_LIKED), limit = 20)
         assertEquals("z", liked.first().id)
+    }
+
+    @Test fun `liked anchors interleave across tastes instead of clumping in genre blocks`() {
+        val anim = listOf("a1", "a2", "a3", "a4").map { meta(it).copy(genres = listOf("Animation")) }
+        val horror = listOf("h1", "h2", "h3", "h4").map { meta(it).copy(genres = listOf("Horror")) }
+        val consensus = meta("both").copy(genres = listOf("Sci-Fi"))
+        val merged = mergeWeightedForYou(
+            sources = listOf((listOf(consensus) + anim) to FOR_YOU_WEIGHT_LIKED, (listOf(consensus) + horror) to FOR_YOU_WEIGHT_LIKED),
+            limit = 20,
+        )
+        assertEquals("both", merged.first().id)
+        // Remaining items must alternate Animation and Horror instead of dumping 4 Animation then 4 Horror.
+        assertEquals(listOf("a1", "h1", "a2", "h2", "a3", "h3", "a4", "h4"), merged.drop(1).map { it.id })
     }
 
     @Test fun `candidates drop the anchor, watched, unreleased when hidden and duplicates`() {
@@ -70,5 +83,27 @@ class NotflixPersonalRowsTest {
         assertEquals(NOTFLIX_BECAUSE_KEY, row.key); assertEquals("Because you watched X", row.title)
         assertEquals(NotflixRowPhase.READY, row.phase); assertEquals(listOf("tt1"), row.catalog?.items?.map { it.id })
         assertFalse(row.catalog!!.hasMore)
+    }
+
+    @Test fun `personal rows apply custom poster pattern and restore original when cleared`() {
+        val pattern = "https://api.btttr.cc/key/imdb/poster-default/{imdb_id}.jpg"
+        val items = listOf(
+            meta("tmdb:1396", ContentType.SERIES).copy(
+                poster = "https://image.tmdb.org/t/p/w1280/bb-bg.jpg",
+                posterShape = PosterShape.LANDSCAPE,
+                rawPosterUrl = "https://image.tmdb.org/t/p/w500/bb.jpg"
+            ),
+            meta("tt0137523", ContentType.MOVIE).copy(poster = "https://image.tmdb.org/t/p/w500/fc.jpg")
+        )
+        val row = requireNotNull(notflixPersonalRow(NOTFLIX_BECAUSE_KEY, "For you", items))
+        val styled = row.withHomeCustomPosters(pattern)
+        assertEquals(PosterShape.POSTER, styled.catalog?.items?.get(0)?.posterShape)
+        assertEquals("https://api.btttr.cc/key/tmdb/poster-default/series-1396.jpg", styled.catalog?.items?.get(0)?.poster)
+        assertEquals("https://image.tmdb.org/t/p/w500/bb.jpg", styled.catalog?.items?.get(0)?.rawPosterUrl)
+        assertEquals("https://api.btttr.cc/key/imdb/poster-default/tt0137523.jpg", styled.catalog?.items?.get(1)?.poster)
+
+        val restored = styled.withHomeCustomPosters("")
+        assertEquals("https://image.tmdb.org/t/p/w500/bb.jpg", restored.catalog?.items?.get(0)?.poster)
+        assertEquals("https://image.tmdb.org/t/p/w500/fc.jpg", restored.catalog?.items?.get(1)?.poster)
     }
 }

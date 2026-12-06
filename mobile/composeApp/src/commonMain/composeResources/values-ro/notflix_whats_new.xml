@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versiunea %1$s</string>
     <string name="notflix_tv_whats_new_ack">Am înțeles</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Filă nouă Trailere: glisează prin trailere pe tot ecranul ale titlurilor populare. Se poate dezactiva din Setări › Acasă.</item>
-        <item>Card nou „Episodul următor” la final („Vezi genericul” și numărătoare de 5 s), iar marcarea ca vizionat elimină titlul din „Continuă vizionarea”.</item>
-        <item>Suport pentru Plex Media Server, nume reale de subtitrări cu format (ASS, PGS, VOBSUB, DVB) și ecran de ajutor fără extensii.</item>
-        <item>Acasă mai rapid și „Pentru tine” mai inteligent: banner reparat (până la 6 titluri reale fără foldere Debrid goale), preîncărcare exactă a posterelor și recomandări din Lista mea.</item>
-        <item>Mod opțional „Doar redare” și export/import local al preferințelor în JSON (fără extensii sau chei private).</item>
-        <item>Profiluri pentru copii mai sigure (filtru de vârstă la recomandările finale), iar limba aplicației nu se mai resetează la deconectare.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

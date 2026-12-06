@@ -85,7 +85,7 @@ internal fun NotflixNextEpisodeButtons(
             val status = when {
                 !playable -> nextEpisode.unairedMessage?.takeIf { it.isNotBlank() }
                     ?: stringResource(Res.string.player_next_episode_unaired)
-                isAutoPlaySearching -> stringResource(Res.string.player_next_episode_finding_source)
+                isAutoPlaySearching && autoPlayCountdownSec == null -> stringResource(Res.string.player_next_episode_finding_source)
                 else -> null
             }
             if (status != null) {
@@ -113,9 +113,14 @@ internal fun NotflixNextEpisodeButtons(
                         .testTag("notflix-next-episode-play"),
                 ) {
                     val content = if (playable) Color.Black else Color.White.copy(alpha = .6f)
+                    val buttonLabel = if (playable && autoPlayCountdownSec != null) {
+                        "${stringResource(Res.string.player_next_episode)} (${autoPlayCountdownSec}s)"
+                    } else {
+                        stringResource(Res.string.player_next_episode)
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Icon(Icons.Filled.PlayArrow, null, tint = content, modifier = Modifier.size(18.dp))
-                        Text(stringResource(Res.string.player_next_episode), color = content,
+                        Text(buttonLabel, color = content,
                             fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     }
                 }

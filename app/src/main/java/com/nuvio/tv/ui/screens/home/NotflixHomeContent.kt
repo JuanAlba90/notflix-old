@@ -58,6 +58,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.R
+import com.nuvio.tv.core.poster.reapplyCustomPosterUrls
 import com.nuvio.tv.core.player.LocalTrailerPlayerPool
 import com.nuvio.tv.core.player.TrailerPlayerPool
 import com.nuvio.tv.core.ui.rememberNotflixConfirmSound
@@ -146,6 +147,15 @@ private class NotflixFocusMoves {
     var acquiring: String? = null
     var pending: NotflixFocusRecord? = null
     var requestLoop = false
+}
+
+internal fun NotflixCatalogRow.withHomeCustomPosters(pattern: String): NotflixCatalogRow {
+    val row = catalog ?: return this
+    val portraitItems = row.items.map { item ->
+        if (item.posterShape == PosterShape.POSTER) item else item.copy(posterShape = PosterShape.POSTER)
+    }
+    val updated = portraitItems.reapplyCustomPosterUrls(pattern)
+    return if (updated == row.items) this else copy(catalog = row.copy(items = updated))
 }
 
 internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: String, episodePattern: String, seeAll: String,
@@ -407,18 +417,30 @@ fun NotflixHomeContent(
     // M32: rows only care whether focus sits on Continue watching. Keying the whole list by the
     // focused row rebuilt every tile on each Up/Down; this derived flag changes only at that row.
     val keepPendingCw by remember { derivedStateOf { focused?.rowKey == "cw" } }
+    val homePosterPattern = remember(state.customPosterUrlPattern, state.customPosterEnabledScreens) {
+        com.nuvio.tv.core.poster.patternForScreen(
+            state.customPosterUrlPattern,
+            com.nuvio.tv.core.poster.CustomPosterScreen.HOME,
+            state.customPosterEnabledScreens,
+        )
+    }
+    val styledMyListRow = remember(myListRow, homePosterPattern) { myListRow?.withHomeCustomPosters(homePosterPattern) }
+    val styledBecauseRow = remember(becauseRow, homePosterPattern) { becauseRow?.withHomeCustomPosters(homePosterPattern) }
+    val styledTop10Movies = remember(effectiveTop10Movies, homePosterPattern) { effectiveTop10Movies?.withHomeCustomPosters(homePosterPattern) }
+    val styledTop10Series = remember(effectiveTop10Series, homePosterPattern) { effectiveTop10Series?.withHomeCustomPosters(homePosterPattern) }
+    val styledTop10Kids = remember(effectiveTop10Kids, homePosterPattern) { effectiveTop10Kids?.withHomeCustomPosters(homePosterPattern) }
     val rows = remember(presentation.notflixCatalog, presentation.continueWatchingItems, state.upcomingItems, state.continueWatchingEnabled,
-        state.notflixCwPhase, keepPendingCw, cwTitle, episodePattern, seeAll, myListRow, becauseRow,
-        effectiveTop10Movies, effectiveTop10Series, effectiveTop10Kids, showTop10, showMyList, showForYou,
+        state.notflixCwPhase, keepPendingCw, cwTitle, episodePattern, seeAll, styledMyListRow, styledBecauseRow,
+        styledTop10Movies, styledTop10Series, styledTop10Kids, showTop10, showMyList, showForYou,
         state.ageLimit, state.ageTmdbKeyAvailable, state.ageRatings, state.watchedMovieIds, state.fullyWatchedSeriesIds,
         state.hiddenTitleKeys, state.disabledHomeCatalogKeys, airingTitle, airingCaption) {
         // Only the rows hide: the "My list" quick pick keeps using myListRow.
         notflixRows(presentation, keepPendingCw, cwTitle, episodePattern, seeAll,
-            myListRow.takeIf { showMyList }, becauseRow.takeIf { showForYou },
+            styledMyListRow.takeIf { showMyList }, styledBecauseRow.takeIf { showForYou },
             airingTitle, airingCaption,
-            top10MoviesRow = effectiveTop10Movies.takeIf { showTop10 },
-            top10SeriesRow = effectiveTop10Series.takeIf { showTop10 },
-            top10KidsRow = effectiveTop10Kids.takeIf { showTop10 })
+            top10MoviesRow = styledTop10Movies.takeIf { showTop10 },
+            top10SeriesRow = styledTop10Series.takeIf { showTop10 },
+            top10KidsRow = styledTop10Kids.takeIf { showTop10 })
     }
     val heroes = remember(
         state.heroSectionEnabled,
@@ -891,8 +913,9 @@ fun NotflixHomeContent(
         }
     }
     var showQuickPick by remember { mutableStateOf(false) }
+    val showWatchToday by NotflixCountryPreference.showWatchToday.collectAsState()
     val isKidsMode = com.nuvio.tv.core.profile.isKidsAgeLimit(state.ageLimit)
-    val quickPickAvailable = rows.any { it.tiles.isNotEmpty() } && fullscreenTrailer == null
+    val quickPickAvailable = showWatchToday && rows.any { it.tiles.isNotEmpty() } && fullscreenTrailer == null
     val quickPickBarLabel = stringResource(if (isKidsMode) R.string.quick_pick_kids_title else R.string.quick_pick_title)
     DisposableEffect(navigation, quickPickAvailable, quickPickBarLabel) {
         if (quickPickAvailable) {
