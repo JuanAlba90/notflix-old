@@ -158,6 +158,16 @@ internal fun NotflixCatalogRow.withHomeCustomPosters(pattern: String): NotflixCa
     return if (updated == row.items) this else copy(catalog = row.copy(items = updated))
 }
 
+internal fun formatCwRemainingCaption(episodeLabel: String?, remainingMs: Long, durationMs: Long): String? {
+    val minutes = if (durationMs > 0L && remainingMs > 0L) ((remainingMs + 59_999L) / 60_000L).coerceAtLeast(1L) else null
+    val remText = minutes?.let { "$it min" }
+    return when {
+        !episodeLabel.isNullOrBlank() && remText != null -> "$episodeLabel · $remText"
+        !episodeLabel.isNullOrBlank() -> episodeLabel
+        else -> remText
+    }
+}
+
 internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: String, episodePattern: String, seeAll: String,
     myListRow: NotflixCatalogRow? = null, becauseRow: NotflixCatalogRow? = null,
     airingTitle: String = "", airingCaption: (AiringEntry) -> String = { "" },
@@ -165,7 +175,8 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
     airingZone: java.time.ZoneId = java.time.ZoneId.systemDefault(),
     top10MoviesRow: NotflixCatalogRow? = null,
     top10SeriesRow: NotflixCatalogRow? = null,
-    top10KidsRow: NotflixCatalogRow? = null): List<NotflixDisplayRow> = buildList {
+    top10KidsRow: NotflixCatalogRow? = null,
+    landscapePosters: Boolean = false): List<NotflixDisplayRow> = buildList {
     if (notflixKidsNeedsTmdbKey(state)) return@buildList
     val hiddenKeys = state.hiddenTitleKeys
     val alertByContentId = state.continueWatchingItems.asSequence()
@@ -184,16 +195,19 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
             state.continueWatchingItems.map { item ->
                 when (item) {
                     is ContinueWatchingItem.InProgress -> item.progress.let { p ->
+                        val epLabel = p.season?.let { episodePattern.format(it, p.episode ?: "?") }
+                        val caption = formatCwRemainingCaption(epLabel, p.remainingTime, p.duration)
                         NotflixTile(continueWatchingItemKey(item), "${p.contentType}:${p.contentId}", p.name,
                             p.poster, item.episodeThumbnail ?: p.backdrop,
-                            p.season?.let { episodePattern.format(it, p.episode ?: "?") }, cw = item, progress = p.progressPercentage)
+                            epLabel, cw = item, progress = p.progressPercentage, caption = caption)
                     }
                     is ContinueWatchingItem.NextUp -> item.info.let { p ->
+                        val epLabel = episodePattern.format(p.season, p.episode)
                         NotflixTile(continueWatchingItemKey(item), "${p.contentType}:${p.contentId}", p.name,
-                            p.poster, p.thumbnail ?: p.backdrop, episodePattern.format(p.season, p.episode), cw = item)
+                            p.poster, p.thumbnail ?: p.backdrop, epLabel, cw = item, caption = epLabel)
                     }
                 }
-            }, wide = true))
+            }, wide = landscapePosters))
     }
     if (airing.isNotEmpty() && NOTFLIX_AIRING_ROW_KEY !in state.disabledHomeCatalogKeys) {
         add(NotflixDisplayRow(
@@ -201,6 +215,7 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
             loadKey = NOTFLIX_AIRING_ROW_KEY,
             title = airingTitle,
             phase = NotflixRowPhase.READY,
+            wide = landscapePosters,
             tiles = airing.map { (entry, meta) ->
                 NotflixTile(
                     key = "airing:${entry.info.contentType}:${entry.info.contentId}",
@@ -290,7 +305,7 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
         add(NotflixDisplayRow(row.key, row.loadKey, row.title, row.phase,
             if (row.folderTarget != null && row.phase == NotflixRowPhase.PENDING && tiles.isEmpty()) emptyList()
             else tiles + listOfNotNull(folderAction, catalogAction),
-            wide = row.collection?.let { notflixCollectionRowIsWide(it.folders) } == true,
+            wide = row.collection?.let { notflixCollectionRowIsWide(it.folders) } ?: (landscapePosters && !isRankedRow),
             folderTarget = row.folderTarget,
             empty = row.catalog?.let { catalog ->
                 catalog.items.isEmpty() || catalog.items.none {
@@ -354,6 +369,7 @@ fun NotflixHomeContent(
     val showTop10 by NotflixCountryPreference.showTop10.collectAsState()
     val showMyList by NotflixCountryPreference.showMyList.collectAsState()
     val showForYou by NotflixCountryPreference.showForYou.collectAsState()
+    val landscapePosters by NotflixCountryPreference.landscapePosters.collectAsState()
     val countryName = remember(locale, countryOverride) {
         val code = NotflixCountryPreference.resolveCountryCode(locale, countryOverride)
         NotflixCountryPreference.displayCountryName(code, locale)
@@ -431,7 +447,7 @@ fun NotflixHomeContent(
     val styledTop10Kids = remember(effectiveTop10Kids, homePosterPattern) { effectiveTop10Kids?.withHomeCustomPosters(homePosterPattern) }
     val rows = remember(presentation.notflixCatalog, presentation.continueWatchingItems, state.upcomingItems, state.continueWatchingEnabled,
         state.notflixCwPhase, keepPendingCw, cwTitle, episodePattern, seeAll, styledMyListRow, styledBecauseRow,
-        styledTop10Movies, styledTop10Series, styledTop10Kids, showTop10, showMyList, showForYou,
+        styledTop10Movies, styledTop10Series, styledTop10Kids, showTop10, showMyList, showForYou, landscapePosters,
         state.ageLimit, state.ageTmdbKeyAvailable, state.ageRatings, state.watchedMovieIds, state.fullyWatchedSeriesIds,
         state.hiddenTitleKeys, state.disabledHomeCatalogKeys, airingTitle, airingCaption) {
         // Only the rows hide: the "My list" quick pick keeps using myListRow.
@@ -440,7 +456,8 @@ fun NotflixHomeContent(
             airingTitle, airingCaption,
             top10MoviesRow = styledTop10Movies.takeIf { showTop10 },
             top10SeriesRow = styledTop10Series.takeIf { showTop10 },
-            top10KidsRow = styledTop10Kids.takeIf { showTop10 })
+            top10KidsRow = styledTop10Kids.takeIf { showTop10 },
+            landscapePosters = landscapePosters)
     }
     val heroes = remember(
         state.heroSectionEnabled,

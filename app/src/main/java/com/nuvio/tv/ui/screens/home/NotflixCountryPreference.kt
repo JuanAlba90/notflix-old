@@ -45,6 +45,10 @@ object NotflixCountryPreference {
     private val _showWatchToday = MutableStateFlow(true)
     val showWatchToday: StateFlow<Boolean> = _showWatchToday.asStateFlow()
 
+    private const val LANDSCAPE_POSTERS_KEY = "notflix_landscape_posters"
+    private val _landscapePosters = MutableStateFlow(false)
+    val landscapePosters: StateFlow<Boolean> = _landscapePosters.asStateFlow()
+
     fun initialize(context: Context) {
         val sp = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs = sp
@@ -54,6 +58,7 @@ object NotflixCountryPreference {
         _showMyList.value = sp.getBoolean(SHOW_MY_LIST_KEY, true)
         _showForYou.value = sp.getBoolean(SHOW_FOR_YOU_KEY, true)
         _showWatchToday.value = sp.getBoolean(SHOW_WATCH_TODAY_KEY, true)
+        _landscapePosters.value = sp.getBoolean(LANDSCAPE_POSTERS_KEY, false)
     }
 
     fun setShowTop10(show: Boolean) {
@@ -74,6 +79,11 @@ object NotflixCountryPreference {
     fun setShowWatchToday(show: Boolean) {
         _showWatchToday.value = show
         prefs?.edit()?.putBoolean(SHOW_WATCH_TODAY_KEY, show)?.apply()
+    }
+
+    fun setLandscapePosters(enabled: Boolean) {
+        _landscapePosters.value = enabled
+        prefs?.edit()?.putBoolean(LANDSCAPE_POSTERS_KEY, enabled)?.apply()
     }
 
     fun select(code: String) {

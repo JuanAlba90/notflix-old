@@ -225,6 +225,15 @@ fun AppearanceSelectionContent(
                     modifier = Modifier.testTag("watch-today-show-toggle"),
                     expandSubtitleOnFocus = true
                 )
+                val landscapePosters by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.landscapePosters.collectAsState()
+                SettingsToggleRow(
+                    title = stringResource(R.string.layout_landscape_posters),
+                    subtitle = stringResource(R.string.layout_landscape_posters_sub),
+                    checked = landscapePosters,
+                    onToggle = { com.nuvio.tv.ui.screens.home.NotflixCountryPreference.setLandscapePosters(!landscapePosters) },
+                    modifier = Modifier.testTag("landscape-posters-toggle"),
+                    expandSubtitleOnFocus = true
+                )
                 val countryOverride by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.selectedCountry.collectAsState()
                 val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
                 val autoCode = remember(locale) { com.nuvio.tv.ui.screens.home.notflixSystemCountryCode(locale) }

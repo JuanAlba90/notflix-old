@@ -106,4 +106,52 @@ class NotflixPersonalRowsTest {
         assertEquals("https://image.tmdb.org/t/p/w500/bb.jpg", restored.catalog?.items?.get(0)?.poster)
         assertEquals("https://image.tmdb.org/t/p/w500/fc.jpg", restored.catalog?.items?.get(1)?.poster)
     }
+
+    @Test fun `continue watching is vertical with remaining time by default and landscape toggle switches rows to wide`() {
+        val movieCw = ContinueWatchingItem.InProgress(
+            progress = WatchProgress(
+                contentId = "tt1", contentType = "movie", name = "Plan perfecto",
+                poster = "https://img/p1.jpg", backdrop = "https://img/b1.jpg", logo = null,
+                videoId = "tt1", season = null, episode = null, episodeTitle = null,
+                position = 60L * 60_000L, duration = 90L * 60_000L, lastWatched = 100L
+            )
+        )
+        val seriesCw = ContinueWatchingItem.InProgress(
+            progress = WatchProgress(
+                contentId = "tt2", contentType = "series", name = "Serie",
+                poster = "https://img/p2.jpg", backdrop = "https://img/b2.jpg", logo = null,
+                videoId = "tt2:1:3", season = 1, episode = 3, episodeTitle = null,
+                position = 20L * 60_000L, duration = 44L * 60_000L, lastWatched = 90L
+            )
+        )
+        val myList = notflixPersonalRow(NOTFLIX_MY_LIST_KEY, "Mi lista", listOf(meta("tt3")))
+        val top10 = notflixPersonalRow(NOTFLIX_TOP10_MOVIES_KEY, "Top 10", listOf(meta("tt4")))
+        val state = HomeUiState(
+            continueWatchingEnabled = true,
+            continueWatchingItems = listOf(movieCw, seriesCw),
+            notflixCwPhase = NotflixRowPhase.READY
+        )
+
+        val portraitRows = notflixRows(state, keepPendingCw = false, cwTitle = "Continuar viendo",
+            episodePattern = "T%d E%d", seeAll = "Ver todo", myListRow = myList, top10MoviesRow = top10,
+            landscapePosters = false)
+        val cwPortrait = portraitRows.first { it.key == "cw" }
+        assertFalse(cwPortrait.wide)
+        assertEquals("30 min", cwPortrait.tiles[0].caption)
+        assertEquals("T1 E3 · 24 min", cwPortrait.tiles[1].caption)
+        assertFalse(portraitRows.first { it.key == NOTFLIX_MY_LIST_KEY }.wide)
+        assertFalse(portraitRows.first { it.key == NOTFLIX_TOP10_MOVIES_KEY }.wide)
+
+        val landscapeRows = notflixRows(state, keepPendingCw = false, cwTitle = "Continuar viendo",
+            episodePattern = "T%d E%d", seeAll = "Ver todo", myListRow = myList, top10MoviesRow = top10,
+            landscapePosters = true)
+        assertTrue(landscapeRows.first { it.key == "cw" }.wide)
+        assertTrue(landscapeRows.first { it.key == NOTFLIX_MY_LIST_KEY }.wide)
+        assertFalse(landscapeRows.first { it.key == NOTFLIX_TOP10_MOVIES_KEY }.wide)
+
+        NotflixCountryPreference.setLandscapePosters(true)
+        assertTrue(NotflixCountryPreference.landscapePosters.value)
+        NotflixCountryPreference.setLandscapePosters(false)
+        assertFalse(NotflixCountryPreference.landscapePosters.value)
+    }
 }

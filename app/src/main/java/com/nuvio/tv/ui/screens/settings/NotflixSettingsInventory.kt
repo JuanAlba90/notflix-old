@@ -60,6 +60,7 @@ internal fun notflixSettingsInventory(): List<NotflixSettingLocation> = listOf(
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_text_color", NotflixSettingsPage.SUBTITLES),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_bg_color", NotflixSettingsPage.SUBTITLES_ADVANCED),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_outline", NotflixSettingsPage.SUBTITLES),
+    NotflixSettingLocation("PlaybackSubtitleSettings.sub_custom_font", NotflixSettingsPage.SUBTITLES),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_outline_color", NotflixSettingsPage.SUBTITLES_ADVANCED),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_hdr_style", NotflixSettingsPage.SUBTITLES_ADVANCED),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_hdr_text_color", NotflixSettingsPage.SUBTITLES_ADVANCED),
