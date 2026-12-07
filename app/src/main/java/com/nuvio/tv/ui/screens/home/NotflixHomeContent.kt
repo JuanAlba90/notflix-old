@@ -1087,6 +1087,11 @@ fun NotflixHomeContent(
                     NotflixRow(row, horizontal, enriched, expanded, requesters,
                         loadLocalizedPoster = loadLocalizedPoster,
                         posterLanguage = locale.toLanguageTag(),
+                        cwCustomPosterActive = com.nuvio.tv.core.poster.patternForScreen(
+                            state.customPosterUrlPattern,
+                            com.nuvio.tv.core.poster.CustomPosterScreen.CONTINUE_WATCHING,
+                            state.customPosterEnabledScreens
+                        ).isNotBlank(),
                         preview = previewSession, onActualFocus = ::recordActualFocus,
                         cardActions = cardActions, canPlay = onPlay != null, forward = !rtl, cursor = { cardCursor },
                         onCursor = { navigation.interacted = true; cardCursor = it },
@@ -1345,6 +1350,7 @@ private fun NotflixRow(
     requesters: MutableMap<String, FocusRequester>, preview: NotflixPreviewSession?, onActualFocus: (String, Boolean) -> Unit,
     loadLocalizedPoster: (suspend (MetaPreview, String) -> String?)?,
     posterLanguage: String,
+    cwCustomPosterActive: Boolean = false,
     cardActions: NotflixCardActionsHost?, canPlay: Boolean, forward: Boolean, cursor: () -> NotflixCardCursor?,
     onCursor: (NotflixCardCursor?) -> Unit, onAction: (NotflixTile, NotflixCardAction) -> Unit,
     onFocused: (Int, NotflixTile) -> Unit,
@@ -1448,10 +1454,30 @@ private fun NotflixRow(
                 }
             }) { index, original ->
                 val localizedPoster by androidx.compose.runtime.produceState<String?>(
-                    null, original.meta?.id, posterLanguage, loadLocalizedPoster
+                    null, original.meta?.id, original.canonical, posterLanguage, loadLocalizedPoster, cwCustomPosterActive
                 ) {
                     value = null
-                    if (!row.wide) original.meta?.let { value = loadLocalizedPoster?.invoke(it, posterLanguage) }
+                    if (!row.wide) {
+                        val lookupMeta = original.meta ?: original.cw?.takeIf { !cwCustomPosterActive }?.let { cw ->
+                            val id = cw.contentId()
+                            val apiType = cw.contentType()
+                            MetaPreview(
+                                id = id,
+                                type = com.nuvio.tv.domain.model.ContentType.fromString(apiType),
+                                rawType = apiType,
+                                name = original.title,
+                                poster = original.poster,
+                                posterShape = PosterShape.POSTER,
+                                background = original.backdrop,
+                                logo = null,
+                                description = null,
+                                releaseInfo = null,
+                                imdbRating = null,
+                                genres = emptyList()
+                            )
+                        }
+                        lookupMeta?.let { value = loadLocalizedPoster?.invoke(it, posterLanguage) }
+                    }
                 }
                 val poster = localizedPoster ?: original.poster
                 val tile = original.meta?.let { base ->
