@@ -1,5 +1,6 @@
 {
   "name": "Notflix Beta",
+  "identifier": "com.notflix.source.beta",
   "subtitle": "Notflix for iPhone and iPad",
   "description": "A Netflix-style app for your add-ons, built on the open-source Nuvio project. Notflix comes with no content: you bring your own Stremio-compatible add-ons.\n\nUna app al estilo Netflix para tus complementos, basada en el proyecto de código abierto Nuvio. Notflix no trae contenido: usas tus propios complementos compatibles con Stremio.",
   "website": "https://github.com/DaoeZ/notflix",
