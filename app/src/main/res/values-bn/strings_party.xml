@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_pause_requested">আপনার ফোন থেকে বিরতি দেওয়া হয়েছে</string>
+    <string name="party_cinema_mode_title">সিনেমা মোড</string>
+    <string name="party_cinema_mode_description">ভিডিওর উপরে পার্টির চ্যাট ও প্রতিক্রিয়া লুকায়।</string>
+</resources>

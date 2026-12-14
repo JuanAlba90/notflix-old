@@ -10,6 +10,7 @@ import com.nuvio.tv.data.local.NotflixIntegrationConfig
 import com.nuvio.tv.domain.model.LocalScraperResult
 import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.domain.model.toStreamAudioDelayMs
+import com.nuvio.tv.domain.model.toStreamClearKeys
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withTimeout
@@ -1448,7 +1449,8 @@ class PluginRuntime @Inject constructor(
                     headers = headers,
                     subtitles = parseSubtitles(item["subtitles"]),
                     audioDelayMs = ((item["behaviorHints"] as? Map<*, *>)?.get("audioDelayMs") as? Number)
-                        .toStreamAudioDelayMs()
+                        .toStreamAudioDelayMs(),
+                    clearKeys = (item["behaviorHints"] as? Map<*, *>)?.get("clearKeys").toStreamClearKeys()
                 )
             }?.filter { it.url.isNotBlank() } ?: emptyList()
         } catch (e: Exception) {

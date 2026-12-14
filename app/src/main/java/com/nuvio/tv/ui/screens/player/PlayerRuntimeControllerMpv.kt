@@ -26,7 +26,11 @@ internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
         view.applyHi10pGnextSoftwareFallback(shouldUseMpvHi10pGnextSoftwareFallback())
         view.applyHardwareDecodeMode(mpvHardwareDecodeModeSetting)
         registerMpvEventRelay(view)
-        view.setMedia(currentStreamUrl, currentHeaders)
+        view.applyClearKeys(currentClearKeys)
+        val effectiveHeaders = PlayerPlaybackNetworking.resolvePlaybackHeadersForUrl(currentStreamUrl, currentHeaders)
+        currentHeaders = effectiveHeaders
+        mpvLastRequestedStartPositionMs = 0L
+        view.setMedia(currentStreamUrl, effectiveHeaders)
         resetNotflixSharpenForPlayback(view)
         refreshNotflixSharpenAvailability(view)
         view.setPlaybackSpeed(_uiState.value.playbackSpeed)
@@ -138,7 +142,11 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
             .takeIf { it > 0L }
             ?: (_uiState.value.pendingSeekPosition?.coerceAtLeast(0L) ?: 0L)
         playbackAnalyticsDiagnostics.setStartupStartPosition(initialResumePosition)
-        view.setMedia(url, headers, initialResumePosition)
+        view.applyClearKeys(currentClearKeys)
+        val effectiveHeaders = PlayerPlaybackNetworking.resolvePlaybackHeadersForUrl(url, headers)
+        currentHeaders = effectiveHeaders
+        mpvLastRequestedStartPositionMs = initialResumePosition.coerceAtLeast(0L)
+        view.setMedia(url, effectiveHeaders, initialResumePosition)
         resetNotflixSharpenForPlayback(view)
         refreshNotflixSharpenAvailability(view)
         playbackAnalyticsDiagnostics.recordRawEventLine(

@@ -154,6 +154,7 @@ class MetaDetailsViewModel @Inject constructor(
     private var trailerAutoplayEnabled = false
     private var trailerPlayInBackground = false
     private var trailerHasPlayed = false
+    private var trailerUrlIsExternal = false
     private var suppressSeasonAutoSwitch = false
 
     private var isPlayButtonFocused = false
@@ -1676,7 +1677,8 @@ class MetaDetailsViewModel @Inject constructor(
             if (mergedTrailers.isNotEmpty()) {
                 updated = updated.copy(
                     trailers = mergedTrailers,
-                    trailerYtIds = mergedTrailers.mapNotNull { it.ytId }.distinct()
+                    trailerYtIds = mergedTrailers.mapNotNull { it.ytId }.distinct(),
+                    trailerUrls = mergedTrailers.mapNotNull { it.url }.distinct()
                 )
             }
         }
@@ -2970,12 +2972,15 @@ class MetaDetailsViewModel @Inject constructor(
         if (isServerItem) return
         val meta = _uiState.value.meta ?: return
         val appLanguage = trailerAppLanguage
-        val fallbackYtId = if (appLanguage == null) meta.trailerYtIds.firstOrNull() else {
+        val languageYtId = if (appLanguage == null) null else {
             meta.trailers.firstNotNullOfOrNull {
                 it.ytId?.takeIf { id -> id.isNotBlank() &&
                     com.nuvio.tv.data.trailer.matchesNotflixTrailerLanguage(it.lang, appLanguage) }
-            } ?: meta.trailerYtIds.firstOrNull()
+            }
         }
+        val fallbackYtId = languageYtId ?: meta.trailerYtIds.firstOrNull()
+        // A trailer in the app language beats an add-on's direct url, which beats any other YouTube one.
+        val fallbackTrailerUrl = meta.trailerUrls.firstOrNull()?.takeIf { languageYtId == null }
 
         trailerFetchJob?.cancel()
         trailerFetchJob = viewModelScope.launch {
@@ -2996,14 +3001,16 @@ class MetaDetailsViewModel @Inject constructor(
                 null
             }
 
-            val source = if (AppFeaturePolicy.inAppTrailerPlaybackEnabled) {
+            val inAppSource = if (AppFeaturePolicy.inAppTrailerPlaybackEnabled) {
                 trailerService.getTrailerPlaybackSource(
                     title = meta.name,
                     year = year,
                     tmdbId = tmdbId,
                     type = meta.apiType,
                     appLanguage = appLanguage
-                ) ?: fallbackYtId?.let { ytId ->
+                ) ?: fallbackTrailerUrl?.let { url ->
+                    com.nuvio.tv.data.trailer.TrailerPlaybackSource(videoUrl = url)
+                } ?: fallbackYtId?.let { ytId ->
                     trailerService.getTrailerPlaybackSourceFromYouTubeUrl(
                         youtubeUrl = "https://www.youtube.com/watch?v=$ytId",
                         title = meta.name,
@@ -3011,19 +3018,26 @@ class MetaDetailsViewModel @Inject constructor(
                     )
                 }
             } else {
+                null
+            }
+            val externalSource = if (inAppSource == null && !AppFeaturePolicy.youTubeTrailerPlaybackEnabled) {
                 val externalUrl = if (AppFeaturePolicy.externalTrailerPlaybackEnabled) {
                     trailerService.getExternalTrailerUrl(
                         tmdbId = tmdbId,
                         type = meta.apiType,
                         appLanguage = appLanguage
-                    ) ?: fallbackYtId?.let { ytId ->
+                    ) ?: fallbackTrailerUrl ?: fallbackYtId?.let { ytId ->
                         "https://www.youtube.com/watch?v=$ytId"
                     }
                 } else {
                     null
                 }
                 externalUrl?.let { com.nuvio.tv.data.trailer.TrailerPlaybackSource(videoUrl = it) }
+            } else {
+                null
             }
+            trailerUrlIsExternal = inAppSource == null && externalSource != null
+            val source = inAppSource ?: externalSource
             val url = source?.videoUrl
             val audioUrl = source?.audioUrl
             if (trailerAppLanguage != appLanguage) return@launch
@@ -3043,7 +3057,7 @@ class MetaDetailsViewModel @Inject constructor(
                 }
             }
 
-            if (url != null && isPlayButtonFocused && AppFeaturePolicy.inAppTrailerPlaybackEnabled) {
+            if (url != null && isPlayButtonFocused && AppFeaturePolicy.inAppTrailerPlaybackEnabled && !trailerUrlIsExternal) {
                 startIdleTimer()
             }
         }
@@ -3051,7 +3065,7 @@ class MetaDetailsViewModel @Inject constructor(
 
     private fun startIdleTimer() {
         idleTimerJob?.cancel()
-        if (!AppFeaturePolicy.inAppTrailerPlaybackEnabled) return
+        if (!AppFeaturePolicy.inAppTrailerPlaybackEnabled || trailerUrlIsExternal) return
 
         val state = _uiState.value
         if (state.trailerUrl == null || state.isTrailerPlaying || state.isBackgroundTrailerPlaying) return
@@ -3111,7 +3125,7 @@ class MetaDetailsViewModel @Inject constructor(
     private fun handleTrailerButtonClick() {
         val state = _uiState.value
         if (state.trailerUrl.isNullOrBlank()) return
-        if (!AppFeaturePolicy.inAppTrailerPlaybackEnabled) {
+        if (!AppFeaturePolicy.inAppTrailerPlaybackEnabled || trailerUrlIsExternal) {
             openExternalTrailer(state.trailerUrl)
             return
         }
@@ -3225,7 +3239,8 @@ class MetaDetailsViewModel @Inject constructor(
 
     private fun handleSharedTrailerSelected(trailer: MetaTrailer) {
         val ytId = trailer.ytId?.trim().orEmpty()
-        if (ytId.isBlank()) {
+        val directUrl = trailer.url?.trim()?.takeIf { ytId.isBlank() && it.isNotBlank() }
+        if (ytId.isBlank() && directUrl == null) {
             _uiState.update { state ->
                 state.copy(
                     isSharedTrailerOverlayVisible = true,
@@ -3239,8 +3254,10 @@ class MetaDetailsViewModel @Inject constructor(
             return
         }
 
-        if (!AppFeaturePolicy.inAppTrailerPlaybackEnabled && AppFeaturePolicy.externalTrailerPlaybackEnabled) {
-            openExternalTrailer("https://www.youtube.com/watch?v=$ytId")
+        val playsInApp = AppFeaturePolicy.inAppTrailerPlaybackEnabled &&
+            (directUrl != null || AppFeaturePolicy.youTubeTrailerPlaybackEnabled)
+        if (!playsInApp && AppFeaturePolicy.externalTrailerPlaybackEnabled) {
+            openExternalTrailer(directUrl ?: "https://www.youtube.com/watch?v=$ytId")
             return
         }
 
@@ -3252,6 +3269,20 @@ class MetaDetailsViewModel @Inject constructor(
                 showControls = false,
                 hideLogo = false
             )
+        }
+
+        if (directUrl != null) {
+            _uiState.update { state ->
+                state.copy(
+                    isSharedTrailerOverlayVisible = true,
+                    isSharedTrailerLoading = false,
+                    sharedTrailerUrl = directUrl,
+                    sharedTrailerAudioUrl = null,
+                    sharedTrailerErrorMessage = null,
+                    selectedSharedTrailer = trailer
+                )
+            }
+            return
         }
 
         _uiState.update { state ->
@@ -3277,7 +3308,7 @@ class MetaDetailsViewModel @Inject constructor(
             )
 
             _uiState.update { state ->
-                if (state.selectedSharedTrailer?.ytId != trailer.ytId) {
+                if (state.selectedSharedTrailer?.playbackKey != trailer.playbackKey) {
                     state
                 } else {
                     state.copy(
@@ -3329,7 +3360,7 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private fun mergeTrailers(existing: List<MetaTrailer>, incoming: List<MetaTrailer>): List<MetaTrailer> {
-        if (existing.isEmpty()) return incoming.distinctBy { it.ytId ?: it.name ?: it.type ?: "" }
+        if (existing.isEmpty()) return incoming.distinctBy { it.playbackKey ?: it.name ?: it.type ?: "" }
         if (incoming.isEmpty()) return existing
 
         val merged = LinkedHashMap<String, MetaTrailer>()
@@ -3337,6 +3368,8 @@ class MetaDetailsViewModel @Inject constructor(
         fun keyOf(trailer: MetaTrailer): String {
             val yt = trailer.ytId?.trim().orEmpty()
             if (yt.isNotBlank()) return "yt:$yt"
+            val url = trailer.url?.trim().orEmpty()
+            if (url.isNotBlank()) return "url:$url"
             val fallback = listOf(trailer.name, trailer.type, trailer.lang)
                 .joinToString("|") { it?.trim()?.lowercase().orEmpty() }
             return "meta:$fallback"

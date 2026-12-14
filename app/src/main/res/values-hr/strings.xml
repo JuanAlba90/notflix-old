@@ -869,6 +869,8 @@
     <string name="sub_show_only_preferred_languages_desc">Sakrij sve ostale jezike titlova s popisa za odabir</string>
     <string name="sub_strip_sdh">Ukloni SDH titlove</string>
     <string name="sub_strip_sdh_desc">Sakrij opise zvukova i oznake govornika iz tekstualnih titlova</string>
+    <string name="sub_on_rewind">Titlovi pri vraćanju</string>
+    <string name="sub_on_rewind_desc">Kad su titlovi isključeni, vraćanje do jedne minute prikazuje ih dok se ne vratiš gdje si bio</string>
     <string name="sub_organization">Organizacija titlova</string>
     <string name="sub_size">Veličina</string>
     <string name="sub_vertical_offset">Okomiti pomak</string>
@@ -3382,4 +3384,16 @@
     <string name="autosync_status_failed">Neuspjelo</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">Dodatak za praćenje</string>
+    <string name="addon_tracking_consent_body">%1$s je dodatak za praćenje. Notflix će mu slati tvoju aktivnost: što reproduciraš, pauziraš i zaustavljaš zajedno s položajem reprodukcije, što dodaješ u biblioteku ili iz nje uklanjaš te što označavaš kao pogledano ili nepogledano. Ti podaci napuštaju Notflix, a njima upravljaju razvijatelj dodatka i usluga s kojom se povezuje.</string>
+    <string name="addon_tracking_consent_checkbox">Pristajem dijeliti svoju aktivnost gledanja i biblioteku s ovim dodatkom</string>
+    <string name="addon_tracking_consent_checked">Označeno</string>
+    <string name="addon_tracking_consent_unchecked">Nije označeno</string>
+    <string name="addon_tracking_consent_cancel">Odustani</string>
+    <string name="addon_tracking_consent_install">Instaliraj</string>
+    <string name="player_play_without_audio">Reproduciraj bez zvuka</string>
+    <string name="player_audio_unavailable_hint">Audiozapis ovog streama ne može se dešifrirati jer nedostaje DRM ključ. Video i dalje možeš gledati bez zvuka.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Automatski reproducira trailere na stranici s detaljima i nakon gledanja. Potreban je meta dodatak s izravnim poveznicama na trailere; ova verzija ne podržava YouTube trailere.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Reproducira pregled trailera za odabrani sadržaj kada postoji. Potreban je meta dodatak s izravnim poveznicama na trailere; ova verzija ne podržava YouTube trailere.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Reproducira trailer u proširenoj pozadini kada postoji. Potreban je meta dodatak s izravnim poveznicama na trailere; ova verzija ne podržava YouTube trailere.</string>
 </resources>

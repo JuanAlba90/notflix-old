@@ -203,7 +203,7 @@
     <string name="episodes_open_comments">Abrir comentários do episódio</string>
     <string name="play_manually">Assistir manualmente</string>
     <string name="episodes_season_actions">Opções da temporada</string>
-        
+
     <string name="detail_added_to_library">Adicionado à biblioteca</string>
     <string name="detail_removed_from_library">Removido da biblioteca</string>
     <string name="detail_episode_marked_watched">Episódio marcado como assistido</string>
@@ -220,7 +220,7 @@
     <string name="detail_marked_previous_watched">Episódios anteriores marcados como assistidos: %1$d</string>
     <string name="playback_unavailable">Reprodução indisponível</string>
     <string name="playback_unavailable_message">Nenhum add-on de fontes pode reproduzir este título. Instale um em Configurações › Add-ons (guias em r/NotflixTV).</string>
-    
+
     <string name="detail_btn_play">Assistir</string>
     <string name="detail_btn_resume">Continuar</string>
     <string name="detail_btn_play_episode">Assistir T%1$d:E%2$d</string>
@@ -264,12 +264,12 @@
     <string name="tmdb_entity_rail_top_rated">Mais bem avaliados</string>
     <string name="tmdb_entity_rail_recent">Recentes</string>
     <string name="tmdb_entity_rail_most_voted">Mais Votados</string>
-    <string name="collections_editor_tmdb_watch_region">Região de disponibilidade</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Código do país (ISO 3166-1) onde o título está disponível. Exemplo: BR, US.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Regiões rápidas</string>
-    <string name="collections_editor_tmdb_watch_providers">IDs de plataformas de streaming</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Use os IDs das plataformas no TMDB. Separe múltiplos por vírgula para "E", ou barras verticais (|) para "OU".</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
+    <string name="collections_editor_tmdb_watch_region">Região de disponibilidade</string>
+    <string name="collections_editor_tmdb_watch_region_helper">Código do país (ISO 3166-1) onde o título está disponível. Exemplo: BR, US.</string>
+    <string name="collections_editor_tmdb_quick_watch_regions">Regiões rápidas</string>
+    <string name="collections_editor_tmdb_watch_providers">IDs de plataformas de streaming</string>
+    <string name="collections_editor_tmdb_watch_providers_helper">Use os IDs das plataformas no TMDB. Separe múltiplos por vírgula para "E", ou barras verticais (|) para "OU".</string>
+    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
     <string name="collections_editor_tmdb_without_watch_providers">IDs de provedores de streaming excluídos</string>
     <string name="collections_editor_tmdb_without_watch_providers_helper">Excluir títulos disponíveis nesses provedores de streaming (segundo os números do TMDB) na região selecionada.</string>
     <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
@@ -322,7 +322,7 @@
     <string name="appearance_font">Fonte do App</string>
     <string name="appearance_font_subtitle">Escolha sua fonte preferida</string>
     <string name="appearance_font_dialog_title">Escolha Fonte</string>
-    
+
     <string name="appearance_title">Aparência</string>
     <string name="appearance_subtitle">Escolha seu tema de cores, fonte e idioma</string>
     <string name="appearance_color_theme">Tema de Cores</string>
@@ -740,7 +740,7 @@
     <string name="sub_languages_label">Idiomas</string>
     <string name="sub_style_label">Estilo</string>
     <string name="autoplay_selected_count">%1$d selecionados</string>
-    
+
     <string name="playback_loading_overlay">Tela de carregamento</string>
     <string name="playback_loading_overlay_sub">Exibir até o vídeo iniciar</string>
     <string name="playback_pause_overlay">Informações ao pausar</string>
@@ -750,7 +750,7 @@
     <string name="playback_skip_intro">Pular introduções</string>
     <string name="playback_skip_intro_sub">Usar introdb.app para detectar aberturas e resumos</string>
     <string name="playback_parental_guide">Avisos de conteúdo</string>
-    <string name="playback_parental_guide_sub">Exibir aviso de classificação indicativa ao iniciar a reprodução.</string>
+    <string name="playback_parental_guide_sub">Exibir aviso de classificação indicativa ao iniciar a reprodução.</string>
     <string name="playback_auto_skip_segments">Pular automaticamente</string>
     <string name="playback_auto_skip_segments_sub">Escolha quais trechos pular automaticamente</string>
     <string name="auto_skip_intro">Aberturas</string>
@@ -821,7 +821,7 @@
     <string name="audio_advanced_section">Áudio avançado</string>
     <string name="audio_advanced_warning">Pode causar problemas. Alterar com cuidado</string>
     <string name="audio_number_of_channels">Canais de áudio</string>
-    <string name="audio_number_of_channels_desc">Define a configuração de canais para a mixagem de áudio (downmix).</string>
+    <string name="audio_number_of_channels_desc">Define a configuração de canais para a mixagem de áudio (downmix).</string>
     <string name="audio_decoder_device_only">Apenas decodificadores nativos</string>
     <string name="audio_decoder_prefer_device">Preferir decodificadores nativos</string>
     <string name="audio_decoder_prefer_app">Preferir decodificadores do app</string>
@@ -883,7 +883,7 @@
     <string name="audio_decoder_prefer_device_desc">Usa hardware, FFmpeg como fallback</string>
     <string name="audio_decoder_prefer_app_desc">Usa FFmpeg quando disponível. Mais formatos, mais CPU.</string>
     <string name="audio_decoder_controls">Define uso de hardware ou software</string>
-    
+
     <string name="sub_section">Legendas</string>
     <string name="sub_not_set">Não definido</string>
     <string name="sub_forced_lang">Forçadas</string>
@@ -895,6 +895,8 @@
     <string name="sub_show_only_preferred_languages_desc">Ocultar outros idiomas de legenda</string>
     <string name="sub_strip_sdh">Remover legendas SDH</string>
     <string name="sub_strip_sdh_desc">Ocultar descrições de áudio e identificação dos personagens nas legendas</string>
+    <string name="sub_on_rewind">Legendas ao voltar</string>
+    <string name="sub_on_rewind_desc">Com as legendas desativadas, voltar até um minuto as mostra até você chegar de novo onde estava</string>
     <string name="sub_organization">Organização de legendas</string>
     <string name="sub_size">Tamanho</string>
     <string name="sub_vertical_offset">Offset vertical</string>
@@ -941,7 +943,7 @@
     <string name="autoplay_prefer_binge_group">Preferir mesma fonte (Próximo episódio)</string>
     <string name="autoplay_prefer_binge_group_sub">Priorize a mesma fonte (addon e qualidade).</string>
     <string name="autoplay_reuse_binge_group">Reutilizar preferências de maratona</string>
-    <string name="autoplay_reuse_binge_group_sub">Lembra e reutiliza sua última fonte de reprodução durante maratonas (Continuar Assistindo, Detalhes, etc.).</string>
+    <string name="autoplay_reuse_binge_group_sub">Lembra e reutiliza sua última fonte de reprodução durante maratonas (Continuar Assistindo, Detalhes, etc.).</string>
     <string name="autoplay_threshold_pct">Porcentagem</string>
     <string name="autoplay_threshold_min">Minutos antes do fim</string>
     <string name="autoplay_threshold_mode">Início do próximo episódio</string>
@@ -1206,7 +1208,7 @@
     <string name="mdblist_rate_limited">O limite de solicitações do MDBList foi atingido. A sincronização continuará após o limite zerar.</string>
     <string name="mdblist_revoke_failed">Desconectado neste aparelho. Remova este app nas configurações da sua conta do MDBList para revogar o acesso.</string>
 
-    
+
     <string name="mdblist_title">Avaliações do MDBList</string>
     <string name="mdblist_subtitle">Configure avaliações externas no destaque.</string>
     <string name="mdblist_enable_title">Ativar avaliações do MDBList</string>
@@ -1370,7 +1372,7 @@
     <string name="debrid_stream_release_groups_required">Grupos de release obrigatórios</string>
     <string name="debrid_stream_release_groups_excluded">Grupos de release excluídos</string>
     <string name="debrid_stream_release_groups_input_subtitle">Insira o nome de um grupo por linha.</string>
-    
+
     <string name="debrid_formatter_title">Editor web</string>
     <string name="debrid_formatter_subtitle">Configure exibição, filtros e ordenação das fontes através de outro dispositivo.</string>
     <string name="debrid_formatter_configure">Abrir editor web</string>
@@ -1409,7 +1411,7 @@
     <string name="streams_size">TAMANHO %1$s</string>
     <string name="action_import">Importar</string>
     <string name="action_delete">Excluir</string>
-    
+
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">Pule aberturas e créditoss automaticamente.</string>
@@ -1422,7 +1424,7 @@
     <string name="animeskip_dialog_placeholder">Digite o ID de Cliente</string>
     <string name="animeskip_invalid_client_id">ID de Cliente inválido</string>
     <string name="action_clear">Limpar</string>
-    
+
     <string name="tmdb_title">Enriquecimento TMDB</string>
     <string name="tmdb_subtitle">Escolha quais metadados virão do TMDB</string>
     <string name="tmdb_enable_title">Ativar enriquecimento TMDB</string>
@@ -1453,9 +1455,9 @@
     <string name="tmdb_more_like_this_subtitle">Recomendação do TMDB nas telas de detalhes e após a assistir.</string>
     <string name="tmdb_collections_title">Coleções</string>
     <string name="tmdb_collections_subtitle">Coleções de filmes do TMDB por ordem de lançamento</string>
-   
+
     <string name="tmdb_language_dialog_title">Idioma do TMDB</string>
-    
+
     <string name="trakt_description">Sincronize sua Biblioteca, progresso, histórico de assistidos e listas pessoais com o Trakt.</string>
     <string name="trakt_connected_as">Conectado como %1$s</string>
     <string name="trakt_account_login">Login da Conta</string>
@@ -1573,7 +1575,7 @@
     <string name="debug_generate_library_placeholder">Número de itens</string>
     <string name="debug_generate_library_button">Gerar</string>
     <string name="debug_generating_library">Gerando…</string>
-    
+
     <string name="profile_title">Perfis</string>
     <string name="profile_subtitle">Gerencie os perfis desta conta</string>
     <string name="profile_manage_button">Gerenciar Perfis</string>
@@ -1673,7 +1675,7 @@
     <string name="profile_pin_overlay_forgot_hint">Esqueceu o PIN? Redefina-o pelo site do Notflix na sua conta.</string>
     <string name="profile_pin_overlay_back_hint">Pressione "Voltar" para cancelar.</string>
 
-   
+
      <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Configurar addon</string>
     <string name="essential_addon_setup_subtitle">Instale um addon para começar a assistir. Você pode adicionar mais depois em Addons.</string>
@@ -1788,7 +1790,7 @@
     <string name="stream_player_external">Player Externo</string>
     <string name="stream_filter_all">Tudo</string>
     <string name="stream_episode_label">T%1$d:E%2$d</string>
-    
+
     <string name="player_no_external_player">Nenhum player externo encontrado</string>
     <string name="player_loading_preparing">Preparando fonte…</string>
     <string name="player_loading_detecting_format">Detectando formato do vídeo…</string>
@@ -1818,7 +1820,7 @@
     <string name="subtitle_timing_press_back_cancel">Pressione Voltar para cancelar</string>
     <string name="subtitle_timing_captured_at">Capturado em %1$s</string>
     <string name="subtitle_timing_capturing">Capturando…</string>
-    
+
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Nudez</string>
     <string name="parental_violence">Violência</string>
@@ -1852,10 +1854,10 @@
     <string name="player_more_actions_title">Mais opções</string>
     <string name="player_more_speed">Velocidade de reprodução</string>
     <string name="player_more_aspect_ratio">Proporção</string>
-    <string name="player_more_open_external">Abrir em Player Externo</string>    
+    <string name="player_more_open_external">Abrir em Player Externo</string>
     <string name="player_error_no_stream_url">Nenhum link de vídeo fornecido</string>
-    
- 
+
+
     <string name="stream_info_section_source">FONTE</string>
     <string name="stream_info_section_file">ARQUIVO</string>
     <string name="stream_info_section_video">VÍDEO</string>
@@ -1965,7 +1967,7 @@
     <string name="pause_cast_label">Elenco</string>
     <string name="pause_back_to_details">Voltar para detalhes</string>
     <string name="pause_as_character">como %1$s</string>
-   
+
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Próximo Episódio</string>
     <string name="next_episode_finding_source">Buscando fonte…</string>
@@ -2154,11 +2156,11 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">Web</string>
     <string name="cloud_library_type_files">Arquivos</string>
-   
+
     <!-- Cloud library repository errors -->
     <string name="cloud_library_error_provider_unavailable">A biblioteca na nuvem não está disponível para o %1$s.</string>
     <string name="cloud_library_error_disabled">A biblioteca na nuvem está desativada.</string>
-   
+
     <!-- AccountSettingsContent -->
     <string name="account_loading">Carregando\u2026</string>
     <string name="account_sync_description">Sincronize sua biblioteca, progresso e addons entre seus aparelhos.</string>
@@ -2181,7 +2183,7 @@
     <string name="account_signed_in_as">Conectado como</string>
     <string name="account_generate_sync_signed_in_desc">Gere um código para sincronizar outros dispositivos com esta conta.</string>
     <string name="account_unknown_device">Dispositivo desconhecido</string>
-    
+
     <string name="auth_signin_title">Fazer Login</string>
     <string name="auth_signin_tv_disabled">Login por e-mail/senha na TV está desativado. Continue com o login pelo QR Code.</string>
     <string name="auth_signin_qr_btn">Continuar com QR Code</string>
@@ -2270,7 +2272,7 @@
     <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">Digite o PIN</string>
-   <string name="sync_claim_linking">Vinculando\u2026</string> 
+   <string name="sync_claim_linking">Vinculando\u2026</string>
 
     <string name="plugin_readonly_notice">Usando plugins do perfil principal (somente leitura)</string>
     <string name="plugin_repositories_section">Repositórios (%1$d)</string>
@@ -2385,9 +2387,9 @@
     <string name="discover_empty_no_content_subtitle">Tente mudar o gênero ou o catálogo</string>
 
     <!-- AddonManagerScreen -->
-   
+
     <!-- PluginScreen -->
-    
+
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Editar Perfil %1$d</string>
 
@@ -2395,7 +2397,7 @@
     <string name="audio_passthrough_info">A passagem direta de áudio (passthrough) para TrueHD, DTS e AC-3 é automática. Se a sua Soundbar/Receiver for compatível, o áudio será enviado sem perdas e sem decodificação prévia.</string>
     <string name="audio_dv_title">DV7 - Compatibilidade HEVC</string>
     <string name="audio_dv_sub">Converte o formato Dolby Vision (Perfil 7) para vídeo padrão (HEVC) em aparelhos sem suporte nativo.</string>
-    
+
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">Início</string>
     <string name="nav_discover">Descobrir</string>
@@ -2432,15 +2434,15 @@
     <string name="profile_pin_current_required">Este perfil já possui um PIN. Digite o PIN atual para alterá-lo.</string>
 
     <!-- Account Screen -->
-    
+
     <!-- Sync screens -->
-    
+
     <!-- Search -->
     <string name="discover_disabled_title">Descobrir desativado</string>
     <string name="discover_disabled_subtitle">Ative o Descobrir nas configurações de Layout</string>
 
     <!-- Library -->
- 
+
     <!-- Error messages (shared) -->
     <string name="error_network_required">Conecte-se à internet para usar este recurso</string>
     <string name="error_server_ports_unavailable">Não foi possível iniciar o servidor. Todas as portas estão em uso.</string>
@@ -2451,7 +2453,7 @@
     <string name="plugin_repo_refreshed">Repositório atualizado</string>
 
     <!-- Trakt errors -->
-    
+
     <string name="trakt_error_code_expired">Código do dispositivo expirado. Inicie novamente.</string>
     <string name="trakt_error_code_used">Código do dispositivo já utilizado. Inicie novamente.</string>
     <string name="trakt_error_denied">Autorização negada no Trakt.</string>
@@ -2478,9 +2480,9 @@
     <!-- General errors -->
     <string name="error_unknown">Erro desconhecido</string>
     <string name="addon_error_not_found">Addon não encontrado</string>
-    
+
     <!-- Account errors -->
-    
+
     <!-- Search errors -->
 
     <!-- Home errors -->
@@ -2489,9 +2491,9 @@
 
     <!-- Player errors -->
     <string name="player_error_failed_start_torrent">Falha ao iniciar torrent: %1$s</string>
-    
+
     <!-- Playback subtitle settings -->
-   
+
     <string name="ratings_season_label">T%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
 
@@ -2554,7 +2556,7 @@
     <string name="collections_header">Coleções</string>
     <string name="collections_delete_confirm_title">Excluir coleção?</string>
     <string name="collections_delete_confirm">Excluir</string>
-    <string name="collections_delete_confirm_subtitle">Isso excluirá permanentemente \"%1$s\". Esta ação não pode ser desfeita.</string>  
+    <string name="collections_delete_confirm_subtitle">Isso excluirá permanentemente \"%1$s\". Esta ação não pode ser desfeita.</string>
     <string name="collections_empty">Nenhuma coleção ainda. Crie uma para organizar seus catálogos.</string>
     <string name="collections_new">Nova coleção</string>
     <string name="collections_import">Importar</string>
@@ -2808,7 +2810,7 @@
     <string name="collection_editor_folder_count_one">%1$d item</string>
     <string name="collection_editor_folder_count_other">%1$d itens</string>
     <string name="collections_editor_delete_folder_title">Excluir pasta?</string>
-    <string name="collections_editor_delete_folder_subtitle">Isso excluirá permanentemente \"%1$s\" e todo o seu conteúdo.</string>  
+    <string name="collections_editor_delete_folder_subtitle">Isso excluirá permanentemente \"%1$s\" e todo o seu conteúdo.</string>
     <string name="collections_editor_tmdb_movie_title_placeholder">Filmes da Marvel, Originais HBO, Pixar</string>
     <string name="collections_editor_tmdb_tv_title_placeholder">Melhores Filmes de Ação, Doramas Coreanos, Animações de 2024</string>
     <string name="collections_editor_tmdb_person_title_placeholder">Filmes de Tom Hanks, Atores favoritos</string>
@@ -3015,7 +3017,7 @@
     <string name="search_error_failed">Falha na busca</string>
 
     <!-- Stream / TMDB / addons fallbacks -->
-    <string name="stream_unknown">Fonte desconhecida</string>>
+    <string name="stream_unknown">Fonte desconhecida</string>
     <string name="stream_embedded_group">Faixas embutidas no arquivo</string>
     <string name="stream_embedded_fallback_name">Faixa embutida</string>
     <string name="stream_quality_unknown">Desconhecido</string>
@@ -3092,7 +3094,7 @@
 
     <string name="watchlist_removed">Removido da Minha Lista</string>
     <string name="watchlist_added">Adicionado à Minha Lista</string>
-    
+
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
     <string name="debrid_picker_preferred_resolutions_title">Resoluções preferidas</string>
     <string name="debrid_picker_preferred_resolutions_subtitle">Prioriza as resoluções selecionadas no topo da lista.</string>
@@ -3152,7 +3154,7 @@
     <string name="debrid_size_range_min_plus">%1$d GB+</string>
     <string name="debrid_size_range_min_max">%1$d-%2$d GB</string>
 
-    <!-- Subtitle selection: unknown language fallback -->>
+    <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Desconhecido</string>
 
     <!-- External playback keep-alive service -->
@@ -3452,4 +3454,92 @@
     <string name="autosync_status_failed">Falhou</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="about_update_auto_install_title">Instalar atualizações automaticamente</string>
+    <string name="about_update_auto_install_subtitle">Baixa novas versões em segundo plano e as instala enquanto o dispositivo está ocioso</string>
+    <string name="about_update_auto_install_notice_title">Avisar após atualizações automáticas</string>
+    <string name="about_update_auto_install_notice_subtitle">Mostra um aviso na próxima abertura depois que o app se atualizar sozinho</string>
+    <string name="sub_hdr_style">Estilo separado para HDR / Dolby Vision</string>
+    <string name="sub_hdr_style_sub">Usa outra cor de texto e um brilho mais baixo nas legendas de vídeos em HDR e Dolby Vision</string>
+    <string name="sub_hdr_text_color">Cor do texto em HDR</string>
+    <string name="sub_hdr_brightness">Brilho da legenda em HDR</string>
+    <string name="sub_libass_render_scale">Resolução de renderização da legenda</string>
+    <string name="sub_libass_render_scale_sub">Uma resolução menor melhora o desempenho em legendas muito elaboradas, com perda de nitidez</string>
+    <string name="autoplay_mode_priority">Lista de prioridades</string>
+    <string name="autoplay_mode_priority_desc">Segue sua lista ordenada de regras de addon e qualidade; vale a primeira fonte reproduzível que combinar.</string>
+    <string name="autoplay_priority_list_title">Lista de prioridades</string>
+    <string name="autoplay_priority_list_count">Regras: %1$d</string>
+    <string name="autoplay_priority_list_empty">Sem regras; funciona como o modo Manual.</string>
+    <string name="autoplay_priority_dialog_subtitle">As regras são avaliadas de cima para baixo. Se nenhuma combinar, o modo Manual é usado.</string>
+    <string name="autoplay_priority_empty">Nenhuma regra ainda. Adicione uma para começar a usar a lista de prioridades.</string>
+    <string name="autoplay_priority_rule_addon">Addon</string>
+    <string name="autoplay_priority_rule_quality">Qualidade</string>
+    <string name="autoplay_priority_any_addon">Qualquer addon</string>
+    <string name="autoplay_priority_quality_2160">2160p / 4K</string>
+    <string name="autoplay_priority_quality_1080">1080p</string>
+    <string name="autoplay_priority_quality_other">Outras</string>
+    <string name="autoplay_priority_add">Adicionar regra</string>
+    <string name="autoplay_priority_up">Mover para cima</string>
+    <string name="autoplay_priority_down">Mover para baixo</string>
+    <string name="autoplay_priority_remove">Remover</string>
+    <string name="autoplay_priority_section_addons">Addons, em ordem</string>
+    <string name="autoplay_priority_section_qualities">Qualidades, em ordem</string>
+    <string name="autoplay_priority_add_addon">Adicionar addon</string>
+    <string name="autoplay_priority_add_quality">Adicionar qualidade</string>
+    <string name="autoplay_priority_any_addon_order">Qualquer addon (ordem de instalação)</string>
+    <string name="autoplay_priority_cached_only_title">Somente em cache (sem downloads)</string>
+    <string name="autoplay_priority_cached_only_desc">Usa apenas fontes prontas no seu serviço debrid, como o Real-Debrid. Ignora torrents que precisariam ser baixados.</string>
+    <string name="autoplay_priority_spanish_only_title">Somente espanhol</string>
+    <string name="autoplay_priority_spanish_only_desc">Usa apenas fontes cujo nome ou título indique espanhol (ES, Castellano, Latino, bandeira). Fontes sem essa indicação são ignoradas.</string>
+    <string name="settings_stream_badges_in_player_title">Mostrar no player</string>
+    <string name="settings_stream_badges_in_player_description">Mostra, abaixo do título no player, emblemas do vídeo e do áudio em reprodução. Exige um pacote de emblemas que reconheça texto simples, como 2160p ou Atmos.</string>
+    <string name="settings_stream_player_badges_title">Emblemas do player</string>
+    <string name="settings_stream_player_badges_description">Escolha o pacote de emblemas que o player usa.</string>
+    <string name="settings_stream_player_badges_same">Igual aos emblemas das fontes</string>
+    <string name="trakt_credentials_help">1. Entre em trakt.tv com sua conta e abra a página de aplicativos da API (trakt.tv/oauth/applications).\n2. Crie um aplicativo novo e salve.\n3. Copie o Client ID e o Client Secret exibidos.\n4. Cole-os aqui. O segredo fica somente neste dispositivo.</string>
+    <string name="trakt_credentials_client_id">Client ID</string>
+    <string name="trakt_credentials_client_secret">Client Secret (opcional; os apps novos do Trakt não têm um)</string>
+    <string name="trakt_credentials_hint">Cole o valor</string>
+    <string name="trakt_credentials_save">Salvar credenciais</string>
+    <string name="trakt_credentials_clear">Limpar credenciais</string>
+    <string name="trakt_credentials_edit">Alterar credenciais</string>
+    <string name="trakt_credentials_save_failed">Não foi possível salvar as credenciais do Trakt.</string>
+    <string name="profile_age_limit_label">Classificação indicativa</string>
+    <string name="profile_age_limit_subtitle">Vale para este perfil.</string>
+    <string name="profile_age_limit_title">Classificação indicativa</string>
+    <string name="profile_age_limit_none">Sem limite</string>
+    <string name="profile_age_limit_tp">TP</string>
+    <string name="profile_age_limit_7">+7</string>
+    <string name="profile_age_limit_12">+12</string>
+    <string name="profile_age_limit_16">+16</string>
+    <string name="profile_age_limit_18">+18</string>
+    <string name="profile_age_limit_x">X</string>
+    <string name="profile_age_limit_warning">Defina um PIN no perfil principal para que o limite não possa ser removido.</string>
+    <string name="profile_hidden_titles">Títulos ocultos (%1$d)</string>
+    <string name="profile_hidden_titles_empty">Nenhum título oculto</string>
+    <string name="profile_hidden_title_restore">Mostrar novamente</string>
+    <string name="profile_pin_overlay_edit_verify_heading">Digite o PIN atual para editar %1$s.</string>
+    <string name="profile_pin_overlay_edit_verify_support">Digite o PIN de 4 dígitos do perfil antes de alterá-lo.</string>
+    <string name="profile_pin_overlay_age_limit_verify_heading">Digite o PIN de %1$s para alterar a classificação indicativa.</string>
+    <string name="profile_pin_overlay_age_limit_verify_support">Somente um perfil protegido por PIN pode alterar a classificação indicativa.</string>
+    <string name="player_engine_switch_title">Mudar para %1$s?</string>
+    <string name="player_engine_switch_message">O vídeo será recarregado do ponto em que você está.</string>
+    <string name="subtitle_style_text_color_hdr">Cor do texto (HDR)</string>
+    <string name="subtitle_style_text_opacity_hdr">Opacidade do texto (HDR)</string>
+    <string name="subtitle_style_brightness_hdr">Brilho (HDR)</string>
+    <string name="nav_calendar">Calendário</string>
+    <string name="update_installed_automatically">Atualizado automaticamente enquanto o dispositivo estava ocioso</string>
+    <string name="stream_resume_from_time">Retomar de %1$s</string>
+    <string name="stream_resume_from_percent">Retomar de %1$d%%</string>
+    <string name="addon_tracking_consent_title">Complemento de rastreamento</string>
+    <string name="addon_tracking_consent_body">%1$s é um complemento de rastreamento. O Notflix enviará a ele sua atividade: o que você reproduz, pausa e para com a posição de reprodução, o que adiciona ou remove da sua biblioteca e o que marca como assistido ou não assistido. Esses dados saem do Notflix e são tratados pelo desenvolvedor do complemento e pelo serviço ao qual ele se conecta.</string>
+    <string name="addon_tracking_consent_checkbox">Concordo em compartilhar minha atividade e minha biblioteca com este complemento</string>
+    <string name="addon_tracking_consent_checked">Marcado</string>
+    <string name="addon_tracking_consent_unchecked">Desmarcado</string>
+    <string name="addon_tracking_consent_cancel">Cancelar</string>
+    <string name="addon_tracking_consent_install">Instalar</string>
+    <string name="player_play_without_audio">Reproduzir sem áudio</string>
+    <string name="player_audio_unavailable_hint">Não é possível descriptografar o áudio deste link porque falta a chave DRM. Você ainda pode assistir ao vídeo sem áudio.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Reproduz trailers automaticamente na página de detalhes e no fim. Requer um complemento de metadados com trailers de link direto; esta versão não suporta trailers do YouTube.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Reproduz uma prévia do título selecionado quando houver. Requer um complemento de metadados com trailers de link direto; esta versão não suporta trailers do YouTube.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Reproduz o trailer dentro do fundo expandido quando houver. Requer um complemento de metadados com trailers de link direto; esta versão não suporta trailers do YouTube.</string>
 </resources>

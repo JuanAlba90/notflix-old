@@ -113,6 +113,7 @@ import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.ExperienceMode
+import com.nuvio.tv.ui.components.TrackingAddonConsentDialog
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -182,8 +183,10 @@ fun AddonManagerScreen(
             setAddonEnabled = viewModel::setAddonEnabled,
             renameAddon = viewModel::renameAddon,
             removeAddon = viewModel::removeAddon,
-            confirmPendingChange = viewModel::confirmPendingChange,
-            rejectPendingChange = viewModel::rejectPendingChange
+            confirmPendingChange = { viewModel.confirmPendingChange() },
+            rejectPendingChange = viewModel::rejectPendingChange,
+            confirmTrackingConsent = { viewModel.confirmPendingChange(trackingConsentGiven = true) },
+            dismissTrackingConsent = viewModel::dismissPendingTrackingConsent
         )
     )
 }
@@ -201,7 +204,9 @@ internal data class AddonManagerActions(
     val renameAddon: (String, String) -> Unit = { _, _ -> },
     val removeAddon: (String) -> Unit = {},
     val confirmPendingChange: () -> Unit = {},
-    val rejectPendingChange: () -> Unit = {}
+    val rejectPendingChange: () -> Unit = {},
+    val confirmTrackingConsent: () -> Unit = {},
+    val dismissTrackingConsent: () -> Unit = {}
 )
 
 /** The production screen content; callers own data and side effects. */
@@ -640,6 +645,13 @@ internal fun AddonManagerContent(
                         onConfirm = actions.confirmPendingChange,
                         onReject = actions.rejectPendingChange
                     )
+                    if (pending.awaitingTrackingConsent) {
+                        TrackingAddonConsentDialog(
+                            addonName = pending.trackingAddonNames.orEmpty().joinToString(", "),
+                            onInstall = actions.confirmTrackingConsent,
+                            onDismiss = actions.dismissTrackingConsent
+                        )
+                    }
                 }
             }
         }
@@ -1193,8 +1205,10 @@ internal fun ConfirmAddonChangesDialog(
     val focusRequester = remember { FocusRequester() }
     val scrollState = rememberScrollState()
 
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
+    LaunchedEffect(pendingChange.isApplying, pendingChange.awaitingTrackingConsent) {
+        if (!pendingChange.isApplying && !pendingChange.awaitingTrackingConsent) {
+            runCatching { focusRequester.requestFocus() }
+        }
     }
 
     BackHandler { onReject() }

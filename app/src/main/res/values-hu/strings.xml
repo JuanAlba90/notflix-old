@@ -901,6 +901,8 @@
     <string name="sub_show_only_preferred_languages_desc">Elrejti a többi feliratnyelvet a kiválasztó listából</string>
     <string name="sub_strip_sdh">SDH-jelölések eltávolítása</string>
     <string name="sub_strip_sdh_desc">A hanghatások leírásának és a beszélők nevének elrejtése a szöveges feliratokban</string>
+    <string name="sub_on_rewind">Felirat visszatekeréskor</string>
+    <string name="sub_on_rewind_desc">Kikapcsolt feliratnál a legfeljebb egyperces visszaugrás megjeleníti őket, amíg vissza nem érsz oda, ahol voltál</string>
     <string name="sub_organization">Feliratok rendezése</string>
     <string name="sub_size">Méret</string>
     <string name="sub_vertical_offset">Függőleges eltolás</string>
@@ -3456,4 +3458,16 @@
     <string name="autosync_status_failed">Sikertelen</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">Aktivitáskövető kiegészítő</string>
+    <string name="addon_tracking_consent_body">A(z) %1$s egy aktivitáskövető kiegészítő. A Notflix elküldi neki a tevékenységedet: mit indítasz el, szüneteltetsz és állítasz le (a lejátszási pozícióval együtt), mit adsz hozzá a könyvtáradhoz vagy távolítasz el onnan, és mit jelölsz megtekintettként vagy nem megtekintettként. Ezek az adatok elhagyják a Nuviót, és a kiegészítő fejlesztője, valamint az általa használt szolgáltatás kezeli őket.</string>
+    <string name="addon_tracking_consent_checkbox">Hozzájárulok, hogy a megtekintési aktivitásomat és a könyvtáramat megosszam ezzel a kiegészítővel</string>
+    <string name="addon_tracking_consent_checked">Bejelölve</string>
+    <string name="addon_tracking_consent_unchecked">Nincs bejelölve</string>
+    <string name="addon_tracking_consent_cancel">Mégse</string>
+    <string name="addon_tracking_consent_install">Telepítés</string>
+    <string name="player_play_without_audio">Lejátszás hang nélkül</string>
+    <string name="player_audio_unavailable_hint">A stream hangsávja nem fejthető vissza, mert hiányzik a DRM-kulcs. A videót hang nélkül is megnézheted.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Előzetesek automatikus lejátszása az adatlapon és a lejátszás utáni képernyőn. Olyan metaadat-kiegészítő kell hozzá, amely közvetlen előzetes-streameket ad vissza, a YouTube-előzeteseket ez a verzió nem támogatja.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Előnézeti videó lejátszása a kijelölt tartalomhoz, ha elérhető. Olyan metaadat-kiegészítő kell hozzá, amely közvetlen előzetes-streameket ad vissza, a YouTube-előzeteseket ez a verzió nem támogatja.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Előzetes lejátszása a kiterjesztett háttérben, ha elérhető. Olyan metaadat-kiegészítő kell hozzá, amely közvetlen előzetes-streameket ad vissza, a YouTube-előzeteseket ez a verzió nem támogatja.</string>
 </resources>

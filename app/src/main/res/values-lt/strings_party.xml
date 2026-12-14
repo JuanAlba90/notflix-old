@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_pause_requested">Pristabdyta iš telefono</string>
+    <string name="party_cinema_mode_title">Kino režimas</string>
+    <string name="party_cinema_mode_description">Paslepia vakarėlio pokalbį ir reakcijas virš vaizdo.</string>
+</resources>

@@ -47,7 +47,12 @@ object PlayerNextEpisodeRules {
         // A duration below the current position is not a valid end-of-video signal.
         if (durationMs > 0L && positionMs > durationMs + END_OF_VIDEO_EPSILON_MS) return false
 
-        val outroSegments = skipIntervals.filter { it.type in OUTRO_SEGMENT_TYPES }
+        // Outro timestamps from a longer release can start after this file ends.
+        // They can never be reached, so fall back to the user's threshold.
+        val outroSegments = skipIntervals.filter {
+            it.type in OUTRO_SEGMENT_TYPES &&
+                (durationMs <= 0L || it.startTime * 1_000.0 < durationMs)
+        }
 
         if (outroSegments.isNotEmpty()) {
             if (durationMs <= 0L) return false
@@ -83,7 +88,7 @@ object PlayerNextEpisodeRules {
             // Calculate the user's configured threshold as milliseconds from end.
             val userThresholdMs = when (thresholdMode) {
                 NextEpisodeThresholdMode.PERCENTAGE -> {
-                    val clampedPercent = thresholdPercent.coerceIn(97f, 100f)
+                    val clampedPercent = thresholdPercent.coerceIn(80f, 100f)
                     ((1.0 - clampedPercent / 100.0) * durationMs).toLong()
                 }
                 NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
@@ -95,7 +100,7 @@ object PlayerNextEpisodeRules {
             return if (postOutroGapMs > userThresholdMs) {
                 when (thresholdMode) {
                     NextEpisodeThresholdMode.PERCENTAGE -> {
-                        val clampedPercent = thresholdPercent.coerceIn(97f, 100f)
+                        val clampedPercent = thresholdPercent.coerceIn(80f, 100f)
                         (positionMs.toDouble() / durationMs.toDouble()) >= (clampedPercent / 100.0)
                     }
                     NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
@@ -114,7 +119,7 @@ object PlayerNextEpisodeRules {
         if (durationMs <= 0L) return false
         return when (thresholdMode) {
             NextEpisodeThresholdMode.PERCENTAGE -> {
-                val clampedPercent = thresholdPercent.coerceIn(97f, 100f)
+                val clampedPercent = thresholdPercent.coerceIn(80f, 100f)
                 (positionMs.toDouble() / durationMs.toDouble()) >= (clampedPercent / 100.0)
             }
             NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
@@ -124,6 +129,14 @@ object PlayerNextEpisodeRules {
             }
         }
     }
+
+    fun postCreditsSkipStartMs(
+        skipIntervals: List<SkipInterval>,
+        durationMs: Long
+    ): Long? =
+        skipIntervals
+            .filter { it.startTime.isFinite() && it.followingPostCreditsScene(skipIntervals, durationMs) != null }
+            .minOfOrNull { (it.startTime * 1_000.0).toLong() }
 
     /** True when a reading is clearly before the end and outside the next-episode window. */
     fun isAwayFromEnd(
@@ -169,7 +182,7 @@ object PlayerNextEpisodeRules {
         thresholdMinutesBeforeEnd: Float,
     ): Long = when (thresholdMode) {
         NextEpisodeThresholdMode.PERCENTAGE -> {
-            val clampedPercent = thresholdPercent.coerceIn(97f, 100f)
+            val clampedPercent = thresholdPercent.coerceIn(80f, 100f)
             kotlin.math.ceil(durationMs * (clampedPercent / 100.0)).toLong()
         }
         NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {

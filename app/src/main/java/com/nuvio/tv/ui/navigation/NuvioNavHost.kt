@@ -690,7 +690,8 @@ private fun PlaybackNavHost(
                                 contentLanguage = playbackInfo.contentLanguage,
                                 profileId = playbackInfo.profileId,
                                 audioDelayMs = playbackInfo.audioDelayMs,
-                                autoPlayAudioLanguage = playbackInfo.autoPlayAudioLanguage
+                                autoPlayAudioLanguage = playbackInfo.autoPlayAudioLanguage,
+                                clearKeys = playbackInfo.clearKeys,
                             )
                         )
                     }
@@ -733,7 +734,8 @@ private fun PlaybackNavHost(
                                 contentLanguage = playbackInfo.contentLanguage,
                                 profileId = playbackInfo.profileId,
                                 audioDelayMs = playbackInfo.audioDelayMs,
-                                autoPlayAudioLanguage = playbackInfo.autoPlayAudioLanguage
+                                autoPlayAudioLanguage = playbackInfo.autoPlayAudioLanguage,
+                                clearKeys = playbackInfo.clearKeys,
                             )
                         ) {
                             popUpTo(Screen.Stream.route) { inclusive = true }
@@ -894,6 +896,11 @@ private fun PlaybackNavHost(
                     defaultValue = null
                 },
                 navArgument("autoPlayAudioLanguage") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                },
+                navArgument("clearKeys") {
                     type = NavType.StringType
                     nullable = true
                     defaultValue = null

@@ -172,7 +172,8 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         mimeTypeOverride: String? = null,
         audioDelayUsProvider: (() -> Long)? = null,
         mediaMetadata: androidx.media3.common.MediaMetadata? = null,
-        cacheKey: String? = null
+        cacheKey: String? = null,
+        clearKeys: String? = null
     ): MediaSource {
         val sanitizedHeaders = sanitizeHeaders(headers)
         val resolvedMimeType = mimeTypeOverride ?: inferMimeType(
@@ -208,6 +209,10 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         }
 
         val mediaItem = mediaItemBuilder.build()
+        val drmSessionManager = clearKeys?.let { keys ->
+            Log.i(LOG_TAG, "DRM: ClearKey with ${keys.count { it == ',' } + 1} key(s)")
+            ClearKeyDrmSessionManager(keys)
+        }
 
         Log.i(
             "PlayerMediaSource",
@@ -309,6 +314,7 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
             customSubtitleParserFactory?.let { parserFactory ->
                 setSubtitleParserFactory(parserFactory)
             }
+            drmSessionManager?.let { manager -> setDrmSessionManagerProvider { manager } }
         }
         val forceDefaultFactory = customExtractorsFactory != null || customSubtitleParserFactory != null
 
@@ -324,9 +330,11 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
             isHls && !forceDefaultFactory -> HlsMediaSource.Factory(httpDataSourceFactory)
                 .setAllowChunklessPreparation(true)
                 .setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
+                .apply { drmSessionManager?.let { manager -> setDrmSessionManagerProvider { manager } } }
                 .createMediaSource(mediaItem)
             isDash && !forceDefaultFactory -> DashMediaSource.Factory(httpDataSourceFactory)
                 .setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
+                .apply { drmSessionManager?.let { manager -> setDrmSessionManagerProvider { manager } } }
                 .createMediaSource(mediaItem)
             else -> defaultFactory.createMediaSource(mediaItem)
         }
@@ -558,9 +566,35 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
                 val value = (rawValue as? String)?.trim().orEmpty()
                 if (key.isEmpty() || value.isEmpty()) return@forEach
                 if (key.equals("Range", ignoreCase = true)) return@forEach
-                sanitized[key] = value
+                if (!isValidHttpHeaderName(key)) return@forEach
+                val normalizedValue = if (!isValidHttpHeaderValue(value) &&
+                    (key.equals("Referer", ignoreCase = true) || key.equals("Origin", ignoreCase = true))
+                ) {
+                    value.toHttpUrlOrNull()?.toString() ?: return@forEach
+                } else {
+                    value
+                }
+                if (!isValidHttpHeaderValue(normalizedValue)) return@forEach
+                sanitized[key] = normalizedValue
             }
             return sanitized
+        }
+
+        private fun isValidHttpHeaderName(name: String): Boolean {
+            if (name.isEmpty()) return false
+            for (i in name.indices) {
+                val c = name[i]
+                if (c !in '\u0021'..'\u007e') return false
+            }
+            return true
+        }
+
+        private fun isValidHttpHeaderValue(value: String): Boolean {
+            for (i in value.indices) {
+                val c = value[i]
+                if (c != '\t' && c !in '\u0020'..'\u007e') return false
+            }
+            return true
         }
 
         fun normalizePlaybackRequest(

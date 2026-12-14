@@ -814,6 +814,7 @@
     <string name="audio_trailer_section">Trailer</string>
     <string name="audio_autoplay_trailers">Auto-play Trailers</string>
     <string name="audio_autoplay_trailers_sub">Automatically play trailers on detail and post-play screens</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Automatically play trailers on detail and post-play screens. Requires a meta addon that returns direct trailer streams, YouTube trailers are not supported in this version.</string>
     <string name="audio_trailer_delay">Trailer Delay</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Default (media file)</string>
@@ -902,6 +903,8 @@
     <string name="sub_show_only_preferred_languages_desc">Hide all other subtitles languages from selection list</string>
     <string name="sub_strip_sdh">Strip SDH subtitles</string>
     <string name="sub_strip_sdh_desc">Hide sound descriptions and speaker labels from text subtitles</string>
+    <string name="sub_on_rewind">Subtitles on rewind</string>
+    <string name="sub_on_rewind_desc">With subtitles off, jumping back up to a minute shows them until you\'re back where you were</string>
     <string name="sub_organization">Subtitle Organization</string>
     <string name="sub_size">Size</string>
     <string name="sub_vertical_offset">Vertical Offset</string>
@@ -1147,7 +1150,9 @@
     <string name="layout_autoplay_trailer">Autoplay Trailer</string>
     <string name="layout_autoplay_trailer_expanded">Autoplay Trailer in Expanded Card</string>
     <string name="layout_autoplay_trailer_sub">Play trailer preview for focused content when available.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Play trailer preview for focused content when available. Requires a meta addon that returns direct trailer streams, YouTube trailers are not supported in this version.</string>
     <string name="layout_autoplay_trailer_expanded_sub">Play trailer inside expanded backdrop when available.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Play trailer inside expanded backdrop when available. Requires a meta addon that returns direct trailer streams, YouTube trailers are not supported in this version.</string>
     <string name="layout_trailer_muted">Play Trailer Muted</string>
     <string name="layout_trailer_muted_sub_preview">Mute trailer audio during autoplay preview.</string>
     <string name="layout_trailer_muted_sub_expanded">Mute trailer audio in expanded cards.</string>
@@ -1535,7 +1540,7 @@
     <string name="trakt_token_refreshes">Trakt access token refreshes in %1$s</string>
     <string name="trakt_login_instruction">Press Login to start Trakt device authentication. A QR code will appear here.</string>
     <string name="trakt_missing_credentials">Trakt is not configured. Add your Client ID and Client Secret in Settings.</string>
-    <string name="trakt_credentials_help">1. Entra en trakt.tv con tu cuenta y abre la página de aplicaciones API (trakt.tv/oauth/applications).\n2. Crea una aplicación nueva y guarda.\n3. Copia el Client ID y el Client Secret que te muestra.\n4. Pégalos aquí. El secreto se queda solo en este dispositivo.</string>
+    <string name="trakt_credentials_help">1. Sign in at trakt.tv and open the API apps page (trakt.tv/oauth/applications).\n2. Create a new app and save it.\n3. Copy the Client ID and Client Secret it shows you.\n4. Paste them here. The secret stays on this device only.</string>
     <string name="trakt_credentials_client_id">Client ID</string>
     <string name="trakt_credentials_client_secret">Client Secret (optional; new Trakt apps do not have one)</string>
     <string name="trakt_credentials_hint">Paste the value</string>
@@ -1776,6 +1781,13 @@
     <string name="addon_installing">Installing</string>
     <string name="addon_install_btn">Install</string>
     <string name="addon_install_success">Installed %1$s</string>
+    <string name="addon_tracking_consent_title">Tracking addon</string>
+    <string name="addon_tracking_consent_body">%1$s is a tracking addon. Notflix will send it your activity: what you play, pause and stop with the playback position, what you add to or remove from your library, and what you mark as watched or unwatched. This data leaves Notflix and is handled by the addon\'s developer and the service it connects to.</string>
+    <string name="addon_tracking_consent_checkbox">I agree to share my watch activity and library with this addon</string>
+    <string name="addon_tracking_consent_checked">Checked</string>
+    <string name="addon_tracking_consent_unchecked">Not checked</string>
+    <string name="addon_tracking_consent_cancel">Cancel</string>
+    <string name="addon_tracking_consent_install">Install</string>
     <string name="addon_error_invalid_url">Enter a valid addon URL</string>
     <string name="addon_error_invalid_scheme">Addon URL must start with http or https</string>
     <string name="addon_installed_section">Installed</string>
@@ -1927,6 +1939,8 @@
     <string name="player_error_title">Playback Error</string>
     <string name="player_go_back">Go Back</string>
     <string name="player_switch_to_mpv">Switch to MPV Player</string>
+    <string name="player_play_without_audio">Play anyway without audio</string>
+    <string name="player_audio_unavailable_hint">The audio track of this stream cannot be decrypted because its DRM key is missing. You can still watch the video without audio.</string>
     <string name="player_report_issue">Report Issue</string>
     <string name="player_report_issue_sending">Sending playback report...</string>
     <string name="player_report_issue_sending_button">Sending...</string>

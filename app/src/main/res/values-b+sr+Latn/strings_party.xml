@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_pause_requested">Pauzirano sa telefona</string>
+    <string name="party_cinema_mode_title">Bioskopski režim</string>
+    <string name="party_cinema_mode_description">Sakriva čet i reakcije žurke preko videa.</string>
+</resources>

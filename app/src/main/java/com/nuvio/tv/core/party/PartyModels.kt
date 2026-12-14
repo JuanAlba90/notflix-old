@@ -4,6 +4,7 @@ import com.nuvio.tv.domain.model.ProxyHeaders
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamBadge
 import com.nuvio.tv.domain.model.StreamBehaviorHints
+import com.nuvio.tv.domain.model.toStreamClearKeys
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -54,6 +55,8 @@ data class PartyStream(
     @SerialName("binge_group") val bingeGroup: String? = null,
     @SerialName("stream_type") val streamType: String? = null,
     val badges: List<StreamBadge> = emptyList(),
+    // Guests need the host's ClearKey pairs to play the same stream.
+    @SerialName("clear_keys") val clearKeys: String? = null,
 ) {
     fun toStream(): Stream = Stream(
         name = name,
@@ -71,6 +74,7 @@ data class PartyStream(
             proxyHeaders = ProxyHeaders(request = headers, response = responseHeaders),
             videoSize = videoSize,
             filename = filename,
+            clearKeys = clearKeys.toStreamClearKeys(),
         ),
         addonName = addonName,
         addonLogo = addonLogo,
@@ -213,7 +217,18 @@ sealed interface PartyEvent {
     data object Ended : PartyEvent
     data class MediaChanged(val media: PartyMedia) : PartyEvent
     data class ControlChanged(val hostOnly: Boolean) : PartyEvent
+    data object PauseRequested : PartyEvent
 }
+
+/** Chat lines and reactions shown over the video. Both arrive as broadcasts: no backend change. */
+sealed interface PartyOverlayItem {
+    data class Chat(val name: String, val body: String) : PartyOverlayItem
+    data class Reaction(val emoji: String) : PartyOverlayItem
+}
+
+internal const val PARTY_REACTION_EVENT = "reaction"
+internal const val PARTY_PAUSE_EVENT = "pause_request"
+val PARTY_REACTIONS = listOf("❤️", "😂", "😱", "🔥", "👏")
 
 enum class PartyAction {
     Paused,

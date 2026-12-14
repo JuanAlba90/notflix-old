@@ -514,7 +514,8 @@ class StreamScreenViewModel @Inject constructor(
                                 fileIdx = cached.fileIdx,
                                 sources = cached.sources,
                                 contentLanguage = cached.contentLanguage ?: contentLanguage,
-                                audioDelayMs = cached.audioDelayMs
+                                audioDelayMs = cached.audioDelayMs,
+                                clearKeys = cached.clearKeys,
                             ),
                             showDirectAutoPlayOverlay = showOverlay || it.showDirectAutoPlayOverlay,
                             isDirectAutoPlayFlow = showOverlay || it.isDirectAutoPlayFlow
@@ -1613,7 +1614,8 @@ class StreamScreenViewModel @Inject constructor(
             sources = stream.sources,
             contentLanguage = contentLanguage,
             audioDelayMs = stream.behaviorHints?.audioDelayMs,
-            autoPlayAudioLanguage = stream.autoPlayAudioLanguage
+            autoPlayAudioLanguage = stream.autoPlayAudioLanguage,
+            clearKeys = stream.behaviorHints?.clearKeys,
         )
         StreamSidecarSubtitles.set(playbackUrlFor(playbackInfo), stream.subtitles)
 
@@ -1631,7 +1633,8 @@ class StreamScreenViewModel @Inject constructor(
                     bingeGroup = playbackInfo.bingeGroup,
                     contentLanguage = contentLanguage,
                     year = year,
-                    audioDelayMs = playbackInfo.audioDelayMs
+                    audioDelayMs = playbackInfo.audioDelayMs,
+                    clearKeys = playbackInfo.clearKeys,
                 )
             }
         }
@@ -2149,8 +2152,13 @@ data class StreamPlaybackInfo(
     val contentLanguage: String? = null,
     val audioDelayMs: Int? = null,
     val autoPlayAudioLanguage: String? = null,
+    /** ClearKey DRM pairs: only the internal player can be handed them. */
+    val clearKeys: String? = null,
     val isServerStream: Boolean = false
-)
+) {
+    /** A media server link or ClearKey keys cannot be handed to an external player. */
+    val forcesInternalPlayer: Boolean get() = isServerStream || clearKeys != null
+}
 
 private fun playbackUrlFor(playbackInfo: StreamPlaybackInfo): String? =
     playbackInfo.url?.takeIf { it.isNotBlank() }

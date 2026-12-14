@@ -1922,7 +1922,7 @@ internal fun MetaDetailsContent(
             com.nuvio.tv.data.trailer.matchesNotflixTrailerLanguage(it.lang, trailerLanguage)
         } else meta.trailers
     }
-    val hasTrailerSection = detailTrailers.any { !it.ytId.isNullOrBlank() }
+    val hasTrailerSection = detailTrailers.any { it.playbackKey != null }
     val showEpisodeImdbRatings = detailImdbRatingsVisibility.showEpisodeRatings
     val visibleEpisodeImdbRatings = remember(
         episodeImdbRatings,
@@ -2887,6 +2887,7 @@ internal fun MetaDetailsContent(
                             PeopleSectionTab.TRAILER -> {
                                 TrailerSection(
                                     trailers = detailTrailers,
+                                    fallbackThumbnail = meta.backdropUrl,
                                     listState = trailerListState,
                                     posterCardCornerRadius = posterCardCornerRadiusDp.dp,
                                     upFocusRequester = if (hasVisiblePeopleTabs) trailerTabFocusRequester else seasonDownFocusRequester ?: heroPlayFocusRequester,
@@ -2896,7 +2897,7 @@ internal fun MetaDetailsContent(
                                         else -> null
                                     },
                                     sectionFocusRequester = trailerSectionFocusRequester,
-                                    restoreTrailerId = if (restoreSharedTrailerFocusToken > 0) selectedSharedTrailer?.ytId else null,
+                                    restoreTrailerId = if (restoreSharedTrailerFocusToken > 0) selectedSharedTrailer?.playbackKey else null,
                                     restoreFocusToken = restoreSharedTrailerFocusToken,
                                     lastFocusedTrailerId = lastFocusedTrailerId,
                                     onLastFocusedTrailerIdChange = { lastFocusedTrailerId = it },

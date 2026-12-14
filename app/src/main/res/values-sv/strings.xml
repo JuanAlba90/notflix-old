@@ -1698,4 +1698,18 @@
     <string name="autosync_status_failed">Misslyckades</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">Spårningstillägg</string>
+    <string name="addon_tracking_consent_body">%1$s är ett spårningstillägg. Notflix skickar information till tillägget om vad du spelar upp, pausar och stoppar samt uppspelningspositionen, vad du lägger till i eller tar bort från biblioteket och vad du markerar som sett eller osett. Informationen skickas utanför Notflix och hanteras av tilläggets utvecklare och den tjänst som tillägget ansluter till.</string>
+    <string name="addon_tracking_consent_checkbox">Jag samtycker till att dela min visningsaktivitet och mitt bibliotek med det här tillägget</string>
+    <string name="addon_tracking_consent_checked">Markerat</string>
+    <string name="addon_tracking_consent_unchecked">Omarkerat</string>
+    <string name="addon_tracking_consent_cancel">Avbryt</string>
+    <string name="addon_tracking_consent_install">Installera</string>
+    <string name="player_play_without_audio">Spela upp utan ljud</string>
+    <string name="player_audio_unavailable_hint">Ljudspåret i den här strömmen kan inte dekrypteras eftersom DRM-nyckeln saknas. Du kan fortfarande se videon utan ljud.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Spela upp trailers automatiskt på detaljsidan och efter uppspelning. Kräver ett meta-tillägg med direkta trailerlänkar; YouTube-trailers stöds inte i den här versionen.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Spela upp en förhandsvisning av trailern för valt innehåll när den finns. Kräver ett meta-tillägg med direkta trailerlänkar; YouTube-trailers stöds inte i den här versionen.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Spela upp trailern i den utökade bakgrunden när den finns. Kräver ett meta-tillägg med direkta trailerlänkar; YouTube-trailers stöds inte i den här versionen.</string>
+    <string name="sub_on_rewind">Undertexter vid tillbakaspolning</string>
+    <string name="sub_on_rewind_desc">När undertexter är avstängda visas de vid ett hopp bakåt på upp till en minut tills du är tillbaka där du var</string>
 </resources>

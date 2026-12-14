@@ -2962,6 +2962,8 @@
     <string name="audio_enable_downmix_subtitle">Používa trasu downmixu cez FFmpeg. Vyžaduje Uprednostniť dekodéry aplikácie (FFmpeg). Keď je funkcia vypnutá, zvuk sa riadi pôvodnou trasou zariadenia/Androidu.</string>
     <string name="sub_strip_sdh">Odstrániť SDH titulky</string>
     <string name="sub_strip_sdh_desc">Skryť opisy zvukov a označenia rečníkov z textových titulkov</string>
+    <string name="sub_on_rewind">Titulky pri pretočení späť</string>
+    <string name="sub_on_rewind_desc">Keď sú titulky vypnuté, pretočenie späť najviac o minútu ich zobrazí, kým sa nevrátite tam, kde ste boli</string>
     <string name="autoplay_next_episode_fallback">Záložná možnosť pri zlyhaní binge skupiny</string>
     <string name="autoplay_next_episode_fallback_sub">Automaticky vybrať prvý dostupný stream, ak sa nenájde binge skupina; keď je možnosť vypnutá, zobrazí sa namiesto toho výber streamu.</string>
     <string name="layout_overall_ratings">Celkové hodnotenia</string>
@@ -3495,4 +3497,16 @@
     <string name="autosync_status_failed">Zlyhalo</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">Doplnok na sledovanie</string>
+    <string name="addon_tracking_consent_body">%1$s je doplnok na sledovanie. Notflix mu bude odosielať vašu aktivitu: čo prehrávate, pozastavíte a zastavíte s pozíciou prehrávania, čo pridáte do knižnice alebo z nej odstránite, a čo označíte ako pozreté alebo nepozreté. Tieto údaje opúšťajú Notflix a spracúva ich vývojár doplnku a služba, ku ktorej sa pripája.</string>
+    <string name="addon_tracking_consent_checkbox">Súhlasím so zdieľaním aktivity sledovania a knižnice s týmto doplnkom</string>
+    <string name="addon_tracking_consent_checked">Začiarknuté</string>
+    <string name="addon_tracking_consent_unchecked">Nezačiarknuté</string>
+    <string name="addon_tracking_consent_cancel">Zrušiť</string>
+    <string name="addon_tracking_consent_install">Inštalovať</string>
+    <string name="player_play_without_audio">Prehrať bez zvuku</string>
+    <string name="player_audio_unavailable_hint">Zvukovú stopu tohto streamu nemožno dešifrovať, pretože chýba kľúč DRM. Video môžete pozerať aj bez zvuku.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Automaticky prehrávať upútavky na obrazovkách detailov a po prehratí. Vyžaduje meta doplnok, ktorý vracia priame streamy upútaviek; upútavky z YouTube nie sú v tejto verzii podporované.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Prehrávať ukážku upútavky pre označený obsah, ak je k dispozícii. Vyžaduje meta doplnok, ktorý vracia priame streamy upútaviek; upútavky z YouTube nie sú v tejto verzii podporované.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Prehrávať upútavku v rozbalenom pozadí, ak je k dispozícii. Vyžaduje meta doplnok, ktorý vracia priame streamy upútaviek; upútavky z YouTube nie sú v tejto verzii podporované.</string>
 </resources>

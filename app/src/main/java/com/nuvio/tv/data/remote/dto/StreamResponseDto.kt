@@ -97,7 +97,8 @@ data class BehaviorHintsDto(
     @Json(name = "videoHash") val videoHash: String? = null,
     @Json(name = "videoSize") val videoSize: Long? = null,
     @Json(name = "filename") val filename: String? = null,
-    @Json(name = "audioDelayMs") val audioDelayMs: Double? = null
+    @Json(name = "audioDelayMs") val audioDelayMs: Double? = null,
+    @Json(name = "clearKeys") val clearKeys: Any? = null
 )
 
 @JsonClass(generateAdapter = true)

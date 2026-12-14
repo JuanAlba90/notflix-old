@@ -187,6 +187,14 @@ object PartyRepository {
         }
     }
 
+    fun sendReaction(emoji: String) {
+        PartyReactions.show(emoji)
+        scope.launch {
+            val party = _state.value.party ?: return@launch
+            runCatching { channel?.send(PartyReactions.REACTION_EVENT, PartyReactions.payload(party.memberId, emoji)) }
+        }
+    }
+
     fun publishPlayback(paused: Boolean, positionMs: Long, rate: Float) {
         val at = clock.nowMs()
         scope.launch { publish(paused = paused, positionMs = positionMs, rate = rate, waiting = false, at = at) }
@@ -371,6 +379,9 @@ object PartyRepository {
                     ?.takeIf { isShareableStreamUrl(it.url) }
             }
             "chat" -> PartyChat.receive(payload)
+            PartyReactions.REACTION_EVENT -> PartyReactions.receive(payload)
+            // A companion phone linked to this seat asks its screen to pause.
+            PartyReactions.PAUSE_EVENT -> if (PartyReactions.memberOf(payload) == party.memberId) _events.tryEmit(PartyEvent.PauseRequested)
         }
     }
 

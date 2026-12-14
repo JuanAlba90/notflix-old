@@ -2,6 +2,7 @@ package com.nuvio.tv.baselineprofile
 
 import androidx.benchmark.macro.junit4.BaselineProfileRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
@@ -21,7 +22,10 @@ class BaselineProfileGenerator {
 
     @Test
     fun generate() {
-        val targetPackage = "com.nuvio.tv"
+        // The full benchmark variant uses the Notflix id plus .debug. An explicit argument
+        // also permits collecting another variant without changing its application id.
+        val targetPackage = InstrumentationRegistry.getArguments().getString("targetPackage")
+            ?: "com.notflix.tv.debug"
         rule.collect(
             packageName = targetPackage,
             includeInStartupProfile = true
@@ -56,6 +60,13 @@ class BaselineProfileGenerator {
                 device.waitForIdle()
                 Thread.sleep(120)
             }
+            // Include the real expanded panel, not just the collapsed posters. This exceeds
+            // the longest approved dwell (2 s) plus the 180 ms opening, without changing it.
+            Thread.sleep(2_500)
+            device.pressDPadDown()
+            device.waitForIdle()
+            device.pressBack()
+            device.waitForIdle()
 
             // Scroll down through the rows to compile the vertical list and prefetch paths.
             repeat(6) {
@@ -80,6 +91,20 @@ class BaselineProfileGenerator {
             device.pressBack()
             device.waitForIdle()
             Thread.sleep(800)
+
+            // Include settings rendering and focus paths. Home's top navigation is kept
+            // visible by moving above the rows first; no setting value is changed.
+            repeat(12) { device.pressDPadUp() }
+            device.waitForIdle()
+            val settings = device.wait(Until.findObject(By.text(Pattern.compile("Settings", Pattern.CASE_INSENSITIVE))), 5_000)
+                ?: error("Settings navigation missing: profile collection did not cover Settings")
+            settings.click()
+            device.waitForIdle()
+            repeat(3) { device.pressDPadDown(); device.waitForIdle() }
+            device.pressDPadRight()
+            device.waitForIdle()
+            device.pressBack()
+            device.waitForIdle()
             } finally {
                 // Restore original locale.
                 if (originalLocale.isNotBlank()) {
