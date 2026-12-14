@@ -113,7 +113,13 @@ adb install Notflix-armeabi-v7a.apk
 
 ### iPhone・iPad
 
-iPhone・iPad 版は、一般公開の前に少人数でテストしています。協力していただける方は [r/NotflixTV](https://www.reddit.com/r/NotflixTV/) でお知らせください。パソコンからのサイドロード（AltStore または Sideloadly）が必要です。
+新しく登場したベータ版で、iOS 16.1 以降に対応しています。Notflix は App Store にはありません。ご自身の無料の Apple ID を使ってインストールします（脱獄は不要です）。**SideStore**、**AltStore**、**Sideloadly** で利用できます。SideStore または AltStore では、次のソースからアップデートが iPhone に届きます。
+
+```
+https://raw.githubusercontent.com/DaoeZ/notflix/main/ios/store.json
+```
+
+サイドロードが初めての方は、**[iPhone 向けステップバイステップガイド](https://github.com/DaoeZ/notflix/blob/main/ios/INSTALL.md)**（英語）をご覧ください。方法の選び方、7 日ごとの更新（自動化も可能）、よくあるトラブルについて説明しています。
 
 ## はじめに
 

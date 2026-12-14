@@ -113,7 +113,13 @@ Abre la [última versión](https://github.com/DaoeZ/notflix/releases/latest) en 
 
 ### iPhone y iPad
 
-La versión de iPhone y iPad se está probando con un grupo pequeño antes de sacarla para todos. Si quieres ayudar, pídelo en [r/NotflixTV](https://www.reddit.com/r/NotflixTV/). Hay que instalarla a mano desde un ordenador (AltStore o Sideloadly).
+Nueva y en beta, para iOS 16.1 o superior. Notflix no está en la App Store: se instala con tu propio Apple ID gratuito, sin jailbreak. Funciona con **SideStore**, **AltStore** y **Sideloadly**. Con SideStore o AltStore, cada actualización te llega al iPhone desde esta fuente:
+
+```
+https://raw.githubusercontent.com/DaoeZ/notflix/main/ios/store.json
+```
+
+¿Nunca has instalado así una app? Sigue la **[guía paso a paso para iPhone](https://github.com/DaoeZ/notflix/blob/main/ios/INSTALL.md)** (en inglés). Te ayuda a elegir método y explica cómo renovar cada 7 días (incluso automáticamente) y los problemas habituales.
 
 ## Primeros pasos
 

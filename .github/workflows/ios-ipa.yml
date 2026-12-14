@@ -26,7 +26,7 @@ concurrency:
 jobs:
   build:
     runs-on: xcode-27
-    timeout-minutes: ${{ inputs.release_build && 120 || 45 }}
+    timeout-minutes: ${{ inputs.release_build && 240 || 45 }}
     defaults:
       run:
         shell: bash

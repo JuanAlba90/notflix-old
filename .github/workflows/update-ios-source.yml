@@ -1,0 +1,127 @@
+# Adapted from NuvioMedia/NuvioMobile .github/workflows/update-store-source.yml (GPL-3.0).
+# When a release with exactly one unsigned .ipa is published, adds it to the
+# AltStore / SideStore sources: ios/store-beta.json always, ios/store.json only
+# for non-prerelease releases. Users add the raw URL of the source once and get
+# every update inside AltStore or SideStore. Name the asset Notflix.ipa: the
+# iPhone app's own update check looks for exactly that name.
+name: Update iOS sideload source
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to add to the iOS sources
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-sideload-source
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update iOS sources
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      RELEASE_BRANCH: ${{ github.event.repository.default_branch }}
+
+    steps:
+      - name: Check out default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Download and verify published IPA
+        id: ipa
+        run: |
+          release_json="${RUNNER_TEMP}/release.json"
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" > "${release_json}"
+
+          if [[ "$(jq -r '.draft' "${release_json}")" != "false" ]]; then
+            echo "Release ${RELEASE_TAG} is not public." >&2
+            exit 1
+          fi
+
+          mapfile -t ipa_names < <(jq -r '.assets[] | select(.name | endswith(".ipa")) | .name' "${release_json}")
+          if (( ${#ipa_names[@]} == 0 )); then
+            # TV/Android-only releases are normal: nothing to add.
+            echo "No IPA in ${RELEASE_TAG}; sources left unchanged."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if (( ${#ipa_names[@]} != 1 )); then
+            echo "Expected exactly one published IPA, found ${#ipa_names[@]}." >&2
+            exit 1
+          fi
+
+          ipa_name="${ipa_names[0]}"
+          mkdir -p source-assets
+          gh release download "${RELEASE_TAG}" --repo "${GITHUB_REPOSITORY}" --pattern "${ipa_name}" --dir source-assets
+
+          ipa_file="source-assets/${ipa_name}"
+          remote_size="$(jq -r --arg name "${ipa_name}" '.assets[] | select(.name == $name) | .size' "${release_json}")"
+          local_size="$(stat -c '%s' "${ipa_file}")"
+          if [[ "${remote_size}" != "${local_size}" ]]; then
+            echo "Published IPA size ${remote_size} does not match downloaded size ${local_size}." >&2
+            exit 1
+          fi
+          remote_digest="$(jq -r --arg name "${ipa_name}" '.assets[] | select(.name == $name) | .digest // empty' "${release_json}")"
+          local_digest="$(sha256sum "${ipa_file}" | awk '{print $1}')"
+          if [[ -n "${remote_digest}" && "${remote_digest}" != "sha256:${local_digest}" ]]; then
+            echo "Published IPA digest ${remote_digest} does not match sha256:${local_digest}." >&2
+            exit 1
+          fi
+          echo "name=${ipa_name}" >> "$GITHUB_OUTPUT"
+
+      - name: Update iOS sources
+        if: steps.ipa.outputs.skip != 'true'
+        env:
+          IPA_NAME: ${{ steps.ipa.outputs.name }}
+        run: |
+          release_json="${RUNNER_TEMP}/release.json"
+          release_notes="${RUNNER_TEMP}/release-notes.md"
+          ipa_name="${IPA_NAME}"
+          release_date="$(jq -r '.published_at // empty' "${release_json}")"
+          download_url="$(jq -r --arg name "${ipa_name}" '.assets[] | select(.name == $name) | .browser_download_url' "${release_json}")"
+
+          # Tags: 1.0.10 (stable), 1.0.11-beta.1 or ios-1.0.11-beta.1 (beta). The IPA carries
+          # the plain version, so strip the "ios-"/"v" prefix and any "-beta..." suffix.
+          release_version="${RELEASE_TAG#ios-}"
+          release_version="${release_version#v}"
+          release_version="${release_version%%-*}"
+          jq -rj '.body // ""' "${release_json}" > "${release_notes}"
+          sources=(ios/store-beta.json)
+          if [[ "$(jq -r '.prerelease' "${release_json}")" != "true" ]]; then
+            sources=(ios/store.json ios/store-beta.json)
+          fi
+          for source in "${sources[@]}"; do
+            python3 .github/scripts/update-ios-source.py \
+              --source "${source}" \
+              --ipa "source-assets/${ipa_name}" \
+              --release-notes "${release_notes}" \
+              --release-version "${release_version}" \
+              --release-date "${release_date}" \
+              --download-url "${download_url}"
+          done
+
+      - name: Commit iOS sources
+        if: steps.ipa.outputs.skip != 'true'
+        run: |
+          if [[ -z "$(git status --porcelain -- ios/store.json ios/store-beta.json)" ]]; then
+            echo "iOS sources are already current for ${RELEASE_TAG}."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ios/store.json ios/store-beta.json
+          git commit -m "chore(ios): add ${RELEASE_TAG} to sideload sources"
+          git push origin "HEAD:${RELEASE_BRANCH}"
