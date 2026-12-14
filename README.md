@@ -26,15 +26,14 @@ Notflix is a fan-made presentation layer for Nuvio. It keeps everything Nuvio do
 > [!IMPORTANT]
 > Notflix hosts, indexes and distributes **no content**. It only shows what the addons and services you set up return. It is an independent fan project, **not affiliated with any streaming service**, and not an official Nuvio release.
 
-## What's new in 1.0.8
+## What's new in 1.0.10
 
-- **Smarter "For You" algorithm (TV & Phone):** recommendations now interleave smoothly across your tastes instead of grouping into genre blocks, while keeping multi-match consensus hits on top.
-- **Custom Posters (RPDB / BetterPoster) everywhere:** fixed custom posters on personal rows (*My list*, *For you*, *Top 10*) on both TV and phone, and clearing a custom poster URL now syncs across devices.
-- **Continue Watching & sync fixes (TV & Phone):** finished series no longer stay stuck on the last episode during end credits (85% completion threshold), and removing a *Next up* show deletes its progress in Supabase so it stays removed across devices.
-- **MDBList OAuth fixed (TV & Phone):** connecting your MDBList account works out of the box again.
-- **Faster Next Episode & stronger Kids profiles:** parallel source lookup during the 5 s Netflix-style countdown (tap/OK to jump right in, *Skip outro* hides automatically), stricter age certification, hard-blocked mature genres for Kids tiers, and age-gated IMDb search on TV.
-- **TV:** fixed official profile avatars (Android TV 14 / Shield Pro), optional toggle to hide the *What to watch today?* button, genres + expandable descriptions + background source preloading in **Group Match**, fixed Ambient Mode fallback & catalog picker, and fixed squished Dislike button on detail screens.
-- **Phone:** fixed background downloads on Android 14/15/16 (WorkManager, VPN & mobile data) and fixed the **Trailers** tab on secondary profiles.
+- **Smarter search (TV & Phone):** finds what you mean even with typos, missing accents or punctuation.
+- **Subtitles:** translator notes in curly braces and leftover tags no longer show up, and the optional *subtitles on rewind* turns them on just for the bit you jump back over.
+- **"Up next" from 80 %**, Latin American Spanish trailers first, and ClearKey-protected streams now play.
+- **Tracking add-ons work:** add-ons that learn from what you watch get start, pause and stop events, once you give your consent.
+- **TV:** TrueHD audio no longer closes the app on 32-bit TVs, better MKV, DTS and M2TS handling, fixed profile screens and an updated mpv player.
+- **Phone:** Smart Downloads fetch the next episode on their own, whole seasons download in one go, downloads can go to the SD card, plus an optional floating bottom bar and pinch to zoom.
 
 1.0 brought the Android phone app and took the TV app out of beta. Full list in the [release notes](https://github.com/DaoeZ/notflix/releases/latest).
 
@@ -76,7 +75,7 @@ Notflix is a fan-made presentation layer for Nuvio. It keeps everything Nuvio do
 ### Android phones
 
 - **The Notflix look, built for touch.** Rotating banner, the same rows as on TV (including Top 10 in your country), *What to watch today?*, and title pages with logo, trailer, seasons, episodes, a recap of the previous season (from season 2 on) and Wikipedia reviews.
-- **Downloads** for compatible sources, including whole seasons, with *Wi-Fi only* on by default. **Smart Downloads** delete watched episodes and queue the next one within a storage limit. **Send to TV** copies a finished download to the TV app.
+- **Downloads** for compatible sources, including whole seasons, to internal storage or the SD card, with *Wi-Fi only* on by default. **Smart Downloads** delete watched episodes and queue the next one within a storage limit. **Send to TV** copies a finished download to the TV app.
 - **TV remote and keyboard** from the phone, and send a title or episode to the TV.
 - **Player** with labelled, customisable buttons, night mode, sleep timer, *Still watching?* and recommendations at the end.
 - **Syncs with the TV app.** With the same Nuvio account you share profiles, library, progress, hidden titles, age limits, Notflix settings and Trakt.
@@ -112,11 +111,16 @@ Open the [latest release](https://github.com/DaoeZ/notflix/releases/latest) on y
 
 > The TV app is not made for phones, and the phone app is not made for TVs. Install the right one on each device.
 
+### iPhone and iPad
+
+The iPhone and iPad version is being tested with a small group before it goes public. If you'd like to help, ask on [r/NotflixTV](https://www.reddit.com/r/NotflixTV/). You'll need to sideload it from a computer (AltStore or Sideloadly).
+
 ## First steps
 
 1. Sign in with a Nuvio account by scanning the QR code, or choose *Continue without account*. With an account, your addons, profiles, library and progress appear on every device. Stremio users can move their account to Nuvio with the guides on r/NuvioAddons and r/StremioAddons.
-2. Create a profile for each person, and a KIDS profile for the little ones.
-3. Optional: connect Trakt or Simkl with a code in *Settings → Connected accounts*. You can also add your own TMDB key there, and it takes priority over the built-in one.
+2. **Add a source add-on.** Notflix comes with no content: until you add one, Play only finds trailers. The pinned guide on [r/NotflixTV](https://www.reddit.com/r/NotflixTV/) walks you through it.
+3. Create a profile for each person, and a KIDS profile for the little ones.
+4. Optional: connect Trakt or Simkl with a code in *Settings → Connected accounts*. You can also add your own TMDB key there, and it takes priority over the built-in one.
 
 ## Build from source
 
