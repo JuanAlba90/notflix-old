@@ -117,7 +117,11 @@ def update_versions(app: dict, entry: dict) -> None:
         if existing_version == entry["version"] and existing_build == entry["buildVersion"]:
             continue
         if existing_version == entry["version"]:
-            raise ValueError(f"version {entry['version']} already exists with build {existing_build}")
+            # A rebuild of the same version replaces the older build, so the stores offer it as an update.
+            if not (str(existing_build).isdigit() and entry["buildVersion"].isdigit()
+                    and int(entry["buildVersion"]) > int(existing_build)):
+                raise ValueError(f"version {entry['version']} already exists with build {existing_build}")
+            continue
         if existing_build == entry["buildVersion"]:
             raise ValueError(f"build {entry['buildVersion']} already exists for version {existing_version}")
         retained.append(version)
