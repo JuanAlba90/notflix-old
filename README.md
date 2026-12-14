@@ -111,16 +111,6 @@ Open the [latest release](https://github.com/DaoeZ/notflix/releases/latest) on y
 
 > The TV app is not made for phones, and the phone app is not made for TVs. Install the right one on each device.
 
-### iPhone and iPad
-
-New and in beta, for iOS 16.1 or newer. Notflix isn't on the App Store: you install it with your own free Apple ID, no jailbreak. It works with **SideStore**, **AltStore** and **Sideloadly**. With SideStore or AltStore, every update reaches your iPhone from this source:
-
-```
-https://raw.githubusercontent.com/DaoeZ/notflix/main/ios/store.json
-```
-
-Never sideloaded before? Follow the **[step-by-step iPhone guide](https://github.com/DaoeZ/notflix/blob/main/ios/INSTALL.md)**. It helps you pick a method and covers refreshing every 7 days (even automatically) and common problems.
-
 ## First steps
 
 1. Sign in with a Nuvio account by scanning the QR code, or choose *Continue without account*. With an account, your addons, profiles, library and progress appear on every device. Stremio users can move their account to Nuvio with the guides on r/NuvioAddons and r/StremioAddons.
