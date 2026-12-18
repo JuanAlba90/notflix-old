@@ -24,7 +24,7 @@
           <div class="hero-copy">
             <p class="eyebrow">NOTFLIX PARA webOS</p>
             <h1>Tu cine,<br>en casa.</h1>
-            <p class="intro">Primera base de la aplicación para televisores LG.</p>
+            <p class="intro">Interfaz web independiente para televisores LG.</p>
             <button id="start-search" class="primary-button">Explorar</button>
           </div>
           <div class="hero-mark" aria-hidden="true">N</div>
@@ -34,7 +34,7 @@
           <div class="empty-state">
             <div class="empty-icon">▣</div>
             <h3>El catálogo todavía no está conectado</h3>
-            <p>Configura repositorios desde Ajustes. La ejecución de complementos y la reproducción se incorporarán después de validar la compatibilidad con webOS.</p>
+            <p>Los repositorios se pueden importar desde Ajustes. La ejecución de scrapers y la reproducción siguen pendientes de implementar.</p>
           </div>
         </section>
       </section>
@@ -51,19 +51,22 @@
         <h1>Ajustes</h1>
         <div class="settings-card">
           <h2>Repositorios de complementos</h2>
-          <p>Introduce la URL del manifest.json de un repositorio Nuvio o la URL de un repositorio externo compatible. Solo se inspeccionará su estructura; no se ejecutará código descargado.</p>
+          <p>Introduce la URL del manifest.json de un repositorio Nuvio. Se comprobará el manifiesto y se descargarán los archivos JavaScript declarados, pero no se ejecutarán.</p>
           <div class="repo-form">
-            <label for="repo-url">URL del repositorio</label>
-            <input id="repo-url" type="url" autocomplete="off" placeholder="https://ejemplo.com/manifest.json">
+            <label for="repo-url">URL del manifiesto</label>
+            <input id="repo-url" type="url" autocomplete="off" placeholder="https://servidor/manifest.json">
             <button id="add-repo" class="primary-button">Añadir repositorio</button>
           </div>
           <p id="repo-status" class="repo-status" role="status" aria-live="polite">No se han añadido repositorios.</p>
           <ul id="repo-list" class="repo-list"></ul>
+          <h2 class="scraper-heading">Scrapers importados</h2>
+          <p class="muted">Se muestra la información de los scrapers descargados. Esta versión aún no puede ejecutarlos.</p>
+          <ul id="scraper-list" class="repo-list"></ul>
         </div>
         <div class="settings-card">
           <h2>Compatibilidad</h2>
-          <p>Interfaz web sin dependencias externas y JavaScript conservador para navegadores antiguos. Las peticiones a repositorios requieren que el servidor permita CORS.</p>
-          <p class="setting-status"><span class="status-dot"></span> Base webOS 0.2.0</p>
+          <p>La carga de manifiestos necesita que el servidor permita CORS. El navegador del televisor no puede saltarse esa política de seguridad.</p>
+          <p class="setting-status"><span class="status-dot"></span> Base webOS 0.3.0</p>
         </div>
         <div class="settings-card">
           <h2>Reproducción</h2>
