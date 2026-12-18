@@ -4,32 +4,38 @@ Port independiente de la interfaz de Notflix para televisores LG webOS. Esta car
 
 ## Estado
 
-**0.1.0 — esqueleto inicial**
+**0.2.0 — gestor inicial de repositorios**
 
 - Aplicación web con manifiesto `appinfo.json`.
-- Interfaz inicial de TV en HTML/CSS.
+- Interfaz de TV en HTML/CSS.
 - Navegación básica con flechas y OK del mando.
 - Vistas Inicio, Buscar y Ajustes.
-- Sin dependencias JavaScript externas.
+- Alta e inspección de manifiestos de repositorios Nuvio y repositorios externos con `pluginLists`.
+- Persistencia local de la lista de repositorios.
+- No se ejecuta código de complementos descargado.
 
-Todavía no hay catálogo, autenticación, complementos, selección de fuentes ni reproducción. Los mensajes de la interfaz lo indican expresamente.
+## Compatibilidad de complementos
 
-## Arquitectura prevista
+El código Android de Notflix usa dos mecanismos distintos:
 
-La aplicación Android original utiliza componentes Android y bibliotecas empaquetadas como AAR (incluido el motor Nuvio y Media3/ExoPlayer). Esos componentes no se pueden cargar en el runtime web de webOS. El port debe implementar adaptadores web independientes:
+- Repositorios Nuvio con `manifest.json`, que describe scrapers.
+- Repositorios externos cuyo manifiesto puede incluir `pluginLists` apuntando a listas `plugins.json`.
 
-1. Catálogo y metadatos: cliente HTTP para APIs compatibles (por ejemplo TMDB, con clave configurada por el usuario).
-2. Complementos: estudiar los protocolos y formatos realmente utilizados por Notflix/Nuvio antes de implementar compatibilidad.
-3. Reproducción: elemento HTML5 video y APIs disponibles en la versión concreta de webOS; validar códecs, HLS/DASH, subtítulos y restricciones CORS en el televisor.
-4. Persistencia: almacenamiento local del navegador para preferencias no sensibles; credenciales con tratamiento específico y sin incluir secretos en el repositorio.
+El proyecto ejecuta complementos JavaScript mediante QuickJS y les proporciona APIs nativas (por ejemplo, transporte HTTP y utilidades de parsing). También carga extensiones CloudStream `.cs3` como DEX mediante `DexClassLoader`. El navegador webOS no puede ejecutar DEX ni reproduce automáticamente el entorno QuickJS/API nativa. La compatibilidad real requiere implementar un runtime web equivalente y adaptar sus APIs; no se debe ejecutar código remoto arbitrario en la página sin un modelo de seguridad.
 
-## Compatibilidad
+El gestor de repositorios de esta versión solo descarga e inspecciona JSON. No descarga ni ejecuta los archivos de los scrapers.
 
-El código evita sintaxis moderna innecesaria para aumentar las posibilidades de funcionar en navegadores antiguos. La compatibilidad real debe comprobarse en el navegador de destino: el número de versión de webOS no basta para garantizar soporte de cada API o códec.
+## CORS
+
+Las peticiones se realizan desde el navegador del televisor. El servidor del repositorio debe permitir solicitudes desde el origen de la aplicación mediante CORS. Si el servidor no lo permite, la lectura directa desde webOS fallará aunque la URL funcione en el navegador de un ordenador. No se incluye un proxy remoto.
+
+## Reproducción
+
+Todavía no hay catálogo, autenticación, ejecución de complementos, selección de fuentes ni reproducción. La siguiente fase debe validar las APIs del navegador y los códecs del televisor antes de elegir el reproductor.
 
 ## Prueba local
 
-Sirve esta carpeta desde un servidor HTTP local y abre `webos/index.html` en un navegador de escritorio para revisar la maquetación y la navegación con teclado. Para empaquetar e instalar en un televisor se necesitará el SDK/CLI de webOS TV y un paquete IPK firmado/instalable según el modo de desarrollador.
+Sirve esta carpeta desde un servidor HTTP local y abre `webos/index.html` en un navegador de escritorio para revisar la interfaz. Para instalar en un televisor se necesitará el SDK/CLI de webOS TV y un paquete IPK.
 
 ## Identificador
 
