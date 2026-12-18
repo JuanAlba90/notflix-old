@@ -18,7 +18,6 @@
       </nav>
       <div class="device-label">webOS TV</div>
     </header>
-
     <main>
       <section id="view-home" class="view active" aria-label="Inicio">
         <div class="hero">
@@ -35,27 +34,36 @@
           <div class="empty-state">
             <div class="empty-icon">▣</div>
             <h3>El catálogo todavía no está conectado</h3>
-            <p>La interfaz y la navegación del televisor ya están preparadas. El siguiente paso será conectar los servicios de catálogo y complementos compatibles.</p>
+            <p>Configura repositorios desde Ajustes. La ejecución de complementos y la reproducción se incorporarán después de validar la compatibilidad con webOS.</p>
           </div>
         </section>
       </section>
-
       <section id="view-search" class="view" aria-label="Buscar">
         <p class="eyebrow">DESCUBRIR</p>
         <h1>Buscar</h1>
         <label class="search-label" for="search-input">Título de película o serie</label>
-        <input id="search-input" type="text" autocomplete="off" placeholder="Escribe un título…" />
-        <p class="muted">La búsqueda se activará al conectar el proveedor de catálogo.</p>
+        <input id="search-input" type="text" autocomplete="off" placeholder="Escribe un título…">
+        <p class="muted">La búsqueda se activará cuando conectemos un catálogo.</p>
         <div id="search-feedback" role="status" aria-live="polite"></div>
       </section>
-
       <section id="view-settings" class="view" aria-label="Ajustes">
         <p class="eyebrow">PREFERENCIAS</p>
         <h1>Ajustes</h1>
         <div class="settings-card">
+          <h2>Repositorios de complementos</h2>
+          <p>Introduce la URL del manifest.json de un repositorio Nuvio o la URL de un repositorio externo compatible. Solo se inspeccionará su estructura; no se ejecutará código descargado.</p>
+          <div class="repo-form">
+            <label for="repo-url">URL del repositorio</label>
+            <input id="repo-url" type="url" autocomplete="off" placeholder="https://ejemplo.com/manifest.json">
+            <button id="add-repo" class="primary-button">Añadir repositorio</button>
+          </div>
+          <p id="repo-status" class="repo-status" role="status" aria-live="polite">No se han añadido repositorios.</p>
+          <ul id="repo-list" class="repo-list"></ul>
+        </div>
+        <div class="settings-card">
           <h2>Compatibilidad</h2>
-          <p>Interfaz web HTML, CSS y JavaScript sin dependencias externas. Código escrito con sintaxis conservadora para el navegador integrado de webOS.</p>
-          <p class="setting-status"><span class="status-dot"></span> Base webOS 0.1.0</p>
+          <p>Interfaz web sin dependencias externas y JavaScript conservador para navegadores antiguos. Las peticiones a repositorios requieren que el servidor permita CORS.</p>
+          <p class="setting-status"><span class="status-dot"></span> Base webOS 0.2.0</p>
         </div>
         <div class="settings-card">
           <h2>Reproducción</h2>
@@ -66,6 +74,7 @@
     <footer><span>NOTFLIX</span><span>Proyecto comunitario · webOS</span></footer>
   </div>
   <script src="js/remote.js"></script>
+  <script src="js/repos.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
