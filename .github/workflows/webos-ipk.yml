@@ -71,7 +71,7 @@ jobs:
             comments: false,
             compact: true
           });
-          fs.writeFileSync('webos/vendor/quickjs.bundle.js', output.code + '\\n');
+          fs.writeFileSync('webos/vendor/quickjs.bundle.js', output.code + '\n');
           console.log('QuickJS asm.js bundle:', fs.statSync('webos/vendor/quickjs.bundle.js').size, 'bytes');
           NODE
 
