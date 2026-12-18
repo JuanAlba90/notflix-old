@@ -7,6 +7,7 @@ Port independiente de la interfaz Android, orientado a webOS TV 4.x (Chromium 53
 - Importación y almacenamiento de manifiestos Nuvio y código de scrapers.
 - Búsqueda de películas y series en TMDB, con resultados, carteles y ficha básica.
 - Configuración local de una API key TMDB desde Ajustes.
+- Aviso de atribución y sección de créditos TMDB; falta incorporar el archivo del logotipo oficial aprobado.
 - Reproductor de prueba HTML5 con URL directa MP4/HLS, controles nativos y mensajes de error.
 
 ## TMDB
