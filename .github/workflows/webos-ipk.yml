@@ -105,7 +105,7 @@ jobs:
           files: dist/*.ipk
 
       - name: Generate Homebrew Channel repository index
-        if: github.event_name == 'workflow_dispatch' && inputs.publish == true
+        if: success() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
         env:
           IPK_NAME: ${{ steps.package.outputs.ipk_name }}
           IPK_SHA256: ${{ steps.package.outputs.ipk_sha256 }}
