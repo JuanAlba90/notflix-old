@@ -8,6 +8,12 @@ on:
       - "webos/**"
       - ".github/workflows/webos-ipk.yml"
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publicar release e índice de Homebrew Channel"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -82,6 +88,7 @@ jobs:
           echo "ipk_size=$(stat -c '%s' "$IPK")" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish == true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: webos-${{ github.run_number }}
@@ -91,6 +98,7 @@ jobs:
           files: dist/*.ipk
 
       - name: Generate Homebrew Channel repository index
+        if: github.event_name == 'workflow_dispatch' && inputs.publish == true
         env:
           IPK_NAME: ${{ steps.package.outputs.ipk_name }}
           IPK_SHA256: ${{ steps.package.outputs.ipk_sha256 }}
@@ -130,6 +138,7 @@ jobs:
           NODE
 
       - name: Publish repository index to webos-port
+        if: github.event_name == 'workflow_dispatch' && inputs.publish == true
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
