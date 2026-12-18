@@ -1,4 +1,4 @@
-name: Build webOS IPK
+name: Build and publish webOS IPK
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   package:
@@ -18,6 +18,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: webos-port
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -33,13 +36,81 @@ jobs:
           node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("webos/appinfo.json","utf8")); for (const p of [a.main,a.icon]) { if (!p || !fs.existsSync("webos/"+p)) throw new Error("Missing app resource: "+p); } if (a.type !== "web") throw new Error("Expected a web app"); console.log(a.id, a.version);'
 
       - name: Package IPK
+        id: package
+        shell: bash
         run: |
           mkdir -p dist
           ares-package --no-minify webos --outdir dist
-          test -n "$(find dist -maxdepth 1 -type f -name '*.ipk' -print -quit)"
-          ares-package --info "$(find dist -maxdepth 1 -type f -name '*.ipk' -print -quit)"
+          IPK="$(find dist -maxdepth 1 -type f -name '*.ipk' -print -quit)"
+          test -n "$IPK"
+          ares-package --info "$IPK"
+          echo "ipk_path=$IPK" >> "$GITHUB_OUTPUT"
+          echo "ipk_name=$(basename "$IPK")" >> "$GITHUB_OUTPUT"
+          echo "ipk_sha256=$(sha256sum "$IPK" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "ipk_size=$(stat -c '%s' "$IPK")" >> "$GITHUB_OUTPUT"
 
-      - name: Upload installable package
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: webos-${{ fromJSON('"') }}${{ github.run_number }}
+          name: Notflix webOS build ${{ github.run_number }}
+          prerelease: true
+          generate_release_notes: true
+          files: dist/*.ipk
+
+      - name: Generate Homebrew Channel repository index
+        env:
+          IPK_NAME: ${{ steps.package.outputs.ipk_name }}
+          IPK_SHA256: ${{ steps.package.outputs.ipk_sha256 }}
+          IPK_SIZE: ${{ steps.package.outputs.ipk_size }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const app = JSON.parse(fs.readFileSync('webos/appinfo.json', 'utf8'));
+          const releaseBase = 'https://github.com/JuanAlba90/notflix/releases/download/webos-' + process.env.RUN_NUMBER;
+          const iconUri = 'https://raw.githubusercontent.com/JuanAlba90/notflix/webos-port/webos/icon.png';
+          const description = 'Port webOS de Notflix. Incluye catálogo TMDB y reproductor HTML5 de prueba. La ejecución de scrapers todavía no está implementada.';
+          const manifest = {
+            id: app.id,
+            version: app.version,
+            type: 'web',
+            title: app.title,
+            appDescription: description,
+            iconUri,
+            sourceUrl: 'https://github.com/JuanAlba90/notflix',
+            rootRequired: false,
+            ipkUrl: releaseBase + '/' + encodeURIComponent(process.env.IPK_NAME),
+            ipkHash: { sha256: process.env.IPK_SHA256 },
+            ipkSize: Number(process.env.IPK_SIZE)
+          };
+          const repository = {
+            paging: { page: 1, count: 1, maxPage: 1, itemsTotal: 1 },
+            packages: [{
+              id: app.id,
+              title: app.title,
+              iconUri,
+              shortDescription: description,
+              manifest
+            }]
+          };
+          fs.writeFileSync('webos/repository.json', JSON.stringify(repository, null, 2) + '\n');
+          NODE
+
+      - name: Publish repository index to webos-port
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add webos/repository.json
+          if git diff --cached --quiet; then
+            echo "Repository index is already current"
+          else
+            git commit -m "[skip ci] Update Homebrew Channel repository index"
+            git push origin HEAD:webos-port
+          fi
+
+      - name: Upload installable package artifact
         uses: actions/upload-artifact@v4
         with:
           name: notflix-webos-ipk
