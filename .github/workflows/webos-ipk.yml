@@ -95,7 +95,7 @@ jobs:
           echo "ipk_size=$(stat -c '%s' "$IPK")" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub release
-        if: github.event_name == 'workflow_dispatch' && inputs.publish == true
+        if: success() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
         uses: softprops/action-gh-release@v2
         with:
           tag_name: webos-${{ github.run_number }}
