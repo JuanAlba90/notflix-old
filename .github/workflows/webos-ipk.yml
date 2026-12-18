@@ -47,8 +47,15 @@ jobs:
             @babel/preset-env@7
           ln -s "$PWD/.runtime-build/node_modules" node_modules
           .runtime-build/node_modules/.bin/esbuild webos/runtime/quickjs-entry.js \
-            --bundle --format=iife --platform=browser --target=esnext \
+            --bundle --format=iife --platform=browser --target=esnext \\
+            --alias:module=./webos/runtime/node-module-shim.js \\
             --outfile=.runtime-build/quickjs.bundle.js
+          if grep -Eq 'import\\(["\\x27]module["\\x27]\\)' .runtime-build/quickjs.bundle.js; then
+            echo "Node built-in module import remains in browser bundle"
+            exit 1
+          fi
+          grep -q "Node.js require is unavailable" .runtime-build/quickjs.bundle.js
+          node --check .runtime-build/quickjs.bundle.js
           mkdir -p webos/vendor
           cp .runtime-build/node_modules/@jitl/quickjs-asmjs-mjs-release-sync/LICENSE webos/vendor/QUICKJS-LICENSE.txt
           cp .runtime-build/node_modules/quickjs-emscripten-core/LICENSE webos/vendor/QUICKJS-EMSCRIPTEN-LICENSE.txt
