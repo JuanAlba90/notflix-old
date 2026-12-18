@@ -30,6 +30,35 @@ jobs:
       - name: Install webOS TV CLI
         run: npm install --global @webos-tools/cli
 
+      - name: Build QuickJS asm.js runtime for Chromium 53
+        shell: bash
+        run: |
+          npm install --prefix .runtime-build --no-save --no-audit --no-fund \
+            quickjs-emscripten-core@0.32.0 \
+            @jitl/quickjs-asmjs-mjs-release-sync@0.32.0 \
+            esbuild@0.25.0 \
+            @babel/core@7 \
+            @babel/preset-env@7
+          .runtime-build/node_modules/.bin/esbuild webos/runtime/quickjs-entry.js \
+            --bundle --format=iife --platform=browser --target=esnext \
+            --outfile=.runtime-build/quickjs.bundle.js
+          mkdir -p webos/vendor
+          node <<'NODE'
+          const fs = require('fs');
+          const babel = require('./.runtime-build/node_modules/@babel/core');
+          const input = fs.readFileSync('.runtime-build/quickjs.bundle.js', 'utf8');
+          const output = babel.transformSync(input, {
+            presets: [[require('./.runtime-build/node_modules/@babel/preset-env'), {
+              targets: { chrome: '53' },
+              modules: false
+            }]],
+            comments: false,
+            compact: true
+          });
+          fs.writeFileSync('webos/vendor/quickjs.bundle.js', output.code + '\\n');
+          console.log('QuickJS asm.js bundle:', fs.statSync('webos/vendor/quickjs.bundle.js').size, 'bytes');
+          NODE
+
       - name: Validate app metadata and entry files
         shell: bash
         run: |
