@@ -4,7 +4,7 @@ function row(name,ok,detail){var item=d.createElement("div");var label=d.createE
 function testAsync(){try{new Function("return (async function(){ return 1; })");return true;}catch(e){return false;}}
 function testStorage(){try{var store=w.localStorage;var key="notflix.runtime.test";store.setItem(key,"1");store.removeItem(key);return true;}catch(e){return false;}}
 function run(){var target=el("runtime-results");var video=d.createElement("video");var results=[
-["WebAssembly",typeof w.WebAssembly!=="undefined","necesario para QuickJS-WASM"],
+["WebAssembly",typeof w.WebAssembly!=="undefined","no necesario para el motor QuickJS asm.js integrado"],
 ["Funciones async/await",testAsync(),"sintaxis usada por el runtime Nuvio"],
 ["Fetch API",typeof w.fetch==="function","alternativa a XMLHttpRequest"],
 ["Promise",typeof w.Promise==="function","operaciones asíncronas"],
