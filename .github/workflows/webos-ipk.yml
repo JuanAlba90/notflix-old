@@ -41,6 +41,7 @@ jobs:
             @babel/preset-env@7
           .runtime-build/node_modules/.bin/esbuild webos/runtime/quickjs-entry.js \
             --bundle --format=iife --platform=browser --target=esnext \
+            --node-path=.runtime-build/node_modules \
             --outfile=.runtime-build/quickjs.bundle.js
           mkdir -p webos/vendor
           cp .runtime-build/node_modules/@jitl/quickjs-asmjs-mjs-release-sync/LICENSE webos/vendor/QUICKJS-LICENSE.txt
