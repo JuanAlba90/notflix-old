@@ -1,0 +1,31 @@
+{
+  "paging": {
+    "page": 1,
+    "count": 1,
+    "maxPage": 1,
+    "itemsTotal": 1
+  },
+  "packages": [
+    {
+      "id": "com.juanalba.notflixwebos",
+      "title": "Notflix",
+      "iconUri": "https://raw.githubusercontent.com/JuanAlba90/notflix/webos-port/webos/icon.png",
+      "shortDescription": "Port webOS de Notflix. Incluye catálogo TMDB y reproductor HTML5 de prueba. La ejecución de scrapers todavía no está implementada.",
+      "manifest": {
+        "id": "com.juanalba.notflixwebos",
+        "version": "0.5.1",
+        "type": "web",
+        "title": "Notflix",
+        "appDescription": "Port webOS de Notflix. Incluye catálogo TMDB y reproductor HTML5 de prueba. La ejecución de scrapers todavía no está implementada.",
+        "iconUri": "https://raw.githubusercontent.com/JuanAlba90/notflix/webos-port/webos/icon.png",
+        "sourceUrl": "https://github.com/JuanAlba90/notflix",
+        "rootRequired": false,
+        "ipkUrl": "https://github.com/JuanAlba90/notflix/releases/download/webos-3/com.juanalba.notflixwebos_0.5.1_all.ipk",
+        "ipkHash": {
+          "sha256": "49283c121067e029d2b8e500567a31449dc5fa8138a0c3fc5bc6dddbae6ce934"
+        },
+        "ipkSize": 12964
+      }
+    }
+  ]
+}
