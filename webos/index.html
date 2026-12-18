@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Notflix para webOS TV">
+  <title>Notflix</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand" aria-label="Notflix">NOTFLIX<span>.</span></div>
+      <nav id="main-nav" aria-label="Navegación principal">
+        <button class="nav-item focused" data-view="home">Inicio</button>
+        <button class="nav-item" data-view="search">Buscar</button>
+        <button class="nav-item" data-view="settings">Ajustes</button>
+      </nav>
+      <div class="device-label">webOS TV</div>
+    </header>
+
+    <main>
+      <section id="view-home" class="view active" aria-label="Inicio">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">NOTFLIX PARA webOS</p>
+            <h1>Tu cine,<br>en casa.</h1>
+            <p class="intro">Primera base de la aplicación para televisores LG.</p>
+            <button id="start-search" class="primary-button">Explorar</button>
+          </div>
+          <div class="hero-mark" aria-hidden="true">N</div>
+        </div>
+        <section class="content-section">
+          <h2>Tu biblioteca</h2>
+          <div class="empty-state">
+            <div class="empty-icon">▣</div>
+            <h3>El catálogo todavía no está conectado</h3>
+            <p>La interfaz y la navegación del televisor ya están preparadas. El siguiente paso será conectar los servicios de catálogo y complementos compatibles.</p>
+          </div>
+        </section>
+      </section>
+
+      <section id="view-search" class="view" aria-label="Buscar">
+        <p class="eyebrow">DESCUBRIR</p>
+        <h1>Buscar</h1>
+        <label class="search-label" for="search-input">Título de película o serie</label>
+        <input id="search-input" type="text" autocomplete="off" placeholder="Escribe un título…" />
+        <p class="muted">La búsqueda se activará al conectar el proveedor de catálogo.</p>
+        <div id="search-feedback" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="view-settings" class="view" aria-label="Ajustes">
+        <p class="eyebrow">PREFERENCIAS</p>
+        <h1>Ajustes</h1>
+        <div class="settings-card">
+          <h2>Compatibilidad</h2>
+          <p>Interfaz web HTML, CSS y JavaScript sin dependencias externas. Código escrito con sintaxis conservadora para el navegador integrado de webOS.</p>
+          <p class="setting-status"><span class="status-dot"></span> Base webOS 0.1.0</p>
+        </div>
+        <div class="settings-card">
+          <h2>Reproducción</h2>
+          <p>El reproductor todavía no está conectado. Antes de implementarlo comprobaremos los formatos y códecs que admite el navegador de tu LG B9.</p>
+        </div>
+      </section>
+    </main>
+    <footer><span>NOTFLIX</span><span>Proyecto comunitario · webOS</span></footer>
+  </div>
+  <script src="js/remote.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
