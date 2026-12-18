@@ -1,0 +1,9 @@
+{
+  "id": "com.juanalba.notflixwebos",
+  "version": "0.1.0",
+  "vendor": "JuanAlba90",
+  "type": "web",
+  "main": "index.html",
+  "title": "Notflix",
+  "icon": "icon.png"
+}
