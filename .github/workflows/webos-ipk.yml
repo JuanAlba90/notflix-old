@@ -1,0 +1,48 @@
+name: Build webOS IPK
+
+on:
+  push:
+    branches:
+      - webos-port
+    paths:
+      - "webos/**"
+      - ".github/workflows/webos-ipk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install webOS TV CLI
+        run: npm install --global @webos-tools/cli
+
+      - name: Validate app metadata and entry files
+        shell: bash
+        run: |
+          node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("webos/appinfo.json","utf8")); for (const p of [a.main,a.icon]) { if (!p || !fs.existsSync("webos/"+p)) throw new Error("Missing app resource: "+p); } if (a.type !== "web") throw new Error("Expected a web app"); console.log(a.id, a.version);'
+
+      - name: Package IPK
+        run: |
+          mkdir -p dist
+          ares-package --no-minify webos --outdir dist
+          test -n "$(find dist -maxdepth 1 -type f -name '*.ipk' -print -quit)"
+          ares-package --info "$(find dist -maxdepth 1 -type f -name '*.ipk' -print -quit)"
+
+      - name: Upload installable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: notflix-webos-ipk
+          path: dist/*.ipk
+          if-no-files-found: error
+          retention-days: 30
