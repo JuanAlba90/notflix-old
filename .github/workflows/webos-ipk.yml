@@ -43,6 +43,8 @@ jobs:
             --bundle --format=iife --platform=browser --target=esnext \
             --outfile=.runtime-build/quickjs.bundle.js
           mkdir -p webos/vendor
+          cp .runtime-build/node_modules/@jitl/quickjs-asmjs-mjs-release-sync/LICENSE webos/vendor/QUICKJS-LICENSE.txt
+          cp .runtime-build/node_modules/quickjs-emscripten-core/LICENSE webos/vendor/QUICKJS-EMSCRIPTEN-LICENSE.txt
           node <<'NODE'
           const fs = require('fs');
           const babel = require('./.runtime-build/node_modules/@babel/core');
@@ -99,7 +101,7 @@ jobs:
           const app = JSON.parse(fs.readFileSync('webos/appinfo.json', 'utf8'));
           const releaseBase = 'https://github.com/JuanAlba90/notflix/releases/download/webos-' + process.env.RUN_NUMBER;
           const iconUri = 'https://raw.githubusercontent.com/JuanAlba90/notflix/webos-port/webos/icon.png';
-          const description = 'Port webOS de Notflix. Incluye catálogo TMDB y reproductor HTML5 de prueba. La ejecución de scrapers todavía no está implementada.';
+          const description = 'Port webOS de Notflix con catálogo TMDB, reproductor HTML5 y motor QuickJS asm.js experimental. La ejecución de scrapers Nuvio todavía no está habilitada.';
           const manifest = {
             id: app.id,
             version: app.version,
