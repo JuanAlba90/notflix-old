@@ -1,7 +1,7 @@
 .scraper-heading { margin-top: 30px !important; }
 .repo-form { margin-top: 20px; }
 .repo-form label { display: block; color: #bbb; margin-bottom: 12px; }
-#repo-url { display: block; width: min(720px, 85%); background: #171717; color: white; border: 1px solid #555; border-radius: 5px; padding: 15px 17px; font-size: 20px; }
+#repo-url { display: block; width: 85%; max-width: 720px; background: #171717; color: white; border: 1px solid #555; border-radius: 5px; padding: 15px 17px; font-size: 20px; }
 .repo-status { margin-top: 16px !important; color: #ddd !important; }
 .repo-list { list-style: none; padding: 0; margin: 12px 0 0; }
 .repo-list li { padding: 13px 15px; margin-top: 8px; border: 1px solid #333; border-radius: 5px; background: #101010; }
