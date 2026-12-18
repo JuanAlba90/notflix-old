@@ -145,7 +145,7 @@ jobs:
           NODE
 
       - name: Publish repository index to webos-port
-        if: github.event_name == 'workflow_dispatch' && inputs.publish == true
+        if: success() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
