@@ -1,7 +1,5 @@
 (function (window, document) {
   "use strict";
-
-  var nav = document.getElementById("main-nav");
   var views = document.querySelectorAll(".view");
   var navButtons = document.querySelectorAll(".nav-item");
 
@@ -16,36 +14,26 @@
     window.NotflixRemote.index = 0;
     window.NotflixRemote.refresh();
     if (name === "search") {
-      var input = document.getElementById("search-input");
-      if (input) {
-        input.focus();
-      }
+      document.getElementById("search-input").focus();
     }
   }
 
-  nav.addEventListener("click", function (event) {
-    var target = event.target;
-    var name = target.getAttribute("data-view");
-    if (name) {
-      showView(name);
-    }
+  document.getElementById("main-nav").addEventListener("click", function (event) {
+    var name = event.target.getAttribute("data-view");
+    if (name) { showView(name); }
   });
-
   document.getElementById("start-search").addEventListener("click", function () {
     showView("search");
   });
-
   document.getElementById("search-input").addEventListener("keydown", function (event) {
-    var key = event.keyCode || event.which;
-    if (key === 13) {
+    if ((event.keyCode || event.which) === 13) {
       document.getElementById("search-feedback").textContent = "La búsqueda estará disponible cuando conectemos el catálogo.";
       event.preventDefault();
     }
   });
-
   document.addEventListener("keydown", function (event) {
     var key = event.keyCode || event.which;
-    if (key === 461 || key ===  BrowserBackKey()) {
+    if (key === 461 || key === 8) {
       if (document.getElementById("view-search").className.indexOf("active") !== -1 ||
           document.getElementById("view-settings").className.indexOf("active") !== -1) {
         showView("home");
@@ -55,12 +43,8 @@
     }
     window.NotflixRemote.handleKey(event);
   });
-
-  function BrowserBackKey() {
-    return 8;
-  }
-
   window.addEventListener("load", function () {
     showView("home");
+    window.NotflixRepositories.init();
   });
 }(window, document));
