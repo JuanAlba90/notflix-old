@@ -1,6 +1,8 @@
 (function (window, document) {
   "use strict";
-  var STORAGE_KEY = "notflix.webos.repositories";
+  var STORAGE_KEY = "notflix.webos.repositories.v2";
+  var MAX_PLUGIN_CODE_CHARS = 350000;
+
   function readStored() {
     try {
       var value = window.localStorage.getItem(STORAGE_KEY);
@@ -8,10 +10,16 @@
     } catch (e) { return []; }
   }
   function save(items) {
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
-    catch (e) { setStatus("No se pudo guardar la lista en el almacenamiento local."); }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      return true;
+    } catch (e) {
+      setStatus("No se pudo guardar: el almacenamiento local del televisor puede estar lleno.");
+      return false;
+    }
   }
   function setStatus(message) { document.getElementById("repo-status").textContent = message; }
+  function trim(value) { return String(value || "").replace(/^\s+|\s+$/g, ""); }
   function validUrl(value) { return /^https?:\/\//i.test(value); }
   function getJson(url, done) {
     var completed = false;
@@ -29,12 +37,28 @@
         try { finish(null, JSON.parse(xhr.responseText)); }
         catch (e) { finish(new Error("La respuesta no contiene JSON válido.")); }
       } else {
-        finish(new Error("HTTP " + xhr.status + ". Comprueba la URL y los permisos CORS del servidor."));
+        finish(new Error("HTTP " + xhr.status + ". Comprueba la URL y los permisos CORS."));
       }
     };
-    xhr.onerror = function () { finish(new Error("No se pudo acceder al repositorio. Puede ser un bloqueo CORS o un error de red.")); };
-    xhr.ontimeout = function () { finish(new Error("Tiempo de espera agotado al consultar el repositorio.")); };
+    xhr.onerror = function () { finish(new Error("Error de red o bloqueo CORS del servidor.")); };
+    xhr.ontimeout = function () { finish(new Error("Tiempo de espera agotado.")); };
     try { xhr.send(null); } catch (e) { finish(e); }
+  }
+  function getText(url, done) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", url, true);
+    xhr.timeout = 20000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) { return; }
+      if (xhr.status >= 200 && xhr.status < 300) {
+        if (xhr.responseText.length > MAX_PLUGIN_CODE_CHARS) {
+          done(new Error("El archivo supera el límite de tamaño de esta versión."));
+        } else { done(null, xhr.responseText); }
+      } else { done(new Error("HTTP " + xhr.status + " al descargar " + url)); }
+    };
+    xhr.onerror = function () { done(new Error("No se pudo descargar " + url + ". Puede ser CORS.")); };
+    xhr.ontimeout = function () { done(new Error("Tiempo agotado al descargar " + url)); };
+    try { xhr.send(null); } catch (e) { done(e); }
   }
   function resolveUrl(base, relative) {
     if (/^https?:\/\//i.test(relative)) { return relative; }
@@ -44,63 +68,114 @@
     if (relative.charAt(0) === "/") { return anchor.protocol + "//" + anchor.host + relative; }
     return root + relative;
   }
-  function inspectRepo(url, done) {
-    getJson(url, function (error, data) {
-      if (error) { done(error); return; }
-      if (data && data.name && data.version && Object.prototype.toString.call(data.scrapers) === "[object Array]") {
-        done(null, { name: data.name, url: url, format: "Manifiesto Nuvio", version: data.version, scraperCount: data.scrapers.length });
-        return;
-      }
-      if (data && data.name && Object.prototype.toString.call(data.pluginLists) === "[object Array]") {
-        inspectPluginLists(url, data, done);
-        return;
-      }
-      if (Object.prototype.toString.call(data) === "[object Array]") {
-        done(null, { name: url.split("/").pop(), url: url, format: "Lista externa", version: "", scraperCount: data.length });
-        return;
-      }
-      done(new Error("Formato no reconocido. Se esperaba un manifest Nuvio, un manifest externo con pluginLists o una lista JSON."));
-    });
-  }
-  function inspectPluginLists(baseUrl, manifest, done) {
-    var urls = manifest.pluginLists;
-    var remaining = urls.length;
-    var total = 0;
-    var failures = [];
+  function supportsWebPlatform(info) {
+    var supported = info.supportedPlatforms || [];
+    var disabled = info.disabledPlatforms || [];
     var i;
-    if (!remaining) { done(new Error("El manifest externo no contiene listas de complementos.")); return; }
-    for (i = 0; i < urls.length; i += 1) {
-      (function (listUrl) {
-        getJson(resolveUrl(baseUrl, listUrl), function (error, entries) {
-          if (error) { failures.push(listUrl + ": " + error.message); }
-          else if (Object.prototype.toString.call(entries) === "[object Array]") { total += entries.length; }
-          else { failures.push(listUrl + ": la respuesta no es una lista JSON."); }
+    if (supported.length) {
+      var found = false;
+      for (i = 0; i < supported.length; i += 1) {
+        if (String(supported[i]).toLowerCase() === "webos" || String(supported[i]).toLowerCase() === "web") { found = true; }
+      }
+      if (!found) { return false; }
+    }
+    for (i = 0; i < disabled.length; i += 1) {
+      if (String(disabled[i]).toLowerCase() === "webos") { return false; }
+    }
+    return true;
+  }
+  function fetchScrapers(manifestUrl, manifest, done) {
+    if (!manifest || !manifest.name || !manifest.version || Object.prototype.toString.call(manifest.scrapers) !== "[object Array]" || !manifest.scrapers.length) {
+      done(new Error("El manifiesto no cumple el formato Nuvio: necesita name, version y scrapers[]."));
+      return;
+    }
+    var baseUrl = manifestUrl.substring(0, manifestUrl.lastIndexOf("/") + 1);
+    var candidates = [];
+    var i;
+    for (i = 0; i < manifest.scrapers.length; i += 1) {
+      if (supportsWebPlatform(manifest.scrapers[i]) && manifest.scrapers[i].enabled !== false) {
+        candidates.push(manifest.scrapers[i]);
+      }
+    }
+    if (!candidates.length) {
+      done(null, { name: manifest.name, version: manifest.version, description: manifest.description || "", url: manifestUrl, scrapers: [] });
+      return;
+    }
+    var remaining = candidates.length;
+    var loaded = [];
+    var errors = [];
+    for (i = 0; i < candidates.length; i += 1) {
+      (function (info) {
+        if (!info.id || !info.name || !info.filename) {
+          errors.push("Entrada sin id, name o filename.");
           remaining -= 1;
-          if (remaining === 0) {
-            if (failures.length) { done(new Error("No se pudieron comprobar todas las listas: " + failures.join(" | "))); }
-            else { done(null, { name: manifest.name, url: baseUrl, format: "Repositorio externo", version: "", scraperCount: total, description: manifest.description || "" }); }
+          if (!remaining) { finish(); }
+          return;
+        }
+        var codeUrl = validUrl(info.filename) ? info.filename : resolveUrl(baseUrl, info.filename);
+        getText(codeUrl, function (error, code) {
+          if (error) { errors.push(info.name + ": " + error.message); }
+          else {
+            loaded.push({
+              id: String(info.id),
+              name: String(info.name),
+              description: info.description || "",
+              version: info.version || "",
+              filename: info.filename,
+              codeUrl: codeUrl,
+              supportedTypes: info.supportedTypes || ["movie", "tv"],
+              contentLanguage: info.contentLanguage || [],
+              formats: info.formats || info.supportedFormats || [],
+              hasSettings: info.hasSettings === true,
+              code: code
+            });
           }
+          remaining -= 1;
+          if (!remaining) { finish(); }
         });
-      }(urls[i]));
+      }(candidates[i]));
+    }
+    function finish() {
+      if (errors.length && !loaded.length) {
+        done(new Error("No se pudo descargar ningún scraper: " + errors.join(" | ")));
+      } else {
+        done(null, {
+          name: manifest.name,
+          version: manifest.version,
+          description: manifest.description || "",
+          url: manifestUrl,
+          scrapers: loaded,
+          warnings: errors
+        });
+      }
     }
   }
+  function importRepository(url, done) {
+    getJson(url, function (error, manifest) {
+      if (error) { done(error); return; }
+      fetchScrapers(url, manifest, done);
+    });
+  }
   function render() {
-    var list = document.getElementById("repo-list");
+    var reposNode = document.getElementById("repo-list");
+    var scrapersNode = document.getElementById("scraper-list");
     var items = readStored();
+    var scraperCount = 0;
     var i;
-    list.innerHTML = "";
-    if (!items.length) { setStatus("No se han añadido repositorios."); return; }
-    setStatus(items.length + " repositorio(s) guardado(s). Los complementos aún no se ejecutan en webOS.");
+    reposNode.innerHTML = "";
+    scrapersNode.innerHTML = "";
+    if (!items.length) { setStatus("No se han añadido repositorios."); }
+    else { setStatus(items.length + " repositorio(s) guardado(s)."); }
     for (i = 0; i < items.length; i += 1) {
-      (function (item, index) {
+      (function (repo, index) {
         var li = document.createElement("li");
         var name = document.createElement("span");
         var meta = document.createElement("span");
         var remove = document.createElement("button");
         name.className = "repo-name";
-        name.textContent = item.name;
+        name.textContent = repo.name + " · v" + repo.version;
         meta.className = "repo-meta";
-        meta.textContent = item.format + " · " + item.scraperCount + " complemento(s) · " + item.url;
+        meta.textContent = repo.scrapers.length + " scraper(s) importados · " + repo.url;
         remove.className = "repo-remove";
         remove.textContent = "Eliminar";
         remove.addEventListener("click", function () {
@@ -114,29 +189,50 @@
         li.appendChild(meta);
         li.appendChild(document.createElement("br"));
         li.appendChild(remove);
-        list.appendChild(li);
+        reposNode.appendChild(li);
       }(items[i], i));
+      scraperCount += items[i].scrapers.length;
+      for (var j = 0; j < items[i].scrapers.length; j += 1) {
+        var scraper = items[i].scrapers[j];
+        var scraperLi = document.createElement("li");
+        var scraperName = document.createElement("span");
+        var scraperMeta = document.createElement("span");
+        scraperName.className = "repo-name";
+        scraperName.textContent = scraper.name + (scraper.version ? " · v" + scraper.version : "");
+        scraperMeta.className = "repo-meta";
+        scraperMeta.textContent = (scraper.supportedTypes || []).join(", ") + " · " + scraper.filename;
+        scraperLi.appendChild(scraperName);
+        scraperLi.appendChild(scraperMeta);
+        scrapersNode.appendChild(scraperLi);
+      }
+    }
+    if (scraperCount) {
+      var notice = document.createElement("li");
+      notice.className = "repo-meta";
+      notice.textContent = scraperCount + " scraper(s) descargados. No se ejecutan: falta implementar el runtime compatible.";
+      scrapersNode.appendChild(notice);
     }
     window.NotflixRemote.refresh();
   }
   function add() {
     var input = document.getElementById("repo-url");
-    var url = input.value.replace(/^\s+|\s+$/g, "");
-    if (!validUrl(url)) { setStatus("Introduce una URL completa que empiece por http:// o https://."); return; }
+    var url = trim(input.value);
     var current = readStored();
     var i;
+    if (!validUrl(url)) { setStatus("Introduce una URL http:// o https:// válida."); return; }
     for (i = 0; i < current.length; i += 1) {
-      if (current[i].url.toLowerCase() === url.toLowerCase()) { setStatus("Ese repositorio ya está guardado."); return; }
+      if (current[i].url.toLowerCase() === url.toLowerCase()) { setStatus("Ese repositorio ya está instalado."); return; }
     }
-    setStatus("Consultando manifest y comprobando su formato…");
-    inspectRepo(url, function (error, repo) {
-      if (error) { setStatus("No se pudo añadir: " + error.message); return; }
+    setStatus("Descargando manifiesto y archivos JavaScript…");
+    importRepository(url, function (error, repo) {
+      if (error) { setStatus("No se pudo importar: " + error.message); return; }
       var items = readStored();
       items.push(repo);
-      save(items);
+      if (!save(items)) { return; }
       input.value = "";
       render();
-      setStatus("Repositorio añadido: " + repo.name + ". Solo se ha inspeccionado su manifiesto.");
+      setStatus("Importado " + repo.name + ": " + repo.scrapers.length + " scraper(s). " +
+        (repo.warnings && repo.warnings.length ? "Algunos archivos fallaron al descargarse." : "Archivos guardados localmente."));
     });
   }
   window.NotflixRepositories = {
