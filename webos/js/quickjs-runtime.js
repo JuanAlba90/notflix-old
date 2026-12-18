@@ -35,4 +35,21 @@
       });
     }
   };
+
+  var testButton = d.getElementById("quickjs-check");
+  var status = d.getElementById("quickjs-status");
+  if (testButton && status) {
+    testButton.addEventListener("click", function () {
+      testButton.disabled = true;
+      status.textContent = "Descargando e iniciando QuickJS asm.js…";
+      w.NotflixQuickJSRuntime.test().then(function (result) {
+        status.textContent = "Correcto: " + result.engine + " ejecutó JavaScript aislado. Suma 1..100 = " + result.total + "; CommonJS = " + result.commonJs + ". Scrapers aún no habilitados.";
+      }, function (error) {
+        status.textContent = "Error al iniciar QuickJS: " + (error && error.message ? error.message : String(error));
+      }).then(function () {
+        testButton.disabled = false;
+        if (w.NotflixRemote) { w.NotflixRemote.refresh(); }
+      });
+    });
+  }
 }(window, document));
