@@ -15,6 +15,21 @@ function describeError(error) {
   return parts.join("\n") || String(error);
 }
 
+function shortMessage(error) {
+  var text = error && error.message ? String(error.message) : String(error || "Error desconocido");
+  var line = text.split("\n")[0];
+  return line.length > 220 ? line.slice(0, 220) + "\u2026" : line;
+}
+
+function releaseEval(evalResult) {
+  try {
+    if (evalResult && evalResult.alive) { evalResult.dispose(); }
+  } catch (error) {
+    return shortMessage(error);
+  }
+  return null;
+}
+
 var modulePromise;
 try {
   diagnostics.phase = "creating-quickjs-module";
@@ -40,25 +55,34 @@ window.NotflixQuickJSBundle = {
   smokeTest: function () {
     diagnostics.phase = "smoke-test-start";
     return modulePromise.then(function (QuickJS) {
-      diagnostics.phase = "creating-runtime";
-      var runtime = QuickJS.newRuntime();
-      var context;
-      var result;
+      var lines = ["Notflix webOS 0.5.7"];
+      var runtime = null;
+      var context = null;
+      var sumResult = null;
+      var loaderResult = null;
+      var total = null;
+      var commonJs = null;
+      var moduleCache = null;
+      var ok = false;
       try {
+        diagnostics.phase = "creating-runtime";
+        runtime = QuickJS.newRuntime();
         runtime.setMemoryLimit(8 * 1024 * 1024);
         runtime.setMaxStackSize(256 * 1024);
         diagnostics.phase = "creating-context";
         context = runtime.newContext();
+
         diagnostics.phase = "evaluating-smoke-test";
-        result = context.evalCode("(function(){ var sum=0; for(var i=1;i<=100;i++){sum+=i;} return sum; })()");
-        if (result.error) {
-          var errorText = context.dump(result.error);
-          throw new Error(typeof errorText === "string" ? errorText : JSON.stringify(errorText));
+        sumResult = context.evalCode("(function(){ var sum=0; for(var i=1;i<=100;i++){sum+=i;} return sum; })()");
+        if (sumResult.error) {
+          lines.push("Suma 1..100: FALLO " + shortMessage(context.dump(sumResult.error)));
+        } else {
+          total = context.dump(sumResult.value);
+          lines.push("Suma 1..100: " + total + (total === 5050 ? " OK" : " (esperado 5050)"));
         }
-        var value = context.dump(result.value);
-        if (value !== 5050) throw new Error("La suma de QuickJS no coincide con lo esperado.");
+
         diagnostics.phase = "testing-commonjs-loader";
-        var loaderResult = context.evalCode(commonJsLoaderSource +
+        loaderResult = context.evalCode(commonJsLoaderSource +
           "\n(function(){ var modules = {" +
           "'lib/math.js': 'exports.add = function(a,b){ return a+b; };'," +
           "'lib/cached.js': 'global.__notflixModuleRuns = (global.__notflixModuleRuns || 0) + 1; module.exports = {runs: global.__notflixModuleRuns};'," +
@@ -66,25 +90,54 @@ window.NotflixQuickJSBundle = {
           "}; var loader = NotflixCommonJS.create(modules); var first = loader.require('features/main.js');" +
           "return {answer:first.answer, runs:first.runs}; })()");
         if (loaderResult.error) {
-          var loaderErrorText = context.dump(loaderResult.error);
-          throw new Error(typeof loaderErrorText === "string" ? loaderErrorText : JSON.stringify(loaderErrorText));
+          lines.push("CommonJS: FALLO " + shortMessage(context.dump(loaderResult.error)));
+          lines.push("Cach\u00e9: \u2014");
+        } else {
+          var commonJsValue = context.dump(loaderResult.value);
+          commonJs = commonJsValue && commonJsValue.answer;
+          moduleCache = commonJsValue && commonJsValue.runs;
+          lines.push("CommonJS: " + commonJs + (commonJs === 42 ? " OK" : " (esperado 42)"));
+          lines.push("Cach\u00e9: " + moduleCache + (moduleCache === 1 ? " OK" : " (esperado 1)"));
         }
-        var commonJsValue = context.dump(loaderResult.value);
-        if (!commonJsValue || commonJsValue.answer !== 42 || commonJsValue.runs !== 1) {
-          throw new Error("El cargador CommonJS no resolvió dependencias o caché correctamente.");
-        }
-        diagnostics.phase = "smoke-test-passed";
-        return { ok: true, engine: "QuickJS", total: value, commonJs: commonJsValue.answer, moduleCache: commonJsValue.runs };
+        ok = total === 5050 && commonJs === 42 && moduleCache === 1;
+        diagnostics.phase = ok ? "smoke-test-passed" : "smoke-test-mismatch";
       } catch (error) {
         diagnostics.phase = "smoke-test-failed";
         diagnostics.error = describeError(error);
-        throw error;
+        lines.push("Excepci\u00f3n: " + shortMessage(error));
       } finally {
-        if (result && result.error && result.error.alive) { result.error.dispose(); }
-        if (result && result.value && result.value.alive) { result.value.dispose(); }
-        if (context) { context.dispose(); }
-        if (runtime) { runtime.dispose(); }
+        var releaseA = releaseEval(loaderResult);
+        var releaseB = releaseEval(sumResult);
+        if (releaseA) { lines.push("Liberar CommonJS: " + releaseA); }
+        if (releaseB) { lines.push("Liberar suma: " + releaseB); }
+        try {
+          if (context && context.alive) { context.dispose(); }
+        } catch (error) {
+          lines.push("Cierre contexto: " + shortMessage(error));
+        }
+        try {
+          if (runtime && runtime.alive) { runtime.dispose(); }
+        } catch (error) {
+          lines.push("Cierre runtime: " + shortMessage(error));
+          diagnostics.phase = "runtime-dispose-failed";
+          diagnostics.error = describeError(error);
+        }
       }
+      var cleanupFailed = false;
+      for (var i = 0; i < lines.length; i++) {
+        if (lines[i].indexOf("Cierre") === 0 || lines[i].indexOf("Liberar") === 0) { cleanupFailed = true; }
+      }
+      if (!cleanupFailed) {
+        lines.push(ok ? "Limpieza: OK" : "Limpieza: OK, pero la prueba no coincide");
+      }
+      return {
+        ok: ok && diagnostics.phase !== "runtime-dispose-failed",
+        engine: "QuickJS",
+        total: total,
+        commonJs: commonJs,
+        moduleCache: moduleCache,
+        report: lines.join("\n")
+      };
     });
   }
 };
