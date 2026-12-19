@@ -24,7 +24,7 @@ URLSearchParams.prototype.sort=function(){this._pairs.sort(function(a,b){return 
 URLSearchParams.prototype.forEach=function(fn,thisArg){this._pairs.slice().forEach(function(p){fn.call(thisArg,p[1],p[0],this);},this);};
 URLSearchParams.prototype.toString=function(){return this._pairs.map(function(p){return encode(p[0])+"="+encode(p[1]);}).join("&");};
 function URL(input,base){
- var raw=g.__notflix_parse_url(String(input),base==null?"":String(base));
+ var raw=JSON.parse(g.__notflix_parse_url(String(input),base==null?"":String(base)));
  if(!raw||!raw.href)throw new TypeError("Invalid URL");
  this.href=raw.href;this.protocol=raw.protocol;this.username=raw.username||"";this.password=raw.password||"";
  this.host=raw.host;this.hostname=raw.hostname;this.port=raw.port||"";this.pathname=raw.pathname||"/";
