@@ -1,49 +1,89 @@
-// DOMParser-backed Cheerio subset for QuickJS scrapers on webOS.
+// DOMParser-backed Cheerio compatibility subset for the QuickJS scraper runtime.
 export function installHtmlBridge(context) {
-  var disposed=false, sequence=0, documents={}, nodes={}, functions=[];
-  function register(name, fn) {
-    var h=context.newFunction(name,fn);
-    context.setProp(context.global,name,h);
-    h.dispose();
+  var sequence=0, documents={}, nodes={};
+  function register(name,fn){
+    var handle=context.newFunction(name,fn);
+    context.setProp(context.global,name,handle);
+    handle.dispose();
   }
-  function parse(html) {
+  function parse(html){
     var id=String(++sequence);
-    var doc=new DOMParser().parseFromString(String(html||""),"text/html");
-    documents[id]=doc;
+    documents[id]=new DOMParser().parseFromString(String(html||""),"text/html");
     return id;
+  }
+  function nodeId(node){
+    if(!node)return "0";
+    var id=String(++sequence);nodes[id]=node;return id;
   }
   register("__notflix_html_load",function(html){return context.newString(parse(context.getString(html)));});
   register("__notflix_html_select",function(docId,selector,rootId){
-    var d=documents[context.getString(docId)], root=context.dump(rootId)!==0?nodes[context.getString(rootId)]:d;
+    var id=context.getString(docId), doc=documents[id];
+    var root=context.dump(rootId)!==0?nodes[context.getString(rootId)]:doc;
     if(!root)return context.newString("[]");
-    var found=root.querySelectorAll(context.getString(selector)), ids=[];
-    for(var i=0;i<found.length;i++){var id=String(++sequence);nodes[id]=found[i];ids.push(id);}
-    return context.newString(JSON.stringify(ids));
+    try{
+      var found=root.querySelectorAll(context.getString(selector)),ids=[];
+      for(var i=0;i<found.length;i++)ids.push(nodeId(found[i]));
+      return context.newString(JSON.stringify(ids));
+    }catch(error){return context.newString("[]");}
   });
-  register("__notflix_html_text",function(id){var n=nodes[context.getString(id)];return context.newString(n?(n.textContent||""):"");});
-  register("__notflix_html_html",function(id,inner){var n=nodes[context.getString(id)];return context.newString(n?(context.dump(inner)===true?n.innerHTML:n.outerHTML):"");});
-  register("__notflix_html_attr",function(id,name){var n=nodes[context.getString(id)],v=n?n.getAttribute(context.getString(name)):null;return v==null?context.null:context.newString(v);});
-  register("__notflix_html_adjacent",function(id,which){var n=nodes[context.getString(id)];if(!n)return context.newString("0");n=context.getString(which)==="next"?n.nextElementSibling:n.previousElementSibling;if(!n)return context.newString("0");var key=String(++sequence);nodes[key]=n;return context.newString(key);});
+  register("__notflix_html_text",function(id){
+    var n=nodes[context.getString(id)];return context.newString(n?(n.textContent||""):"");
+  });
+  register("__notflix_html_html",function(id,inner){
+    var n=nodes[context.getString(id)];
+    if(!n)return context.newString("");
+    return context.newString(context.dump(inner)===true?n.innerHTML:n.outerHTML);
+  });
+  register("__notflix_html_attr",function(id,name){
+    var n=nodes[context.getString(id)],v=n?n.getAttribute(context.getString(name)):null;
+    return v==null?context.newString("__UNDEFINED__"):context.newString(v);
+  });
+  register("__notflix_html_adjacent",function(id,which){
+    var n=nodes[context.getString(id)];if(!n)return context.newString("__NONE__");
+    n=context.getString(which)==="next"?n.nextElementSibling:n.previousElementSibling;
+    return context.newString(n?nodeId(n):"__NONE__");
+  });
+  register("__notflix_html_parent",function(id){
+    var n=nodes[context.getString(id)];
+    return context.newString(n&&n.parentElement?nodeId(n.parentElement):"__NONE__");
+  });
   var source=String.raw`
 (function(g){
-function Collection(ids,doc){this._ids=ids||[];this._doc=doc;this.length=this._ids.length;}
-Collection.prototype.get=function(i){if(i==null)return this._ids.map(function(id){return id;});i=Number(i);if(i<0)i=this.length+i;return this._ids[i];};
-Collection.prototype.toArray=function(){return this.get();};
-Collection.prototype.eq=function(i){var id=this.get(i);return new Collection(id==null?[]:[id],this._doc);};
-Collection.prototype.first=function(){return this.eq(0);};
-Collection.prototype.each=function(fn){for(var i=0;i<this.length;i++)fn.call(this.get(i),i,this.get(i));return this;};
-Collection.prototype.find=function(sel){var out=[];for(var i=0;i<this.length;i++){var ids=JSON.parse(g.__notflix_html_select(this._doc,String(sel),this.get(i)));out=out.concat(ids);}return new Collection(out,this._doc);};
-Collection.prototype.text=function(){var out="";for(var i=0;i<this.length;i++)out+=g.__notflix_html_text(this.get(i));return out;};
-Collection.prototype.html=function(){return this.length?g.__notflix_html_html(this.get(0),true):null;};
-Collection.prototype.attr=function(name){return this.length?g.__notflix_html_attr(this.get(0),String(name)):null;};
-Collection.prototype.next=function(){var out=[];for(var i=0;i<this.length;i++){var id=g.__notflix_html_adjacent(this.get(i),"next");if(id!=="0")out.push(id);}return new Collection(out,this._doc);};
-Collection.prototype.prev=function(){var out=[];for(var i=0;i<this.length;i++){var id=g.__notflix_html_adjacent(this.get(i),"prev");if(id!=="0")out.push(id);}return new Collection(out,this._doc);};
-function load(html){var doc=String(g.__notflix_html_load(String(html||"")));function $(selector){if(selector instanceof Collection)return selector;return new Collection(JSON.parse(g.__notflix_html_select(doc,String(selector),0)),doc);}$.root=function(){return $("html");};$.html=function(){return $("html").html();};$.text=function(){return $("body").text();};return $;}
+function Wrapper(doc,ids){this._docId=doc;this._elementIds=ids||[];this.length=this._elementIds.length;}
+function from(doc,ids){return new Wrapper(doc,ids);}
+Wrapper.prototype.each=function(fn){for(var i=0;i<this._elementIds.length;i++){var item=from(this._docId,[this._elementIds[i]]);fn.call(item,i,item);}return this;};
+Wrapper.prototype.find=function(selector){var out=[];for(var i=0;i<this._elementIds.length;i++){out=out.concat(JSON.parse(g.__notflix_html_select(this._docId,String(selector),this._elementIds[i])));}return from(this._docId,out);};
+Wrapper.prototype.text=function(){var out=[];for(var i=0;i<this._elementIds.length;i++)out.push(g.__notflix_html_text(this._elementIds[i]));return out.join(" ");};
+Wrapper.prototype.html=function(){return this._elementIds.length?g.__notflix_html_html(this._elementIds[0],true):"";};
+Wrapper.prototype.attr=function(name){if(!this._elementIds.length)return undefined;var v=g.__notflix_html_attr(this._elementIds[0],String(name));return v==="__UNDEFINED__"?undefined:v;};
+Wrapper.prototype.first=function(){return from(this._docId,this._elementIds.length?[this._elementIds[0]]:[]);};
+Wrapper.prototype.last=function(){return from(this._docId,this._elementIds.length?[this._elementIds[this._elementIds.length-1]]:[]);};
+Wrapper.prototype.next=function(){var out=[];for(var i=0;i<this._elementIds.length;i++){var id=g.__notflix_html_adjacent(this._elementIds[i],"next");if(id!=="__NONE__")out.push(id);}return from(this._docId,out);};
+Wrapper.prototype.prev=function(){var out=[];for(var i=0;i<this._elementIds.length;i++){var id=g.__notflix_html_adjacent(this._elementIds[i],"prev");if(id!=="__NONE__")out.push(id);}return from(this._docId,out);};
+Wrapper.prototype.eq=function(index){index=Number(index);if(index<0)index=this._elementIds.length+index;return from(this._docId,index>=0&&index<this._elementIds.length?[this._elementIds[index]]:[]);};
+Wrapper.prototype.get=function(index){if(typeof index==="number")return index>=0&&index<this._elementIds.length?from(this._docId,[this._elementIds[index]]):undefined;var out=[];for(var i=0;i<this._elementIds.length;i++)out.push(from(this._docId,[this._elementIds[i]]));return out;};
+Wrapper.prototype.toArray=function(){return this.get();};
+Wrapper.prototype.map=function(fn){var out=[];for(var i=0;i<this._elementIds.length;i++){var item=from(this._docId,[this._elementIds[i]]);var value=fn.call(item,i,item);if(value!==undefined&&value!==null)out.push(value);}return {length:out.length,get:function(index){return typeof index==="number"?out[index]:out;},toArray:function(){return out;}};};
+Wrapper.prototype.filter=function(value){if(typeof value!=="function")return this;var out=[];for(var i=0;i<this._elementIds.length;i++){var item=from(this._docId,[this._elementIds[i]]);if(value.call(item,i,item))out.push(this._elementIds[i]);}return from(this._docId,out);};
+Wrapper.prototype.children=function(selector){return this.find(selector||"*");};
+Wrapper.prototype.parent=function(){var out=[];for(var i=0;i<this._elementIds.length;i++){var id=g.__notflix_html_parent(this._elementIds[i]);if(id!=="__NONE__"&&out.indexOf(id)<0)out.push(id);}return from(this._docId,out);};
+function load(html){
+ var doc=String(g.__notflix_html_load(String(html||"")));
+ function $(selector,context){
+  if(selector&&selector._elementIds)return selector;
+  if(context&&context._elementIds&&context._elementIds.length)return context.find(selector);
+  return from(doc,JSON.parse(g.__notflix_html_select(doc,String(selector||""),"0")));
+ }
+ $.html=function(el){if(el&&el._elementIds&&el._elementIds.length)return g.__notflix_html_html(el._elementIds[0],false);var root=$( "html");return root.length?g.__notflix_html_html(root._elementIds[0],false):"";};
+ $.root=function(){return $("html");};
+ $.text=function(){return $("body").text();};
+ return $;
+}
 g.cheerio={load:load};g.load=load;
 })(globalThis);
 `;
-  var result=context.evalCode(source,"notflix-cheerio-subset.js");
-  if(result.error){var msg=context.dump(result.error);result.error.dispose();throw new Error(String(msg));}
+  var result=context.evalCode(source,"notflix-cheerio-compat.js");
+  if(result.error){var message=context.dump(result.error);result.error.dispose();throw new Error(String(message));}
   if(result.value)result.value.dispose();
-  return {dispose:function(){disposed=true;documents={};nodes={};}};
+  return {dispose:function(){documents={};nodes={};}};
 }
