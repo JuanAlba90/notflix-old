@@ -87,6 +87,8 @@ window.NotflixQuickJSBundle = {
             return context.undefined;
           });
           context.setProp(context.global, "__notflix_fetch_test_done", callback);
+          callback.dispose();
+          callback = null;
           timeout = window.setTimeout(function () {
             finish(false, "Timeout del diagnóstico: no se recibió respuesta en 35 segundos.");
           }, 35000);
