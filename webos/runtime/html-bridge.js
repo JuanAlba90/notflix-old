@@ -14,7 +14,7 @@ export function installHtmlBridge(context) {
   }
   register("__notflix_html_load",function(html){return context.newString(parse(context.getString(html)));});
   register("__notflix_html_select",function(docId,selector,rootId){
-    var d=documents[context.getString(docId)], root=rootId&&context.getString(rootId)!=="0"?nodes[context.getString(rootId)]:d;
+    var d=documents[context.getString(docId)], root=context.dump(rootId)!==0?nodes[context.getString(rootId)]:d;
     if(!root)return context.newString("[]");
     var found=root.querySelectorAll(context.getString(selector)), ids=[];
     for(var i=0;i<found.length;i++){var id=String(++sequence);nodes[id]=found[i];ids.push(id);}
