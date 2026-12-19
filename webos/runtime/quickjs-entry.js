@@ -53,10 +53,62 @@ window.NotflixQuickJSBundle = {
   getDiagnostics: function () {
     return { phase: diagnostics.phase, error: diagnostics.error };
   },
+  networkTest: function () {
+    return modulePromise.then(function (QuickJS) {
+      return new Promise(function (resolve) {
+        var runtime = null;
+        var context = null;
+        var bridge = null;
+        var callback = null;
+        var timeout = null;
+        var finished = false;
+        function finish(ok, detail) {
+          if (finished) return;
+          finished = true;
+          if (timeout) window.clearTimeout(timeout);
+          if (bridge) { try { bridge.dispose(); } catch (ignore) {} }
+          if (callback && callback.alive) { try { callback.dispose(); } catch (ignore) {} }
+          if (context && context.alive) { try { context.dispose(); } catch (ignore) {} }
+          if (runtime && runtime.alive) { try { runtime.dispose(); } catch (ignore) {} }
+          resolve({ ok: !!ok, detail: String(detail || "") });
+        }
+        try {
+          runtime = QuickJS.newRuntime();
+          runtime.setMemoryLimit(8 * 1024 * 1024);
+          runtime.setMaxStackSize(256 * 1024);
+          context = runtime.newContext();
+          bridge = installFetchBridge(context, runtime);
+          callback = context.newFunction("__notflix_fetch_test_done", function (okHandle, detailHandle) {
+            finish(context.dump(okHandle) === true, context.getString(detailHandle));
+            return context.undefined;
+          });
+          context.setProp(context.global, "__notflix_fetch_test_done", callback);
+          timeout = window.setTimeout(function () {
+            finish(false, "Timeout del diagnóstico: no se recibió respuesta en 35 segundos.");
+          }, 35000);
+          var test = context.evalCode(
+            "fetch('https://api.github.com/repos/JuanAlba90/notflix')" +
+            ".then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})" +
+            ".then(function(data){__notflix_fetch_test_done(true,data.full_name||'JSON recibido sin full_name');}," +
+            "function(e){__notflix_fetch_test_done(false,(e&&e.name?e.name+': ':'')+String(e&&e.message||e));});"
+          );
+          if (test.error) {
+            var message = context.dump(test.error);
+            test.error.dispose();
+            finish(false, String(message));
+          } else if (test.value) {
+            test.value.dispose();
+          }
+        } catch (error) {
+          finish(false, shortMessage(error));
+        }
+      });
+    });
+  },
   smokeTest: function () {
     diagnostics.phase = "smoke-test-start";
     return modulePromise.then(function (QuickJS) {
-      var lines = ["Notflix webOS 0.5.7"];
+      var lines = ["Notflix webOS 0.5.9"];
       var runtime = null;
       var context = null;
       var sumResult = null;
