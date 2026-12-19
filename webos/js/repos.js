@@ -222,7 +222,9 @@
             }) ? "movie" : "tv";
             window.NotflixQuickJSRuntime.runScraper(scraper.code, {
               tmdbId: "603", mediaType: mediaType, season: mediaType === "tv" ? 1 : null,
-              episode: mediaType === "tv" ? 1 : null
+              episode: mediaType === "tv" ? 1 : null,
+              scraperId: scraper.id,
+              tmdbApiKey: window.localStorage.getItem("notflix.webos.tmdb.apiKey") || ""
             }).then(function (result) {
               var count = result.results ? result.results.length : 0;
               if (result.ok) {
