@@ -112,7 +112,7 @@ window.NotflixQuickJSBundle = {
           context.setProp(context.global,"__notflix_scraper_done",callback);
           callback.dispose();callback=null;
           timer=window.setTimeout(function(){finish(false,{error:"El scraper superó el límite de "+(timeoutMs||45000)+" ms."});},timeoutMs||45000);
-          var source="(async function(){try{var module={exports:{}};var exports=module.exports;var require=NotflixCommonJS.create({}).require;\n"+
+          var source="(async function(){try{globalThis.SCRAPER_ID="+JSON.stringify(String((args&&args.scraperId)||"webos-test"))+";globalThis.SCRAPER_SETTINGS="+JSON.stringify((args&&args.scraperSettings)||{})+";globalThis.TMDB_API_KEY="+JSON.stringify(String((args&&args.tmdbApiKey)||""))+";var module={exports:{}};var exports=module.exports;var baseRequire=NotflixCommonJS.create({}).require;var require=function(name){if(name==='cheerio'||name==='cheerio-without-node-native'||name==='react-native-cheerio')return globalThis.cheerio;if(name==='crypto-js'){if(globalThis.CryptoJS)return globalThis.CryptoJS;throw new Error('Module crypto-js no disponible en esta compilación webOS');}return baseRequire(name);};\\n"+
             String(code)+"\n"+
             "var fn=module.exports.getStreams||globalThis.getStreams;if(typeof fn!=='function')throw new Error('No se encontró module.exports.getStreams ni globalThis.getStreams');"+
             "var a="+JSON.stringify(args||{})+";var value=await fn(String(a.tmdbId||''),String(a.mediaType||'movie'),a.season==null?null:a.season,a.episode==null?null:a.episode);"+
