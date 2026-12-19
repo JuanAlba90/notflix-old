@@ -1,5 +1,6 @@
 import variant from "@jitl/quickjs-asmjs-mjs-release-sync";
 import commonJsLoaderSource from "./commonjs-loader.js";
+import { installFetchBridge } from "./fetch-bridge.js";
 import { newQuickJSWASMModuleFromVariant } from "quickjs-emscripten-core";
 
 var diagnostics = window.NotflixQuickJSDiagnostics || (window.NotflixQuickJSDiagnostics = {});
@@ -63,6 +64,8 @@ window.NotflixQuickJSBundle = {
       var total = null;
       var commonJs = null;
       var moduleCache = null;
+      var fetchBridge = null;
+      var fetchAvailable = false;
       var ok = false;
       try {
         diagnostics.phase = "creating-runtime";
@@ -71,6 +74,12 @@ window.NotflixQuickJSBundle = {
         runtime.setMaxStackSize(256 * 1024);
         diagnostics.phase = "creating-context";
         context = runtime.newContext();
+        fetchBridge = installFetchBridge(context, runtime);
+        var fetchCheck = context.evalCode("typeof fetch === \'function\' && typeof Headers === \'function\' && typeof Response === \'function\'");
+        if (fetchCheck.error) { throw new Error(shortMessage(context.dump(fetchCheck.error))); }
+        fetchAvailable = context.dump(fetchCheck.value) === true;
+        releaseEval(fetchCheck);
+        lines.push("Fetch polyfill: " + (fetchAvailable ? "API instalada" : "FALLO"));
 
         diagnostics.phase = "evaluating-smoke-test";
         sumResult = context.evalCode("(function(){ var sum=0; for(var i=1;i<=100;i++){sum+=i;} return sum; })()");
@@ -99,13 +108,14 @@ window.NotflixQuickJSBundle = {
           lines.push("CommonJS: " + commonJs + (commonJs === 42 ? " OK" : " (esperado 42)"));
           lines.push("Cach\u00e9: " + moduleCache + (moduleCache === 1 ? " OK" : " (esperado 1)"));
         }
-        ok = total === 5050 && commonJs === 42 && moduleCache === 1;
+        ok = total === 5050 && commonJs === 42 && moduleCache === 1 && fetchAvailable;
         diagnostics.phase = ok ? "smoke-test-passed" : "smoke-test-mismatch";
       } catch (error) {
         diagnostics.phase = "smoke-test-failed";
         diagnostics.error = describeError(error);
         lines.push("Excepci\u00f3n: " + shortMessage(error));
       } finally {
+        if (fetchBridge) { try { fetchBridge.dispose(); } catch (error) { lines.push("Cierre fetch: " + shortMessage(error)); } }
         var releaseA = releaseEval(loaderResult);
         var releaseB = releaseEval(sumResult);
         if (releaseA) { lines.push("Liberar CommonJS: " + releaseA); }
