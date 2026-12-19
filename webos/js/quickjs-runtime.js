@@ -61,6 +61,14 @@
   }
 
   w.NotflixQuickJSRuntime = {
+    runScraper: function (code, args) {
+      return loadBundle().then(function () {
+        if (!w.NotflixQuickJSBundle || typeof w.NotflixQuickJSBundle.runScraper !== "function") {
+          throw new Error("El runtime no incluye el ejecutor de scrapers.");
+        }
+        return w.NotflixQuickJSBundle.runScraper(code, args || {}, 45000);
+      });
+    },
     test: function () {
       return loadBundle().then(function () {
         diagnostics.phase = "starting-smoke-test";
