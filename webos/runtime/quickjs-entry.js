@@ -161,7 +161,7 @@ window.NotflixQuickJSBundle = {
         lines.push("Fetch polyfill: " + (fetchAvailable ? "API instalada" : "FALLO"));
         var compatResult = context.evalCode("(function(){var u=new URL('../watch?v=1&v=2','https://example.com/a/b');var p=new URLSearchParams('a=1&a=2');var $=cheerio.load('<html><body><div class=\"item\"><b>Hola</b></div></body></html>');return {href:u.href,all:p.getAll('a').length,text:$('.item').text(),attr:$('.item').attr('class')};})()");
         var compatOk = false;
-        if (compatResult.error) { lines.push("URL/HTML: FALLO " + shortMessage(context.dump(compatResult.error))); }
+        if (compatResult.error) { lines.push("URL/HTML: FALLO " + shortMessage(context.dump(compatResult.error))); compatResult.error.dispose(); }
         else { var cv=context.dump(compatResult.value); compatOk=!!cv && cv.href==="https://example.com/watch?v=1&v=2" && cv.all===2 && cv.text==="Hola" && cv.attr==="item"; lines.push("URL/URLSearchParams/Cheerio: "+(compatOk?"OK":"FALLO")+(compatOk?"":" — "+JSON.stringify(cv))); releaseEval(compatResult); }
 
         diagnostics.phase = "evaluating-smoke-test";
