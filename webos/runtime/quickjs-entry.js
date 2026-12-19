@@ -114,7 +114,7 @@ window.NotflixQuickJSBundle = {
   smokeTest: function () {
     diagnostics.phase = "smoke-test-start";
     return modulePromise.then(function (QuickJS) {
-      var lines = ["Notflix webOS 0.5.9"];
+      var lines = ["Notflix webOS 0.5.10"];
       var runtime = null;
       var context = null;
       var sumResult = null;
