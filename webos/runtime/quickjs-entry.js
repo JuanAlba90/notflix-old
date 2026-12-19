@@ -67,6 +67,68 @@ window.NotflixQuickJSBundle = {
   getDiagnostics: function () {
     return { phase: diagnostics.phase, error: diagnostics.error };
   },
+  runScraper: function (code, args, timeoutMs) {
+    return modulePromise.then(function (QuickJS) {
+      return new Promise(function (resolve) {
+        var runtime=null, context=null, bridge=null, htmlBridge=null, callback=null;
+        var timer=null, finished=false, callbackReceived=false;
+        function cleanup() {
+          if(timer)window.clearTimeout(timer);
+          if(bridge){try{bridge.dispose();}catch(ignore){}}
+          if(htmlBridge){try{htmlBridge.dispose();}catch(ignore){}}
+          if(context&&context.alive){try{context.dispose();}catch(ignore){}}
+          if(runtime&&runtime.alive){try{runtime.dispose();}catch(ignore){}}
+        }
+        function finish(ok, payload) {
+          if(finished)return;
+          finished=true;
+          cleanup();
+          resolve({ok:!!ok,results:payload&&payload.results||[],error:payload&&payload.error||null,logs:payload&&payload.logs||[]});
+        }
+        try {
+          runtime=QuickJS.newRuntime();
+          runtime.setMemoryLimit(12*1024*1024);
+          runtime.setMaxStackSize(256*1024);
+          context=runtime.newContext();
+          bridge=installFetchBridge(context,runtime);
+          installUrlBridge(context);
+          htmlBridge=installHtmlBridge(context);
+          var setup=context.evalCode(commonJsLoaderSource+"\nvar global=globalThis; var window=globalThis; var self=globalThis; var module={exports:{}}; var exports=module.exports; var __notflixLogs=[]; var console={log:function(){__notflixLogs.push(Array.prototype.join.call(arguments,' '));},info:function(){__notflixLogs.push(Array.prototype.join.call(arguments,' '));},warn:function(){__notflixLogs.push(Array.prototype.join.call(arguments,' '));},error:function(){__notflixLogs.push(Array.prototype.join.call(arguments,' '));},debug:function(){__notflixLogs.push(Array.prototype.join.call(arguments,' '));}};");
+          if(setup.error){var sm=context.dump(setup.error);setup.error.dispose();finish(false,{error:String(sm)});return;}
+          if(setup.value)setup.value.dispose();
+          callback=context.newFunction("__notflix_scraper_done",function(okHandle,resultHandle,errHandle,logsHandle){
+            if(callbackReceived)return context.undefined;
+            callbackReceived=true;
+            var ok=context.dump(okHandle)===true;
+            var resultText=context.getString(resultHandle)||"[]";
+            var errText=context.getString(errHandle)||"";
+            var logsText=context.getString(logsHandle)||"[]";
+            var parsed={results:[],error:errText,logs:[]};
+            try{parsed.results=JSON.parse(resultText);}catch(e){parsed.error=parsed.error||"El scraper devolvió JSON no válido.";}
+            try{parsed.logs=JSON.parse(logsText);}catch(ignore){}
+            window.setTimeout(function(){finish(ok,parsed);},0);
+            return context.undefined;
+          });
+          context.setProp(context.global,"__notflix_scraper_done",callback);
+          callback.dispose();callback=null;
+          timer=window.setTimeout(function(){finish(false,{error:"El scraper superó el límite de "+(timeoutMs||45000)+" ms."});},timeoutMs||45000);
+          var source="(async function(){try{var module={exports:{}};var exports=module.exports;var require=NotflixCommonJS.create({}).require;\n"+
+            String(code)+"\n"+
+            "var fn=module.exports.getStreams||globalThis.getStreams;if(typeof fn!=='function')throw new Error('No se encontró module.exports.getStreams ni globalThis.getStreams');"+
+            "var a="+JSON.stringify(args||{})+";var value=await fn(String(a.tmdbId||''),String(a.mediaType||'movie'),a.season==null?null:a.season,a.episode==null?null:a.episode);"+
+            "if(!Array.isArray(value))throw new Error('getStreams debe devolver un array');"+
+            "__notflix_scraper_done(true,JSON.stringify(value),'',JSON.stringify(__notflixLogs));"+
+            "}catch(e){__notflix_scraper_done(false,'[]',String(e&&e.stack||e&&e.message||e),JSON.stringify(__notflixLogs));}})();";
+          var result=context.evalCode(source,"notflix-user-scraper.js");
+          if(result.error){var em=context.dump(result.error);result.error.dispose();finish(false,{error:String(em)});}
+          else if(result.value)result.value.dispose();
+          try{runtime.executePendingJobs();}catch(ignore){}
+        } catch(error) {
+          finish(false,{error:shortMessage(error)});
+        }
+      });
+    });
+  },
   networkTest: function () {
     return modulePromise.then(function (QuickJS) {
       return new Promise(function (resolve) {
