@@ -1,36 +1,35 @@
-# Notflix para webOS TV — 0.5.3
+# Notflix para webOS TV — 0.6.0
 
-Port independiente de la interfaz Android, orientado a webOS TV 4.x (Chromium 53).
+Port independiente de Notflix para webOS TV 4.x / Chromium 53.
 
-## Implementado
-- Interfaz y navegación con mando.
-- Importación y almacenamiento de manifiestos Nuvio y código de scrapers.
-- Búsqueda de películas y series en TMDB, con resultados, carteles y ficha básica.
-- Configuración local de una API key TMDB desde Ajustes.
-- Diagnóstico de capacidades del navegador y formatos de vídeo declarados.
-- Reproductor de prueba HTML5 con URL directa MP4/HLS, controles nativos y mensajes de error.
-- Integración experimental de QuickJS compilado a asm.js, sin dependencia de WebAssembly.
-- Prueba aislada del intérprete desde Ajustes: evalúa JavaScript y un módulo CommonJS mínimo, con límite de memoria y tamaño de pila.
+## Funcionalidad disponible
+
+- Interfaz de catálogo y navegación con mando.
+- Búsqueda de películas y series con TMDB y ficha básica.
+- Reproductor HTML5 para URL directa MP4/HLS, sujeto a los códecs y capacidades del firmware.
+- Importación y almacenamiento local de manifiestos Nuvio y código de scrapers.
+- Runtime QuickJS compilado a asm.js, sin depender de WebAssembly.
+- Cargador CommonJS con resolución de rutas relativas y caché de módulos.
+- Puente Fetch asíncrono basado en XMLHttpRequest del navegador.
+- Polyfills iniciales de URL y URLSearchParams.
+- Adaptador HTML/Cheerio parcial basado en DOMParser y selectores CSS nativos del navegador.
+
+## Diagnóstico del runtime
+
+En Ajustes se puede ejecutar una prueba aislada de QuickJS. Comprueba aritmética, CommonJS, caché, Fetch, URL, URLSearchParams y operaciones básicas de selección HTML/texto/atributos. La prueba de red consulta un endpoint JSON público de GitHub.
+
+## Compatibilidad y limitaciones
+
+El adaptador Cheerio cubre actualmente una parte pequeña de la API: `load`, selección CSS, `find`, `text`, `html`, `attr`, `next`, `prev`, `first`, `eq`, `each` y acceso a elementos. No es una implementación completa de Cheerio ni de jsdom. Selectores y parsing dependen de DOMParser y querySelectorAll de Chromium 53.
+
+Fetch funciona mediante XMLHttpRequest y está sujeto a CORS, restricciones de cabeceras del navegador y límites de tiempo. No implementa todavía todas las clases de Fetch (Request, AbortController, streaming, arrayBuffer, FormData o cuerpos binarios).
+
+**Los scrapers Nuvio reales todavía no están habilitados.** El runtime aún necesita compatibilidad adicional de APIs y dependencias, pruebas con módulos reales y conexión segura de sus resultados al reproductor. La presencia de estas APIs básicas no garantiza que cualquier scraper funcione.
 
 ## TMDB
-La app usa la API v3 de TMDB desde el navegador mediante XMLHttpRequest. El usuario debe crear y configurar su propia API key. La clave queda guardada en localStorage del televisor. El catálogo implementado permite buscar películas y series y consultar su ficha; todavía no obtiene enlaces de reproducción desde los scrapers.
 
-## Runtime de complementos
-
-Android ejecuta cada scraper con QuickJS como módulo CommonJS y llama a `module.exports.getStreams(tmdbId, mediaType, season, episode)`. El runtime Android registra APIs anfitrionas para ajustes, TMDB, argumentos, captura de resultados, timers, fetch, URL, crypto, DOM/Cheerio y WASM.
-
-**webOS 4.x / Chromium 53:** WebAssembly no está disponible en este navegador. La app incorpora el paquete `@jitl/quickjs-asmjs-mjs-release-sync`, compilación JavaScript/asm.js del motor QuickJS de Bellard. La compilación asm.js evita WebAssembly, pero es considerablemente más lenta.
-
-La prueba disponible en Ajustes comprueba que el motor se inicializa y ejecuta código aislado. **Esto todavía no equivale a ejecutar scrapers Nuvio:** no se ha implementado el puente de APIs anfitrionas, el cargador CommonJS completo ni la adaptación de las dependencias de cada scraper (por ejemplo, fetch, URL, crypto o Cheerio). Los scrapers importados continúan almacenándose, no ejecutándose.
-
-El código de cada complemento debe ejecutarse en un runtime QuickJS separado, con límites de memoria y pila. No debe evaluarse código remoto mediante `eval` en el contexto principal de la interfaz.
+El usuario configura su propia API key v3 desde Ajustes. La clave se almacena localmente en el televisor.
 
 ## Reproductor
-Usa HTMLVideoElement. La compatibilidad depende de firmware, contenedor, códec, perfil, audio, DRM y servidor. No admite DRM, torrents ni cabeceras HTTP personalizadas. HLS solo funcionará si el navegador del televisor lo soporta nativamente.
 
-## Pendiente
-- Validar la carga y el rendimiento de QuickJS asm.js en el LG B9 real.
-- Implementar APIs anfitrionas compatibles con los scrapers Nuvio.
-- Ejecutar scrapers reales y validar CommonJS y sus dependencias.
-- Conectar los resultados de los scrapers con el reproductor.
-- Mejorar navegación y catálogo.
+No incluye DRM ni soporte de torrents. HLS depende del soporte nativo del navegador y del firmware del televisor.
