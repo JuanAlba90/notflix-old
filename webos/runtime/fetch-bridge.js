@@ -80,6 +80,7 @@ export function installFetchBridge(context, runtime) {
     return context.undefined;
   });
   context.setProp(context.global, "__notflix_fetch_start", start);
+  start.dispose();
 
   var cancel = context.newFunction("__notflix_fetch_cancel", function (idHandle) {
     var id = context.getString(idHandle);
@@ -91,6 +92,7 @@ export function installFetchBridge(context, runtime) {
     return context.undefined;
   });
   context.setProp(context.global, "__notflix_fetch_cancel", cancel);
+  cancel.dispose();
 
   var polyfill = [
     "(function(g){",
