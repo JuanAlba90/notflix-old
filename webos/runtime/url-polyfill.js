@@ -3,7 +3,7 @@ export var urlPolyfillSource = String.raw`
 (function(g){
 "use strict";
 function encode(s){return encodeURIComponent(String(s)).replace(/[!'()*]/g,function(c){return "%"+c.charCodeAt(0).toString(16).toUpperCase();});}
-function decode(s){try{return decodeURIComponent(String(s).replace(/\\+/g," "));}catch(e){return String(s);}}
+function decode(s){try{return decodeURIComponent(String(s).replace(/\+/g," "));}catch(e){return String(s);}}
 function URLSearchParams(init){
  this._pairs=[];
  var self=this;
