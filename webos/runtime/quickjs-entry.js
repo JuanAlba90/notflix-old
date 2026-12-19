@@ -67,7 +67,6 @@ window.NotflixQuickJSBundle = {
           finished = true;
           if (timeout) window.clearTimeout(timeout);
           if (bridge) { try { bridge.dispose(); } catch (ignore) {} }
-          if (callback && callback.alive) { try { callback.dispose(); } catch (ignore) {} }
           if (context && context.alive) { try { context.dispose(); } catch (ignore) {} }
           if (runtime && runtime.alive) { try { runtime.dispose(); } catch (ignore) {} }
           resolve({ ok: !!ok, detail: String(detail || "") });
