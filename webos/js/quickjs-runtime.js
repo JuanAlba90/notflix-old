@@ -78,13 +78,17 @@
       testButton.disabled = true;
       status.textContent = "Diagn\u00f3stico: cargando QuickJS asm.js\u2026";
       w.NotflixQuickJSRuntime.test().then(function (result) {
-        status.textContent = result.report || (
+        status.textContent = (result.report || (
           "Suma 1..100 = " + result.total +
-          "\nCommonJS = " + result.commonJs +
-          "\nCach\u00e9 = " + result.moduleCache
-        );
+          "\\nCommonJS = " + result.commonJs +
+          "\\nCaché = " + result.moduleCache
+        )) + "\\nRed HTTP: iniciando prueba real…";
+        return w.NotflixQuickJSBundle.networkTest().then(function (network) {
+          status.textContent += "\\nRed HTTP/JSON: " +
+            (network.ok ? "OK — " : "FALLO — ") + network.detail;
+        });
       }, function (error) {
-        status.textContent = "Error QuickJS:\n" + errorDetails(error);
+        status.textContent = "Error QuickJS:\\n" + errorDetails(error);
       }).then(function () {
         testButton.disabled = false;
         if (w.NotflixRemote) { w.NotflixRemote.refresh(); }
