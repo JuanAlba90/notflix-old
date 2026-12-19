@@ -14,7 +14,8 @@ export function installFetchBridge(context, runtime) {
         jobs.error.dispose();
         throw new Error(String(message));
       }
-      if (jobs && jobs.value) jobs.value.dispose();
+      // Successful executePendingJobs results contain a number, not a QuickJS handle.
+      // Only jobs.error is an owned handle and must be disposed.
     } catch (error) {
       // The next host callback/evaluation will surface a guest-side error.
     }
