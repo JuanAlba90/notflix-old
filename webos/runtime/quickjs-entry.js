@@ -1,6 +1,8 @@
 import variant from "@jitl/quickjs-asmjs-mjs-release-sync";
 import commonJsLoaderSource from "./commonjs-loader.js";
 import { installFetchBridge } from "./fetch-bridge.js";
+import { installHtmlBridge } from "./html-bridge.js";
+import { urlPolyfillSource } from "./url-polyfill.js";
 import { newQuickJSWASMModuleFromVariant } from "quickjs-emscripten-core";
 
 var diagnostics = window.NotflixQuickJSDiagnostics || (window.NotflixQuickJSDiagnostics = {});
@@ -20,6 +22,18 @@ function shortMessage(error) {
   var text = error && error.message ? String(error.message) : String(error || "Error desconocido");
   var line = text.split("\n")[0];
   return line.length > 220 ? line.slice(0, 220) + "\u2026" : line;
+}
+
+function installUrlBridge(context) {
+  var parse = context.newFunction("__notflix_parse_url", function (inputHandle, baseHandle) {
+    var input=context.getString(inputHandle), base=context.getString(baseHandle);
+    try { var u=new window.URL(input,base||window.location.href); return context.newString(JSON.stringify({href:u.href,protocol:u.protocol,username:u.username||"",password:u.password||"",host:u.host,hostname:u.hostname,port:u.port,pathname:u.pathname,search:u.search,hash:u.hash,origin:u.origin})); }
+    catch(e){return context.newString(JSON.stringify({href:"",error:String(e.message||e)}));}
+  });
+  context.setProp(context.global,"__notflix_parse_url",parse); parse.dispose();
+  var result=context.evalCode(urlPolyfillSource,"notflix-url-polyfill.js");
+  if(result.error){var msg=context.dump(result.error);result.error.dispose();throw new Error(String(msg));}
+  if(result.value)result.value.dispose();
 }
 
 function releaseEval(evalResult) {
@@ -59,6 +73,7 @@ window.NotflixQuickJSBundle = {
         var runtime = null;
         var context = null;
         var bridge = null;
+        var htmlBridge = null;
         var callback = null;
         var timeout = null;
         var finished = false;
@@ -68,6 +83,7 @@ window.NotflixQuickJSBundle = {
           finished = true;
           if (timeout) window.clearTimeout(timeout);
           if (bridge) { try { bridge.dispose(); } catch (ignore) {} }
+          if (htmlBridge) { try { htmlBridge.dispose(); } catch (ignore) {} }
           if (context && context.alive) { try { context.dispose(); } catch (ignore) {} }
           if (runtime && runtime.alive) { try { runtime.dispose(); } catch (ignore) {} }
           resolve({ ok: !!ok, detail: String(detail || "") });
@@ -78,6 +94,8 @@ window.NotflixQuickJSBundle = {
           runtime.setMaxStackSize(256 * 1024);
           context = runtime.newContext();
           bridge = installFetchBridge(context, runtime);
+          installUrlBridge(context);
+          htmlBridge = installHtmlBridge(context);
           callback = context.newFunction("__notflix_fetch_test_done", function (okHandle, detailHandle) {
             if (callbackReceived) return context.undefined;
             callbackReceived = true;
@@ -114,7 +132,7 @@ window.NotflixQuickJSBundle = {
   smokeTest: function () {
     diagnostics.phase = "smoke-test-start";
     return modulePromise.then(function (QuickJS) {
-      var lines = ["Notflix webOS 0.5.10"];
+      var lines = ["Notflix webOS 0.6.0"];
       var runtime = null;
       var context = null;
       var sumResult = null;
@@ -123,6 +141,7 @@ window.NotflixQuickJSBundle = {
       var commonJs = null;
       var moduleCache = null;
       var fetchBridge = null;
+      var htmlBridge = null;
       var fetchAvailable = false;
       var ok = false;
       try {
@@ -133,6 +152,8 @@ window.NotflixQuickJSBundle = {
         diagnostics.phase = "creating-context";
         context = runtime.newContext();
         fetchBridge = installFetchBridge(context, runtime);
+        installUrlBridge(context);
+        htmlBridge = installHtmlBridge(context);
         var fetchCheck = context.evalCode("typeof fetch === \'function\' && typeof Headers === \'function\' && typeof Response === \'function\'");
         if (fetchCheck.error) { throw new Error(shortMessage(context.dump(fetchCheck.error))); }
         fetchAvailable = context.dump(fetchCheck.value) === true;
@@ -174,6 +195,7 @@ window.NotflixQuickJSBundle = {
         lines.push("Excepci\u00f3n: " + shortMessage(error));
       } finally {
         if (fetchBridge) { try { fetchBridge.dispose(); } catch (error) { lines.push("Cierre fetch: " + shortMessage(error)); } }
+        if (htmlBridge) { try { htmlBridge.dispose(); } catch (error) { lines.push("Cierre HTML: " + shortMessage(error)); } }
         var releaseA = releaseEval(loaderResult);
         var releaseB = releaseEval(sumResult);
         if (releaseA) { lines.push("Liberar CommonJS: " + releaseA); }
