@@ -62,6 +62,7 @@ window.NotflixQuickJSBundle = {
         var callback = null;
         var timeout = null;
         var finished = false;
+        var callbackReceived = false;
         function finish(ok, detail) {
           if (finished) return;
           finished = true;
@@ -78,7 +79,11 @@ window.NotflixQuickJSBundle = {
           context = runtime.newContext();
           bridge = installFetchBridge(context, runtime);
           callback = context.newFunction("__notflix_fetch_test_done", function (okHandle, detailHandle) {
-            finish(context.dump(okHandle) === true, context.getString(detailHandle));
+            if (callbackReceived) return context.undefined;
+            callbackReceived = true;
+            var success = context.dump(okHandle) === true;
+            var detail = context.getString(detailHandle);
+            window.setTimeout(function () { finish(success, detail); }, 0);
             return context.undefined;
           });
           context.setProp(context.global, "__notflix_fetch_test_done", callback);
