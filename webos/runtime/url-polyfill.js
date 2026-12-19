@@ -22,6 +22,9 @@ URLSearchParams.prototype.has=function(k){return this.get(k)!==null;};
 URLSearchParams.prototype.set=function(k,v){k=String(k);var found=false,out=[];for(var i=0;i<this._pairs.length;i++){if(this._pairs[i][0]===k){if(!found){out.push([k,String(v)]);found=true;}}else out.push(this._pairs[i]);}if(!found)out.push([k,String(v)]);this._pairs=out;};
 URLSearchParams.prototype.sort=function(){this._pairs.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0;});};
 URLSearchParams.prototype.forEach=function(fn,thisArg){this._pairs.slice().forEach(function(p){fn.call(thisArg,p[1],p[0],this);},this);};
+URLSearchParams.prototype.keys=function(){return this._pairs.map(function(p){return p[0];});};
+URLSearchParams.prototype.values=function(){return this._pairs.map(function(p){return p[1];});};
+URLSearchParams.prototype.entries=function(){return this._pairs.map(function(p){return [p[0],p[1]];});};
 URLSearchParams.prototype.toString=function(){return this._pairs.map(function(p){return encode(p[0])+"="+encode(p[1]);}).join("&");};
 function URL(input,base){
  var raw=JSON.parse(g.__notflix_parse_url(String(input),base==null?"":String(base)));
