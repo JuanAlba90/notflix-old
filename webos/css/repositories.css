@@ -8,3 +8,6 @@
 .repo-name { font-weight: bold; display: block; margin-bottom: 5px; }
 .repo-meta { color: #999; font-size: 14px; overflow-wrap: anywhere; display: block; }
 .repo-remove { margin-top: 8px; padding: 7px 12px; background: #333; border: 0; border-radius: 4px; }
+.scraper-test { margin-right: 10px; }
+.scraper-test:disabled { opacity: .55; }
+.scraper-test-output { margin-top: 8px; white-space: normal; }
