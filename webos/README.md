@@ -1,4 +1,4 @@
-# Notflix para webOS TV — 0.7.0
+# Notflix para webOS TV — 0.7.2
 
 Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 
@@ -31,7 +31,7 @@ La prueba ejecuta código de terceros dentro de un QuickJS aislado. No convierte
 - `console.log/info/warn/error/debug` (salida de diagnóstico limitada).
 - `fetch` para solicitudes HTTP de texto/JSON, con `Headers`, `Response.text()`, `Response.json()` y `Response.clone()`.
 - `URL` y `URLSearchParams` con operaciones habituales, incluidas claves y valores repetidos.
-- `cheerio.load`, selección CSS, contexto, `find`, `text`, `html`, `attr`, `each`, `first`, `last`, `eq`, `get`, `map`, `filter`, `children`, `parent`, `next`, `prev`, `toArray`.
+- `cheerio.load`, selección CSS, contexto, `find`, `text`, `html`, `attr`, `each`, `first`, `last`, `eq`, `get`, `map`, `filter` por función o selector, `children` directos con filtro, `parent` con filtro, `closest`, `is`, `has`, `next`, `prev`, `toArray`.
 - `SCRAPER_ID`, `SCRAPER_SETTINGS` y `TMDB_API_KEY`.
 - `require('cheerio')`, `require('cheerio-without-node-native')` y `require('react-native-cheerio')`.
 
