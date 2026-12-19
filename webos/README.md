@@ -2,6 +2,12 @@
 
 Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 
+## Cambios de 0.7.2
+
+- Corrige `children()` para devolver solo hijos directos.
+- Añade filtros por selector, `closest()`, `is()` y `has()` al adaptador Cheerio.
+- Amplía la prueba automática del motor para comprobar estas operaciones.
+
 ## Funcionalidad
 
 - Navegación con mando.
