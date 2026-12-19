@@ -1,35 +1,52 @@
-# Notflix para webOS TV — 0.6.0
+# Notflix para webOS TV — 0.7.0
 
-Port independiente de Notflix para webOS TV 4.x / Chromium 53.
+Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 
-## Funcionalidad disponible
+## Funcionalidad
 
-- Interfaz de catálogo y navegación con mando.
+- Navegación con mando.
 - Búsqueda de películas y series con TMDB y ficha básica.
-- Reproductor HTML5 para URL directa MP4/HLS, sujeto a los códecs y capacidades del firmware.
-- Importación y almacenamiento local de manifiestos Nuvio y código de scrapers.
-- Runtime QuickJS compilado a asm.js, sin depender de WebAssembly.
-- Cargador CommonJS con resolución de rutas relativas y caché de módulos.
-- Puente Fetch asíncrono basado en XMLHttpRequest del navegador.
+- Reproductor HTML5 para URL directa MP4/HLS, sujeto a códecs y capacidades del firmware.
+- Importación y almacenamiento local de manifiestos Nuvio y código JavaScript.
+- Runtime QuickJS compilado a asm.js.
+- Cargador CommonJS con resolución de rutas relativas y caché.
+- Puente Fetch asíncrono basado en XMLHttpRequest.
 - Polyfills iniciales de URL y URLSearchParams.
-- Adaptador HTML/Cheerio parcial basado en DOMParser y selectores CSS nativos del navegador.
+- Adaptador parcial de Cheerio sobre DOMParser y selectores CSS.
+- Ejecución aislada de un scraper importado mediante `getStreams(tmdbId, mediaType, season, episode)`.
+- Prueba individual desde Ajustes, con límite de tiempo y memoria por ejecución.
 
-## Diagnóstico del runtime
+## Probar un scraper
 
-En Ajustes se puede ejecutar una prueba aislada de QuickJS. Comprueba aritmética, CommonJS, caché, Fetch, URL, URLSearchParams y operaciones básicas de selección HTML/texto/atributos. La prueba de red consulta un endpoint JSON público de GitHub.
+1. En Ajustes, importa un repositorio Nuvio mediante su URL de `manifest.json`.
+2. En la lista de scrapers importados, pulsa **Probar scraper** en uno de ellos.
+3. La prueba utiliza TMDB ID `603` (The Matrix), película o episodio según los tipos declarados.
+4. Se muestran el número de resultados, el primer título y los mensajes de consola.
 
-## Compatibilidad y limitaciones
+La prueba ejecuta código de terceros dentro de un QuickJS aislado. No convierte todavía automáticamente los resultados en opciones del reproductor. Importa únicamente código de repositorios en los que confíes.
 
-El adaptador Cheerio cubre actualmente una parte pequeña de la API: `load`, selección CSS, `find`, `text`, `html`, `attr`, `next`, `prev`, `first`, `eq`, `each` y acceso a elementos. No es una implementación completa de Cheerio ni de jsdom. Selectores y parsing dependen de DOMParser y querySelectorAll de Chromium 53.
+## APIs disponibles en esta versión
 
-Fetch funciona mediante XMLHttpRequest y está sujeto a CORS, restricciones de cabeceras del navegador y límites de tiempo. No implementa todavía todas las clases de Fetch (Request, AbortController, streaming, arrayBuffer, FormData o cuerpos binarios).
+- `global`, `globalThis`, `window`, `self`.
+- `console.log/info/warn/error/debug` (salida de diagnóstico limitada).
+- `fetch` para solicitudes HTTP de texto/JSON, con `Headers`, `Response.text()`, `Response.json()` y `Response.clone()`.
+- `URL` y `URLSearchParams` con operaciones habituales, incluidas claves y valores repetidos.
+- `cheerio.load`, selección CSS, contexto, `find`, `text`, `html`, `attr`, `each`, `first`, `last`, `eq`, `get`, `map`, `filter`, `children`, `parent`, `next`, `prev`, `toArray`.
+- `SCRAPER_ID`, `SCRAPER_SETTINGS` y `TMDB_API_KEY`.
+- `require('cheerio')`, `require('cheerio-without-node-native')` y `require('react-native-cheerio')`.
 
-**Los scrapers Nuvio reales todavía no están habilitados.** El runtime aún necesita compatibilidad adicional de APIs y dependencias, pruebas con módulos reales y conexión segura de sus resultados al reproductor. La presencia de estas APIs básicas no garantiza que cualquier scraper funcione.
+## Limitaciones conocidas
+
+No es una implementación completa de Node.js, Fetch, Cheerio ni del runtime Android. No están implementados todavía `crypto-js`, `AbortController`, `Request`, `Response.arrayBuffer()`, cuerpos binarios/FormData, streaming ni todas las APIs de Node. El navegador aplica CORS y limita algunas cabeceras HTTP, por lo que algunos scrapers pueden no funcionar aunque otros sí.
+
+El parser depende de DOMParser y querySelectorAll de Chromium 53. Algunos selectores/extensiones de Cheerio, incluidos selectores jQuery como `:contains()`, pueden no estar disponibles.
+
+La ejecución se limita a 45 segundos y 12 MiB de memoria QuickJS por prueba. Las peticiones individuales tienen un timeout de 30 segundos. No hay ejecución simultánea deliberada de scrapers en esta fase.
 
 ## TMDB
 
-El usuario configura su propia API key v3 desde Ajustes. La clave se almacena localmente en el televisor.
+El usuario configura su propia API key v3 desde Ajustes. Se almacena localmente en el televisor.
 
 ## Reproductor
 
-No incluye DRM ni soporte de torrents. HLS depende del soporte nativo del navegador y del firmware del televisor.
+No incluye DRM ni torrents. HLS depende del soporte nativo del firmware.
