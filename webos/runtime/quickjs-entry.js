@@ -194,7 +194,7 @@ window.NotflixQuickJSBundle = {
   smokeTest: function () {
     diagnostics.phase = "smoke-test-start";
     return modulePromise.then(function (QuickJS) {
-      var lines = ["Notflix webOS 0.7.0"];
+      var lines = ["Notflix webOS 0.7.2"];
       var runtime = null;
       var context = null;
       var sumResult = null;
@@ -221,10 +221,10 @@ window.NotflixQuickJSBundle = {
         fetchAvailable = context.dump(fetchCheck.value) === true;
         releaseEval(fetchCheck);
         lines.push("Fetch polyfill: " + (fetchAvailable ? "API instalada" : "FALLO"));
-        var compatResult = context.evalCode("(function(){var u=new URL('../watch?v=1&v=2','https://example.com/a/b');var p=new URLSearchParams('a=1&a=2');var $=cheerio.load('<html><body><section id=\\\"box\\\"><div class=\\\"item\\\"><b>Hola</b></div><div class=\\\"item\\\"><b>Adios</b></div></section></body></html>');var items=$('.item');var mapped=items.map(function(){return this.text();}).get();return {href:u.href,all:p.getAll('a').length,keys:p.keys().length,second:p.values()[1],text:items.first().text(),attr:items.first().attr('class'),parent:items.first().parent().attr('id'),mapped:mapped.join(',')};})()");
+        var compatResult = context.evalCode("(function(){var u=new URL('../watch?v=1&v=2','https://example.com/a/b');var p=new URLSearchParams('a=1&a=2');var $=cheerio.load('<html><body><section id=\\\"box\\\"><div class=\\\"item\\\"><b>Hola</b></div><div class=\\\"item\\\"><b>Adios</b></div></section></body></html>');var items=$('.item');var mapped=items.map(function(){return this.text();}).get();var children=$('#box').children('.item');var filtered=items.filter('[data-kind="b"]');var closest=items.first().find('b').closest('.item');return {href:u.href,all:p.getAll('a').length,keys:p.keys().length,second:p.values()[1],text:items.first().text(),attr:items.first().attr('class'),parent:items.first().parent().attr('id'),mapped:mapped.join(','),children:children.length,filter:filtered.attr('data-kind'),closest:closest.attr('data-kind')};})()");
         var compatOk = false;
         if (compatResult.error) { lines.push("URL/HTML: FALLO " + shortMessage(context.dump(compatResult.error))); compatResult.error.dispose(); }
-        else { var cv=context.dump(compatResult.value); compatOk=!!cv && cv.href==="https://example.com/watch?v=1&v=2" && cv.all===2 && cv.keys===2 && cv.second==="2" && cv.text==="Hola" && cv.attr==="item" && cv.parent==="box" && cv.mapped==="Hola,Adios"; lines.push("URL/URLSearchParams/Cheerio: "+(compatOk?"OK":"FALLO")+(compatOk?"":" — "+JSON.stringify(cv))); releaseEval(compatResult); }
+        else { var cv=context.dump(compatResult.value); compatOk=!!cv && cv.href==="https://example.com/watch?v=1&v=2" && cv.all===2 && cv.keys===2 && cv.second==="2" && cv.text==="Hola" && cv.attr==="item" && cv.parent==="box" && cv.mapped==="Hola,Adios" && cv.children===2 && cv.filter==="b" && cv.closest==="a"; lines.push("URL/URLSearchParams/Cheerio: "+(compatOk?"OK":"FALLO")+(compatOk?"":" — "+JSON.stringify(cv))); releaseEval(compatResult); }
 
         diagnostics.phase = "evaluating-smoke-test";
         sumResult = context.evalCode("(function(){ var sum=0; for(var i=1;i<=100;i++){sum+=i;} return sum; })()");
