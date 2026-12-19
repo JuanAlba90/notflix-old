@@ -203,13 +203,55 @@
         scraperMeta.textContent = (scraper.supportedTypes || []).join(", ") + " · " + scraper.filename;
         scraperLi.appendChild(scraperName);
         scraperLi.appendChild(scraperMeta);
+        var testButton = document.createElement("button");
+        var testOutput = document.createElement("p");
+        testButton.className = "repo-remove scraper-test";
+        testButton.textContent = "Probar scraper";
+        testOutput.className = "repo-meta scraper-test-output";
+        testOutput.textContent = "Sin probar.";
+        testButton.addEventListener("click", (function (scraper, button, output) {
+          return function () {
+            if (!window.NotflixQuickJSRuntime || typeof window.NotflixQuickJSRuntime.runScraper !== "function") {
+              output.textContent = "El runtime QuickJS no está disponible.";
+              return;
+            }
+            button.disabled = true;
+            output.textContent = "Ejecutando en QuickJS…";
+            var mediaType = (scraper.supportedTypes || []).some(function (t) {
+              return String(t).toLowerCase() === "movie";
+            }) ? "movie" : "tv";
+            window.NotflixQuickJSRuntime.runScraper(scraper.code, {
+              tmdbId: "603", mediaType: mediaType, season: mediaType === "tv" ? 1 : null,
+              episode: mediaType === "tv" ? 1 : null
+            }).then(function (result) {
+              var count = result.results ? result.results.length : 0;
+              if (result.ok) {
+                output.textContent = "Ejecución correcta: " + count + " resultado(s)." +
+                  (count ? " Primer resultado: " + String(result.results[0].title || result.results[0].name || "Sin título") : "");
+              } else {
+                output.textContent = "Error: " + String(result.error || "El scraper no devolvió resultados válidos.");
+              }
+              if (result.logs && result.logs.length) {
+                output.textContent += " · " + result.logs.slice(0, 3).join(" | ").substring(0, 500);
+              }
+            }, function (error) {
+              output.textContent = "Error de runtime: " + String(error && error.message || error);
+            }).then(function () {
+              button.disabled = false;
+              window.NotflixRemote.refresh();
+            });
+          };
+        }(scraper, testButton, testOutput)));
+        scraperLi.appendChild(document.createElement("br"));
+        scraperLi.appendChild(testButton);
+        scraperLi.appendChild(testOutput);
         scrapersNode.appendChild(scraperLi);
       }
     }
     if (scraperCount) {
       var notice = document.createElement("li");
       notice.className = "repo-meta";
-      notice.textContent = scraperCount + " scraper(s) descargados. No se ejecutan: falta implementar el runtime compatible.";
+      notice.textContent = scraperCount + " scraper(s) importados. Puedes probarlos individualmente en QuickJS; todavía no se envían automáticamente al reproductor.";
       scrapersNode.appendChild(notice);
     }
     window.NotflixRemote.refresh();
