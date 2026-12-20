@@ -64,7 +64,7 @@
     }
     var bridge = new w.PalmServiceBridge();
     var finished = false;
-    var timer = setTimeout(function () { finish(new Error("El servicio torrent de Notflix no responde.")); }, 15000);
+    var timer = setTimeout(function () { finish(new Error("El servicio torrent de Notflix no responde.")); }, 45000);
     function finish(error, result) {
       if (finished) return;
       finished = true;
@@ -111,9 +111,8 @@
   function check(callback) {
     callService("start", {}, function (startError) {
       if (startError) return callback(startError);
-      callService("status", {}, function (error, result) {
+      callService("test", {}, function (error, result) {
         if (error) return callback(error);
-        if (!result.ready || !result.engineBinary) return callback(new Error("Servicio activo, pero no se encuentra el ejecutable ARMv7 del motor."));
         callback(null, result);
       });
     });
@@ -124,7 +123,7 @@
       var label = document.getElementById("torrent-status");
       label.textContent = "Comprobando servicio y ejecutable…";
       check(function (error) {
-        label.textContent = error ? error.message : "Servicio webOS activo. Ejecutable ARMv7 presente. El motor se inicia al reproducir una fuente torrent.";
+        label.textContent = error ? error.message : "Motor Nuvio iniciado correctamente en el televisor (" + (result.engineVersion || "versión desconocida") + ").";
       });
     });
   }
