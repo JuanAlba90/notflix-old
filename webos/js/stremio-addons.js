@@ -15,19 +15,36 @@
   function request(url, done) {
     var xhr = new XMLHttpRequest(), ended = false;
     function finish(err, value) { if (ended) { return; } ended = true; done(err, value); }
-    xhr.open("GET", url, true);
-    xhr.timeout = 20000;
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) { return; }
-      if (xhr.status >= 200 && xhr.status < 300) {
-        try { finish(null, JSON.parse(xhr.responseText)); }
-        catch (e) { finish(new Error("La respuesta no es JSON válido.")); }
-      } else if (xhr.status === 0) { finish(new Error("La conexión fue bloqueada o falló (red, CORS o TLS); el navegador devolvió estado 0, no un código HTTP.")); }
-      else { finish(new Error("HTTP " + xhr.status + " al consultar el complemento.")); }
-    };
-    xhr.onerror = function () { finish(new Error("Error de red o CORS. El servidor debe permitir solicitudes desde webOS.")); };
-    xhr.ontimeout = function () { finish(new Error("El complemento ha tardado demasiado en responder.")); };
-    try { xhr.send(null); } catch (e) { finish(e); }
+    function hostOf(value) {
+      var text = String(value || ""), start = text.indexOf("://"), end;
+      if (start < 0) { return text; }
+      start += 3;
+      end = text.indexOf("/", start);
+      if (end < 0) { end = text.length; }
+      return text.substring(start, end);
+    }
+    function statusZero() {
+      return new Error("webOS no recibió una respuesta HTTP de " + hostOf(url) +
+        ". El estado 0 no permite distinguir entre bloqueo CORS, fallo TLS/certificado, DNS o conexión. " +
+        "No es un HTTP 0 enviado por Torrentio. Prueba la misma URL en el navegador del televisor; " +
+        "si abre allí pero falla en Notflix, es probable un bloqueo CORS. Si tampoco abre, revisa TLS/DNS o el certificado.");
+    }
+    try {
+      xhr.open("GET", url, true);
+      xhr.timeout = 20000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) { return; }
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try { finish(null, JSON.parse(xhr.responseText)); }
+          catch (e) { finish(new Error("La respuesta de " + hostOf(url) + " no es JSON válido.")); }
+        } else if (xhr.status === 0) { finish(statusZero()); }
+        else { finish(new Error("HTTP " + xhr.status + " al consultar " + hostOf(url) + ".")); }
+      };
+      xhr.onerror = function () { finish(statusZero()); };
+      xhr.ontimeout = function () { finish(new Error("La petición a " + hostOf(url) + " superó 20 segundos.")); };
+      xhr.onabort = function () { finish(new Error("La petición a " + hostOf(url) + " fue cancelada.")); };
+      xhr.send(null);
+    } catch (e) { finish(e); }
   }
   function normalizeUrl(raw) {
     var url = trim(raw);
@@ -36,11 +53,37 @@
     if (!/\/manifest\.json(?:\?|$)/i.test(url)) { url = url.replace(/\/$/, "") + "/manifest.json"; }
     return url;
   }
-  function hasResource(manifest, wanted) {
-    var resources = manifest.resources || [], i, r;
+  function resourceEntry(addon, wanted) {
+    var resources = addon.resources || [], i, r;
     for (i = 0; i < resources.length; i += 1) {
       r = resources[i];
-      if ((typeof r === "string" ? r : r && r.name) === wanted) { return true; }
+      if ((typeof r === "string" ? r : r && r.name) === wanted) { return r; }
+    }
+    return null;
+  }
+  function supports(addon, wanted, type, id) {
+    var resource = resourceEntry(addon, wanted);
+    var types, prefixes, i, matched;
+    if (!resource) { return false; }
+    types = (typeof resource === "object" && resource.types) ? resource.types : addon.types;
+    prefixes = (typeof resource === "object" && resource.idPrefixes) ? resource.idPrefixes : addon.idPrefixes;
+    if (types && types.length && type && types.indexOf(type) < 0) { return false; }
+    if (prefixes && prefixes.length && id) {
+      matched = false;
+      for (i = 0; i < prefixes.length; i += 1) {
+        if (String(id).indexOf(prefixes[i]) === 0) { matched = true; break; }
+      }
+      if (!matched) { return false; }
+    }
+    return true;
+  }
+  function manifestSupportsMedia(manifest) {
+    var types = manifest.types || [], resources = manifest.resources || [], i, r, rt;
+    if (types.indexOf("movie") >= 0 || types.indexOf("series") >= 0) { return true; }
+    for (i = 0; i < resources.length; i += 1) {
+      r = resources[i];
+      rt = r && typeof r === "object" ? r.types : null;
+      if (rt && (rt.indexOf("movie") >= 0 || rt.indexOf("series") >= 0)) { return true; }
     }
     return false;
   }
@@ -69,16 +112,16 @@
     status.textContent = "Descargando manifiesto Stremio…";
     request(url, function (error, manifest) {
       if (error) { status.textContent = "No se pudo instalar: " + error.message; return; }
-      if (!manifest || !manifest.id || !manifest.name || !manifest.version || (!hasResource(manifest, "stream") && !hasResource(manifest, "catalog"))) {
+      if (!manifest || !manifest.id || !manifest.name || !manifest.version || (!resourceEntry({ resources: manifest.resources || [] }, "stream") && !resourceEntry({ resources: manifest.resources || [] }, "catalog"))) {
         status.textContent = "Manifiesto no compatible: se requiere id, name, version y recurso catalog o stream.";
         return;
       }
       var types = manifest.types || [];
-      if (types.indexOf("movie") < 0 && types.indexOf("series") < 0) {
+      if (!manifestSupportsMedia(manifest)) {
         status.textContent = "El complemento no declara soporte para películas ni series.";
         return;
       }
-      list.push({ url: url, id: manifest.id, name: manifest.name, version: manifest.version, types: types, resources: manifest.resources || [], catalogs: manifest.catalogs || [] });
+      list.push({ url: url, id: manifest.id, name: manifest.name, version: manifest.version, types: types, idPrefixes: manifest.idPrefixes || [], resources: manifest.resources || [], catalogs: manifest.catalogs || [] });
       if (!save(list)) { status.textContent = "No hay espacio suficiente en el almacenamiento del televisor."; return; }
       if (typeof rawOverride !== "string") { input.value = ""; }
       render();
@@ -97,7 +140,7 @@
     var addons = read(), eligible = [], i, pending, results = [], errors = [];
     var resourceType = type === "tv" ? "series" : "movie";
     for (i = 0; i < addons.length; i += 1) {
-      if (addons[i].types.indexOf(resourceType) >= 0 && hasResource({ resources: addons[i].resources || [] }, "stream")) { eligible.push(addons[i]); }
+      if (supports(addons[i], "stream", resourceType, imdbId)) { eligible.push(addons[i]); }
     }
     if (!eligible.length) { done(new Error("No hay complementos instalados compatibles con " + resourceType + ".")); return; }
     pending = eligible.length;
