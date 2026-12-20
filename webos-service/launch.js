@@ -219,15 +219,26 @@ function startEngine(callback) {
     if (engine === current) engineFailure("engine exited code=" + code + " signal=" + signal);
   });
 }
-function stopEngine() {
-  if (!engine) return;
+function stopEngine(callback) {
+  if (!engine) {
+    if (callback) callback();
+    return;
+  }
   var current = engine;
+  var finished = false;
   engine = null;
   settle(current.readyWaiters, "engine stopped");
   failAll("engine stopped");
+  function finish() {
+    if (finished) return;
+    finished = true;
+    if (callback) callback();
+  }
+  current.child.once("exit", finish);
   try { current.child.stdin.end(); } catch (ignore) {}
   setTimeout(function () {
     try { current.child.kill("SIGKILL"); } catch (ignore) {}
+    finish();
   }, 5000);
 }
 function cleanTrackers(trackers) {
@@ -367,8 +378,9 @@ service.register("test", function (message) {
   startEngine(function (error) {
     if (error) return message.respond({ returnValue: false, error: error });
     var version = engine && engine.version ? engine.version : "desconocida";
-    stopEngine();
-    message.respond({ returnValue: true, engineReady: true, engineVersion: version });
+    stopEngine(function () {
+      message.respond({ returnValue: true, engineReady: true, engineVersion: version });
+    });
   });
 });
 service.register("status", function (message) {
