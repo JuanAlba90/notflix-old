@@ -163,7 +163,7 @@
               details.textContent = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent BitTorrent" : ""].filter(Boolean).join(" · ");
               row.appendChild(label);
               if (details.textContent) { row.appendChild(details); }
-              if (stream.url && /^https?:\\/\\//i.test(stream.url)) {
+              if (stream.url && (stream.url.indexOf("http://") === 0 || stream.url.indexOf("https://") === 0)) {
                 var play = d.createElement("button");
                 play.className = "catalog-select";
                 play.textContent = "Reproducir";
