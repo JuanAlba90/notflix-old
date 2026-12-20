@@ -56,7 +56,7 @@ var appInfo = JSON.parse(app.data.toString('utf8'));
 var serviceInfo = JSON.parse(service.data.toString('utf8'));
 var serviceList = JSON.parse(appServices.data.toString('utf8'));
 var serviceMeta = JSON.parse(serviceManifest.data.toString('utf8'));
-if (appInfo.version !== '0.11.0' || serviceInfo.version !== appInfo.version) throw new Error('App/service version mismatch.');
+if (!/^\d+\.\d+\.\d+$/.test(appInfo.version || '') || serviceInfo.version !== appInfo.version) throw new Error('App/service version mismatch.');
 if (!serviceList.some(function (item) { return item.name === serviceMeta.id; })) throw new Error('App does not register its torrent service.');
 if (!serviceMeta.services.some(function (item) { return item.name === serviceMeta.id; })) throw new Error('Service manifest id mismatch.');
 if ((engine.mode & 73) !== 73) throw new Error('sc-engine is not executable in the packaged IPK: ' + engine.mode.toString(8));
