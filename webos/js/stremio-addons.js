@@ -35,11 +35,11 @@
     if (!/\/manifest\.json(?:\?|$)/i.test(url)) { url = url.replace(/\/$/, "") + "/manifest.json"; }
     return url;
   }
-  function hasStreamResource(manifest) {
+  function hasResource(manifest, wanted) {
     var resources = manifest.resources || [], i, r;
     for (i = 0; i < resources.length; i += 1) {
       r = resources[i];
-      if ((typeof r === "string" ? r : r && r.name) === "stream") { return true; }
+      if ((typeof r === "string" ? r : r && r.name) === wanted) { return true; }
     }
     return false;
   }
@@ -68,8 +68,8 @@
     status.textContent = "Descargando manifiesto Stremio…";
     request(url, function (error, manifest) {
       if (error) { status.textContent = "No se pudo instalar: " + error.message; return; }
-      if (!manifest || !manifest.id || !manifest.name || !manifest.version || !hasStreamResource(manifest)) {
-        status.textContent = "Manifiesto no compatible: se requiere id, name, version y recurso stream.";
+      if (!manifest || !manifest.id || !manifest.name || !manifest.version || (!hasResource(manifest, "stream") && !hasResource(manifest, "catalog"))) {
+        status.textContent = "Manifiesto no compatible: se requiere id, name, version y recurso catalog o stream.";
         return;
       }
       var types = manifest.types || [];
@@ -77,7 +77,7 @@
         status.textContent = "El complemento no declara soporte para películas ni series.";
         return;
       }
-      list.push({ url: url, id: manifest.id, name: manifest.name, version: manifest.version, types: types, resources: manifest.resources || [] });
+      list.push({ url: url, id: manifest.id, name: manifest.name, version: manifest.version, types: types, resources: manifest.resources || [], catalogs: manifest.catalogs || [] });
       if (!save(list)) { status.textContent = "No hay espacio suficiente en el almacenamiento del televisor."; return; }
       if (typeof rawOverride !== "string") { input.value = ""; }
       render();
@@ -128,5 +128,38 @@
     if (torrentio) { torrentio.addEventListener("click", function () { add("https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,mejortorrent,wolfmax4k|language=spanish|qualityfilter=threed,scr,cam,unknown|limit=10/manifest.json"); }); }
     render();
   }
-  w.NotflixStremio = { init: init, render: render, getStreams: getStreams };
+  function getCatalogs() {
+    var addons = read(), out = [], i, j;
+    for (i = 0; i < addons.length; i += 1) {
+      for (j = 0; j < (addons[i].catalogs || []).length; j += 1) {
+        out.push({ addon: addons[i], catalog: addons[i].catalogs[j] });
+      }
+    }
+    return out;
+  }
+  function catalogUrl(addon, catalog, extra) {
+    var marker = addon.url.toLowerCase().indexOf("/manifest.json");
+    var base = marker >= 0 ? addon.url.substring(0, marker) : addon.url.replace(/\\/$/, "");
+    var url = base + "/catalog/" + encodePath(catalog.type) + "/" + encodePath(catalog.id) + ".json";
+    var pairs = [], key;
+    extra = extra || {};
+    for (key in extra) {
+      if (Object.prototype.hasOwnProperty.call(extra, key) && extra[key] !== "" && extra[key] !== null && typeof extra[key] !== "undefined") {
+        pairs.push(encodeURIComponent(key) + "=" + encodeURIComponent(String(extra[key])));
+      }
+    }
+    return url + (pairs.length ? "?" + pairs.join("&") : "");
+  }
+  function getCatalog(entry, extra, done) {
+    request(catalogUrl(entry.addon, entry.catalog, extra), function (error, payload) {
+      if (error) { done(error); return; }
+      var metas = payload && payload.metas;
+      if (Object.prototype.toString.call(metas) !== "[object Array]") {
+        done(new Error("El catálogo no devolvió una lista 'metas' válida."));
+        return;
+      }
+      done(null, metas);
+    });
+  }
+  w.NotflixStremio = { init: init, render: render, getStreams: getStreams, getCatalogs: getCatalogs, getCatalog: getCatalog };
 }(window, document));
