@@ -2,7 +2,7 @@
   "use strict";
   var current = null, currentExtra = {}, currentOffset = 0, lastMetas = [];
   function byId(id) { return d.getElementById(id); }
-  function clean(v) { return String(v || "").replace(/^\\s+|\\s+$/g, ""); }
+  function clean(v) { return String(v || "").replace(/^\s+|\s+$/g, ""); }
   function node(tag, cls, value) {
     var el = d.createElement(tag);
     if (cls) { el.className = cls; }
