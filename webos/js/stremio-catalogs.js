@@ -158,7 +158,7 @@
               var play = node("button", "catalog-select", "Reproducir");
               play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url); });
               row.appendChild(play);
-            } else if (stream.infoHash || stream.info_hash || (stream.url && /^magnet:/i.test(stream.url))) {
+            } else if (stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url))) {
               var torrentPlay = node("button", "catalog-select", "Reproducir torrent");
               torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream); });
               row.appendChild(torrentPlay);
