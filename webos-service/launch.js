@@ -362,6 +362,14 @@ service.register("stop", function (message) {
   stopEngine();
   message.respond({ returnValue: true, stopped: true });
 });
+service.register("test", function (message) {
+  startEngine(function (error) {
+    if (error) return message.respond({ returnValue: false, error: error });
+    var version = engine && engine.version ? engine.version : "desconocida";
+    stopEngine();
+    message.respond({ returnValue: true, engineReady: true, engineVersion: version });
+  });
+});
 service.register("status", function (message) {
   message.respond({
     returnValue: true,
