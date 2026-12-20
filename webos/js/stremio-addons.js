@@ -60,9 +60,9 @@
     }
     w.NotflixRemote.refresh();
   }
-  function add() {
+  function add(rawOverride) {
     var input = d.getElementById("stremio-addon-url"), status = d.getElementById("stremio-addon-status"), url;
-    try { url = normalizeUrl(input.value); } catch (e) { status.textContent = e.message; return; }
+    try { url = normalizeUrl(typeof rawOverride === "string" ? rawOverride : input.value); } catch (e) { status.textContent = e.message; return; }
     var list = read(), i;
     for (i = 0; i < list.length; i += 1) { if (list[i].url === url) { status.textContent = "Ese complemento ya está instalado."; return; } }
     status.textContent = "Descargando manifiesto Stremio…";
@@ -79,7 +79,7 @@
       }
       list.push({ url: url, id: manifest.id, name: manifest.name, version: manifest.version, types: types, resources: manifest.resources || [] });
       if (!save(list)) { status.textContent = "No hay espacio suficiente en el almacenamiento del televisor."; return; }
-      input.value = "";
+      if (typeof rawOverride !== "string") { input.value = ""; }
       render();
       status.textContent = "Instalado: " + manifest.name + ".";
     });
@@ -123,7 +123,9 @@
   }
   function init() {
     var button = d.getElementById("stremio-addon-add");
-    if (button) { button.addEventListener("click", add); }
+    if (button) { button.addEventListener("click", function () { add(); }); }
+    var torrentio = d.getElementById("stremio-torrentio-install");
+    if (torrentio) { torrentio.addEventListener("click", function () { add("https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,mejortorrent,wolfmax4k|language=spanish|qualityfilter=threed,scr,cam,unknown|limit=10/manifest.json"); }); }
     render();
   }
   w.NotflixStremio = { init: init, render: render, getStreams: getStreams };
