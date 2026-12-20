@@ -160,15 +160,21 @@
               label.className = "catalog-meta";
               label.textContent = (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "");
               details.className = "catalog-overview";
-              details.textContent = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent (no reproducible directamente en webOS)" : ""].filter(Boolean).join(" · ");
+              details.textContent = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent BitTorrent" : ""].filter(Boolean).join(" · ");
               row.appendChild(label);
               if (details.textContent) { row.appendChild(details); }
-              if (stream.url && /^https?:\/\//i.test(stream.url)) {
+              if (stream.url && (stream.url.indexOf("http://") === 0 || stream.url.indexOf("https://") === 0)) {
                 var play = d.createElement("button");
                 play.className = "catalog-select";
                 play.textContent = "Reproducir";
                 play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url); });
                 row.appendChild(play);
+              } else if (stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url))) {
+                var torrentPlay = d.createElement("button");
+                torrentPlay.className = "catalog-select";
+                torrentPlay.textContent = "Reproducir torrent";
+                torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream); });
+                row.appendChild(torrentPlay);
               } else {
                 var unsupported = d.createElement("p");
                 unsupported.className = "catalog-overview";

@@ -1,1 +1,156 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Notflix</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/repositories.css"><link rel="stylesheet" href="css/player.css"><link rel="stylesheet" href="css/catalog.css"><link rel="stylesheet" href="css/runtime-diagnostics.css"></head><body><div id="app"><header class="topbar"><div class="brand">NOTFLIX<span>.</span></div><nav id="main-nav"><button class="nav-item focused" data-view="home">Inicio</button><button class="nav-item" data-view="search">Buscar</button><button class="nav-item" data-view="settings">Ajustes</button></nav><div class="device-label">webOS TV</div></header><main><section id="view-home" class="view active"><div class="hero"><div class="hero-copy"><p class="eyebrow">NOTFLIX PARA webOS</p><h1>Tu cine,<br>en casa.</h1><p class="intro">Interfaz web independiente para televisores LG.</p><button id="start-search" class="primary-button">Explorar</button></div><div class="hero-mark">N</div></div><section class="content-section"><h2>Reproducción de prueba</h2><div class="empty-state"><h3>El reproductor HTML5 está preparado</h3><p>En Ajustes puedes introducir una URL de vídeo directa para comprobar la compatibilidad del televisor.</p><button id="open-player" class="primary-button">Probar reproductor</button></div></section></section><section id="view-search" class="view"><p class="eyebrow">DESCUBRIR</p><h1>Buscar</h1><section class="stremio-catalog-panel"><h2>Catálogos de complementos</h2><p class="muted">Explora películas y series proporcionadas por tus complementos Stremio.</p><div id="stremio-catalog-list" class="catalog-tools"></div><div class="catalog-tools"><input id="stremio-catalog-search" type="text" placeholder="Buscar dentro del catálogo (si está disponible)"><select id="stremio-catalog-genre"><option value="">Todos los géneros / filtros</option></select><button id="stremio-catalog-filter" class="type-button">Aplicar filtro</button><button id="stremio-catalog-refresh" class="type-button">Actualizar</button></div><p id="stremio-catalog-status" class="muted" role="status">Instala Nuvio Catalog Addon desde Ajustes.</p><div id="stremio-catalog-results"></div></section><label class="search-label" for="search-input">Título de película o serie</label><input id="search-input" placeholder="Escribe un título…"><div class="catalog-tools"><button id="search-movies" class="type-button selected">Películas</button><button id="search-tv" class="type-button">Series</button><button id="search-button">Buscar</button></div><p id="catalog-status" class="muted" role="status">Configura tu API key de TMDB en Ajustes para buscar.</p><div id="catalog-results"></div></section><section id="view-settings" class="view"><p class="eyebrow">PREFERENCIAS</p><h1>Ajustes</h1><div class="settings-card"><h2>Catálogo TMDB</h2><label for="tmdb-key">API key (v3)</label><input id="tmdb-key" type="text" placeholder="Introduce tu API key de TMDB"><button id="tmdb-save" class="primary-button">Guardar API key</button><p class="muted">Necesitas una API key propia de TMDB. Se guarda localmente en este televisor.</p></div><div class="settings-card"><h2>Complementos Stremio</h2><p>Instala complementos Stremio compatibles con streams, como Torrentio. Introduce la URL de su manifest.json; se guardará en este televisor.</p><div class="repo-form"><label for="stremio-addon-url">URL del manifiesto Stremio</label><input id="stremio-addon-url" type="url" placeholder="https://servidor/manifest.json"><button id="stremio-addon-add" class="primary-button">Instalar complemento</button><button id="stremio-torrentio-install" class="primary-button">Instalar Torrentio (español)</button><button id="stremio-nuvio-install" class="primary-button">Instalar Nuvio Catalog Addon (España)</button></div><p id="stremio-addon-status" class="repo-status" role="status">No se han añadido complementos.</p><ul id="stremio-addon-list" class="repo-list"></ul><p class="muted">La reproducción directa depende del formato y de las restricciones del navegador. Enlaces torrent, DRM o fuentes con cabeceras pueden no reproducirse.</p></div><div class="settings-card"><h2>Créditos</h2><p>Este producto utiliza la API de TMDB, pero no está respaldado ni certificado por TMDB.</p><p><a href="https://www.themoviedb.org/about/logos-attribution" target="_blank">Logos y atribución oficial de TMDB</a></p></div><div class="settings-card"><h2>Prueba de reproducción</h2><label for="media-url">URL directa de vídeo (MP4 o HLS)</label><input id="media-url" type="url" placeholder="https://servidor/video.mp4"><button id="play-url" class="primary-button">Reproducir URL</button><p class="muted">No se admiten aquí DRM ni cabeceras HTTP personalizadas. HLS depende del soporte nativo del televisor.</p></div><div class="settings-card"><h2>Repositorios de complementos</h2><p>Importa un manifest.json de Nuvio. Los scrapers compatibles pueden probarse individualmente en el runtime QuickJS; todavía no se integran automáticamente en el reproductor.</p><div class="repo-form"><label for="repo-url">URL del manifiesto</label><input id="repo-url" type="url" placeholder="https://servidor/manifest.json"><button id="add-repo" class="primary-button">Añadir repositorio</button></div><p id="repo-status" class="repo-status" role="status">No se han añadido repositorios.</p><ul id="repo-list" class="repo-list"></ul><h2 class="scraper-heading">Scrapers importados</h2><ul id="scraper-list" class="repo-list"></ul></div><div class="settings-card"><h2>Diagnóstico del navegador</h2><p>Comprueba las APIs que soporta el navegador real del televisor.</p><button id="runtime-check" class="primary-button">Analizar compatibilidad</button><p id="runtime-summary" class="runtime-summary">Pulsa para iniciar el diagnóstico.</p><div id="runtime-results" class="runtime-panel"></div><h3>Motor JavaScript aislado</h3><p>QuickJS compilado a asm.js permite probar el intérprete sin WebAssembly. Puedes probar cada scraper importado de forma aislada. La compatibilidad de cada uno depende de las APIs que utilice.</p><button id="quickjs-check" class="primary-button">Probar motor QuickJS asm.js</button><p id="quickjs-status" class="runtime-summary" role="status">Motor pendiente de prueba.</p></div><div class="settings-card"><h2>Compatibilidad</h2><p>La reproducción utiliza HTML5 video. No se han implementado DRM, torrents ni reproductores externos.</p><p class="setting-status"><span class="status-dot"></span> Notflix webOS 0.10.2</p></div></section><section id="view-player" class="view player-view"><div class="player-top"><span>Reproductor</span><button id="close-player">Volver</button></div><video id="video-player" controls preload="metadata"></video><p id="player-status" role="status">Esperando una fuente de vídeo.</p></section></main><footer><span>NOTFLIX</span><span>Proyecto comunitario · webOS</span></footer></div><script src="js/remote.js"></script><script src="js/repos.js"></script><script src="js/stremio-addons.js"></script><script src="js/stremio-catalogs.js"></script><script src="js/player.js"></script><script src="js/catalog.js"></script><script src="js/runtime-diagnostics.js"></script><script src="js/quickjs-runtime.js"></script><script src="js/app.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Notflix</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/repositories.css">
+<link rel="stylesheet" href="css/player.css">
+<link rel="stylesheet" href="css/catalog.css">
+<link rel="stylesheet" href="css/runtime-diagnostics.css">
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <div class="brand">NOTFLIX<span>.</span></div>
+  <nav id="main-nav" aria-label="Navegación principal">
+    <button class="nav-item focused" data-view="home">Inicio</button>
+    <button class="nav-item" data-view="search">Explorar</button>
+    <button class="nav-item" data-view="settings">Ajustes</button>
+  </nav>
+  <div class="device-label">webOS TV</div>
+</header>
+<main>
+<section id="view-home" class="view active">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">TU CINE EN CASA</p>
+      <h1>Todo lo que<br>quieres ver.</h1>
+      <p class="intro">Películas, series y tus complementos en una sola pantalla.</p>
+      <button id="start-search" class="primary-button">Explorar catálogo</button>
+      <button id="open-player" class="secondary-button">Probar reproductor</button>
+    </div>
+    <div class="hero-mark">N</div>
+  </div>
+  <section class="content-section home-content">
+    <div class="home-section-heading"><h2>Películas en tendencia</h2><p id="home-movies-status" class="home-status">Cargando recomendaciones…</p></div>
+    <div id="home-trending" class="home-rail"><p class="home-rail-status">Preparando carteles…</p></div>
+  </section>
+  <section class="content-section home-content">
+    <div class="home-section-heading"><h2>Series populares</h2><p id="home-series-status" class="home-status">Cargando recomendaciones…</p></div>
+    <div id="home-series" class="home-rail"><p class="home-rail-status">Preparando carteles…</p></div>
+  </section>
+  <section class="content-section home-discover-actions">
+    <div class="home-action-copy">
+      <h2>Explora tus catálogos</h2>
+      <p>Busca películas y series, recorre los catálogos Stremio instalados y consulta fuentes HTTP o BitTorrent compatibles.</p>
+    </div>
+    <div class="home-action-buttons">
+      <button class="primary-button" id="home-catalog-button">Explorar catálogo</button>
+      <button class="secondary-button" id="home-settings-button" style="display:none">Configurar TMDB</button>
+    </div>
+  </section>
+</section>
+<section id="view-search" class="view">
+  <p class="eyebrow">DESCUBRIR</p><h1>Explorar</h1>
+  <section class="stremio-catalog-panel">
+    <h2>Catálogos</h2>
+    <p class="muted">Elige un catálogo para recorrer sus películas y series.</p>
+    <div id="stremio-catalog-list" class="catalog-tools"></div>
+    <div class="catalog-tools">
+      <input id="stremio-catalog-search" type="text" placeholder="Buscar en el catálogo">
+      <select id="stremio-catalog-genre"><option value="">Todos los géneros</option></select>
+      <button id="stremio-catalog-filter" class="type-button">Filtrar</button>
+      <button id="stremio-catalog-refresh" class="type-button">Actualizar</button>
+    </div>
+    <p id="stremio-catalog-status" class="muted" role="status">Instala Nuvio Catalog Addon desde Ajustes.</p>
+    <div id="stremio-catalog-results"></div>
+  </section>
+  <section class="content-section">
+    <h2>Buscar una película o serie</h2>
+    <label class="search-label" for="search-input">Título</label>
+    <input id="search-input" placeholder="Escribe un título…">
+    <div class="catalog-tools">
+      <button id="search-movies" class="type-button selected">Películas</button>
+      <button id="search-tv" class="type-button">Series</button>
+      <button id="search-button">Buscar</button>
+    </div>
+    <p id="catalog-status" class="muted" role="status">Configura tu API key de TMDB en Ajustes para buscar.</p>
+    <div id="catalog-results"></div>
+  </section>
+</section>
+<section id="view-settings" class="view">
+  <p class="eyebrow">PERSONALIZAR</p><h1>Ajustes</h1>
+  <div class="settings-card">
+    <h2>Catálogo TMDB</h2><label for="tmdb-key">API key (v3)</label>
+    <input id="tmdb-key" type="text" placeholder="Introduce tu API key de TMDB">
+    <button id="tmdb-save" class="primary-button">Guardar API key</button>
+    <p class="muted">Necesitas una API key propia de TMDB. Se guarda localmente en este televisor.</p>
+  </div>
+  <div class="settings-card">
+    <h2>Motor BitTorrent nativo</h2>
+    <p>Servicio local para reproducir fuentes torrent de complementos compatibles.</p>
+    <button id="torrent-check" class="primary-button">Probar motor BitTorrent</button>
+    <p id="torrent-status" class="setting-status" role="status">Pendiente de comprobación.</p>
+  </div>
+  <div class="settings-card">
+    <h2>Complementos Stremio</h2>
+    <p>Instala complementos compatibles con streams, como Torrentio. Introduce la URL de su manifest.json.</p>
+    <div class="repo-form">
+      <label for="stremio-addon-url">URL del manifiesto Stremio</label>
+      <input id="stremio-addon-url" type="url" placeholder="https://servidor/manifest.json">
+      <button id="stremio-addon-add" class="primary-button">Instalar complemento</button>
+      <button id="stremio-torrentio-install" class="primary-button">Instalar Torrentio (español)</button>
+      <button id="stremio-nuvio-install" class="primary-button">Instalar Nuvio Catalog Addon (España)</button>
+    </div>
+    <p id="stremio-addon-status" class="repo-status" role="status">No se han añadido complementos.</p>
+    <ul id="stremio-addon-list" class="repo-list"></ul>
+    <p class="muted">La reproducción depende del formato y de las restricciones del navegador. Los enlaces torrent requieren el motor BitTorrent nativo.</p>
+  </div>
+  <div class="settings-card">
+    <h2>Repositorios de complementos</h2>
+    <p>Importa un manifest.json de Nuvio. Los scrapers compatibles pueden probarse individualmente en QuickJS.</p>
+    <div class="repo-form">
+      <label for="repo-url">URL del manifiesto</label>
+      <input id="repo-url" type="url" placeholder="https://servidor/manifest.json">
+      <button id="add-repo" class="primary-button">Añadir repositorio</button>
+    </div>
+    <p id="repo-status" class="repo-status" role="status">No se han añadido repositorios.</p>
+    <ul id="repo-list" class="repo-list"></ul>
+    <h2 class="scraper-heading">Scrapers importados</h2><ul id="scraper-list" class="repo-list"></ul>
+  </div>
+  <div class="settings-card">
+    <h2>Diagnóstico</h2><p>Comprueba las APIs que soporta el navegador real del televisor.</p>
+    <button id="runtime-check" class="primary-button">Analizar compatibilidad</button>
+    <p id="runtime-summary" class="runtime-summary">Pulsa para iniciar el diagnóstico.</p>
+    <div id="runtime-results" class="runtime-panel"></div>
+    <h3>Motor JavaScript aislado</h3>
+    <p>QuickJS asm.js permite probar el intérprete sin WebAssembly.</p>
+    <button id="quickjs-check" class="primary-button">Probar motor QuickJS asm.js</button>
+    <p id="quickjs-status" class="runtime-summary" role="status">Motor pendiente de prueba.</p>
+  </div>
+  <div class="settings-card">
+    <h2>Prueba de reproducción</h2>
+    <label for="media-url">URL directa de vídeo (MP4 o HLS)</label>
+    <input id="media-url" type="url" placeholder="https://servidor/video.mp4">
+    <button id="play-url" class="primary-button">Reproducir URL</button>
+    <p class="muted">No se admiten DRM ni cabeceras HTTP personalizadas.</p>
+  </div>
+  <div class="settings-card">
+    <h2>Acerca de Notflix</h2>
+    <p>Proyecto comunitario para webOS. Utiliza la API de TMDB, pero no está respaldado ni certificado por TMDB.</p>
+    <p><a href="https://www.themoviedb.org/about/logos-attribution" target="_blank">Logos y atribución oficial de TMDB</a></p>
+    <p class="setting-status"><span class="status-dot"></span> Notflix webOS 0.11.0</p>
+  </div>
+</section>
+<section id="view-player" class="view player-view">
+  <div class="player-top"><span>Reproductor</span><button id="close-player">Volver</button></div>
+  <video id="video-player" controls preload="metadata"></video>
+  <p id="player-status" role="status">Esperando una fuente de vídeo.</p>
+</section>
+</main>
+<footer><span>NOTFLIX</span><span>Proyecto comunitario · webOS</span></footer>
+</div>
+<script src="js/remote.js"></script><script src="js/repos.js"></script><script src="js/stremio-addons.js"></script><script src="js/stremio-catalogs.js"></script><script src="js/torrent.js"></script><script src="js/player.js"></script><script src="js/catalog.js"></script><script src="js/runtime-diagnostics.js"></script><script src="js/quickjs-runtime.js"></script><script src="js/app.js"></script><script src="js/home.js"></script>
+</body></html>
