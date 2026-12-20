@@ -326,7 +326,11 @@ function handleRequest(request, response) {
   var parsed = url.parse(request.url, true);
   if (parsed.pathname === "/health") return sendJson(response, { ok: true, version: "0.11.0", engine: !!engine });
   if (parsed.pathname === "/stats.json") return sendJson(response, { running: !!engine, torrents: Object.keys(torrents).length });
-  var address = parseAddress(request.url);
+  var prepareOnly = parsed.pathname.indexOf("/prepare/") === 0;
+  var addressUrl = prepareOnly
+    ? "/" + parsed.pathname.substring(9) + (parsed.search || "")
+    : request.url;
+  var address = parseAddress(addressUrl);
   if (!address) {
     response.writeHead(404);
     response.end("Not found");
@@ -336,19 +340,23 @@ function handleRequest(request, response) {
   streamFor(address.hash, address.index, address.trackers, function (error, entry) {
     if (error) {
       log("torrent " + address.hash + ": " + error);
+      if (prepareOnly) return sendJson(response, { error: String(error) }, error === "timeout" ? 504 : 503);
       response.writeHead(error === "timeout" ? 504 : 503, { "Content-Type": "text/plain", "Cache-Control": "no-store" });
       response.end(String(error));
       return;
     }
     if (!entry.url || !/^https?:\/\//i.test(entry.url)) {
+      if (prepareOnly) return sendJson(response, { error: "torrent engine returned an invalid stream URL" }, 502);
       response.writeHead(502);
       response.end("torrent engine returned an invalid stream URL");
       return;
     }
+    if (prepareOnly) return sendJson(response, { url: entry.url, size: entry.size }, 200);
     response.writeHead(302, { Location: entry.url, "Cache-Control": "no-store" });
     response.end();
   });
 }
+
 var server = http.createServer(handleRequest);
 server.on("error", function (error) {
   serverError = error.message || String(error);
