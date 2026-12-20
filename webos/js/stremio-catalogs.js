@@ -1,6 +1,6 @@
 (function (w, d) {
   "use strict";
-  var current = null, currentExtra = {}, pageSize = 20, lastMetas = [];
+  var current = null, currentExtra = {}, currentOffset = 0, lastMetas = [];
   function byId(id) { return d.getElementById(id); }
   function clean(v) { return String(v || "").replace(/^\\s+|\\s+$/g, ""); }
   function node(tag, cls, value) {
@@ -10,6 +10,7 @@
     return el;
   }
   function status(value) { byId("stremio-catalog-status").textContent = value; }
+  function searchPlaceholder() { byId("stremio-catalog-search").value = ""; }
   function renderCatalogList() {
     var root = byId("stremio-catalog-list"), entries = w.NotflixStremio.getCatalogs(), i;
     root.innerHTML = "";
@@ -20,7 +21,21 @@
     for (i = 0; i < entries.length; i += 1) {
       (function (entry) {
         var b = node("button", "type-button", (entry.catalog.type === "series" ? "Series · " : "Películas · ") + entry.catalog.name);
-        b.addEventListener("click", function () { openCatalog(entry, {}, 0); });
+        b.addEventListener("click", function () {
+          current = entry;
+          var select = byId("stremio-catalog-genre"), extras = entry.catalog.extra || [], j, k;
+          select.innerHTML = "";
+          select.appendChild(node("option", "", "Todos los géneros / filtros"));
+          for (j = 0; j < extras.length; j += 1) {
+            if (extras[j].name === "genre" && extras[j].options) {
+              for (k = 0; k < extras[j].options.length; k += 1) {
+                var opt = node("option", "", extras[j].options[k]); opt.value = extras[j].options[k]; select.appendChild(opt);
+              }
+            }
+          }
+          searchPlaceholder();
+          openCatalog(entry, {}, 0);
+        });
         root.appendChild(b);
       }(entries[i]));
     }
@@ -30,6 +45,7 @@
     current = entry;
     currentExtra = extra || {};
     currentExtra.skip = skip || 0;
+    currentOffset = skip || 0;
     status("Cargando " + entry.catalog.name + "…");
     byId("stremio-catalog-results").innerHTML = "";
     w.NotflixStremio.getCatalog(entry, currentExtra, function (error, metas) {
@@ -66,7 +82,7 @@
     }
     var more = node("button", "primary-button", "Cargar más");
     more.addEventListener("click", function () {
-      var next = (skip || 0) + pageSize;
+      var next = currentOffset;
       var extra = {};
       var k;
       for (k in currentExtra) { if (Object.prototype.hasOwnProperty.call(currentExtra, k)) { extra[k] = currentExtra[k]; } }
@@ -75,8 +91,9 @@
       w.NotflixStremio.getCatalog(current, extra, function (error, nextMetas) {
         if (error) { status(error.message); return; }
         if (!nextMetas.length) { more.disabled = true; more.textContent = "No hay más resultados"; status("Fin del catálogo."); return; }
-        lastMetas = nextMetas;
-        renderMetas(nextMetas, next);
+        lastMetas = lastMetas.concat(nextMetas);
+        currentOffset += nextMetas.length;
+        renderMetas(lastMetas, 0);
       });
     });
     root.appendChild(more);
