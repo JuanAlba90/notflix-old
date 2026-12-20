@@ -1,8 +1,17 @@
-# Notflix para webOS TV — 0.10.1
+# Notflix para webOS TV — 0.10.2
 
 Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 
 Esta versión amplía la integración Stremio con navegación de catálogos. No equivale todavía a la reproducción BitTorrent de Android: en webOS solo se pueden abrir fuentes con URL HTTP/HTTPS directa.
+
+## Cambios de 0.10.2
+
+- Adapta la detección de recursos al manifiesto Stremio: admite recursos declarados como cadenas u objetos con restricciones propias de `types` e `idPrefixes`.
+- Permite instalar complementos que declaran los tipos de contenido en cada recurso, aunque no los repitan en el nivel raíz del manifiesto.
+- Filtra las consultas de fuentes según las restricciones de tipo e identificador declaradas por cada recurso.
+- Mejora el diagnóstico de conexiones fallidas: identifica el dominio y explica que el estado XHR 0 no es un código HTTP, sin atribuirlo falsamente a una respuesta de Torrentio.
+
+**Limitación importante:** esta versión sigue usando las peticiones del navegador webOS. No puede saltarse CORS ni reparar certificados raíz ausentes. Si el servidor bloquea las peticiones desde aplicaciones web, será necesario un transporte nativo o un proxy de confianza. La reproducción de torrents sigue sin estar implementada en Notflix.
 
 ## Cambios de 0.10.0
 
