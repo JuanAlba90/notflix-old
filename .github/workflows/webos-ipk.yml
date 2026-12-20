@@ -1,5 +1,9 @@
 name: Build and publish webOS IPK
 
+concurrency:
+  group: webos-ipk-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
