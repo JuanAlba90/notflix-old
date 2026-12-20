@@ -22,7 +22,7 @@ var HOME = process.env.HOME || "/home/root";
 var TORRENT_DIR = path.join(HOME, ".notflix", "torrents");
 var METADATA_TIMEOUT_MS = 90000;
 var STREAM_TIMEOUT_MS = 45000;
-var ENGINE_IDLE_MS = 600000;
+var ENGINE_IDLE_MS = 120000;
 var VIDEO_FILE = /\.(mkv|mp4|m4v|avi|mov|webm|ts|m2ts|mpg|mpeg|wmv|flv)$/i;
 var DEFAULT_TRACKERS = [
   "udp://tracker.opentrackr.org:1337/announce",
@@ -144,7 +144,12 @@ function onEngineMessage(message) {
     }
     return;
   }
-  if (message.event === "stats") {\n    engine.stats = message;\n    return;\n  }\n  if (message.event === "stream") {
+  if (message.event === "stats") {
+    engine.stats = message;
+    return;
+  }
+  if (message.event === "stream") {
+    lastUse = Date.now();
     taggedStream(message.tag, function (t, entry) {
       entry.url = message.url;
       entry.id = message.stream;
@@ -315,7 +320,8 @@ function handleRequest(request, response) {
     response.end("Not found");
     return;
   }
-  dropOtherTorrents(address.hash);\n  streamFor(address.hash, address.index, address.trackers, function (error, entry) {
+  dropOtherTorrents(address.hash);
+  streamFor(address.hash, address.index, address.trackers, function (error, entry) {
     if (error) {
       log("torrent " + address.hash + ": " + error);
       response.writeHead(error === "timeout" ? 504 : 503, { "Content-Type": "text/plain", "Cache-Control": "no-store" });
@@ -367,7 +373,9 @@ service.register("status", function (message) {
 });
 
 setInterval(function () {
-  if (engine && Date.now() - lastUse > ENGINE_IDLE_MS) {
+  if (!engine || !engine.ready) return;
+  sendEngine("stats");
+  if (engine.stats && !engine.stats.streams && !engine.stats.requests && Date.now() - lastUse > ENGINE_IDLE_MS) {
     log("stopping idle torrent engine");
     stopEngine();
   }
