@@ -127,6 +127,8 @@
     if (button) { button.addEventListener("click", function () { add(); }); }
     var torrentio = d.getElementById("stremio-torrentio-install");
     if (torrentio) { torrentio.addEventListener("click", function () { add("https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,mejortorrent,wolfmax4k|language=spanish|qualityfilter=threed,scr,cam,unknown|limit=10/manifest.json"); }); }
+    var nuvio = d.getElementById("stremio-nuvio-install");
+    if (nuvio) { nuvio.addEventListener("click", function () { add("https://catalog.nuvio.tv/%7B%22language%22%3A%22es-ES%22%2C%22region%22%3A%22ES%22%7D/manifest.json"); }); }
     render();
   }
   function getCatalogs() {
