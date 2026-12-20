@@ -204,10 +204,10 @@
         scraperLi.appendChild(scraperName);
         scraperLi.appendChild(scraperMeta);
         var testButton = document.createElement("button");
-        var testOutput = document.createElement("p");
+        var testOutput = document.createElement("div");
         testButton.className = "repo-remove scraper-test";
         testButton.textContent = "Probar scraper";
-        testOutput.className = "repo-meta scraper-test-output";
+        testOutput.className = "scraper-test-output";
         testOutput.textContent = "Sin probar.";
         testButton.addEventListener("click", (function (scraper, button, output) {
           return function () {
@@ -226,15 +226,69 @@
               scraperId: scraper.id,
               tmdbApiKey: window.localStorage.getItem("notflix.webos.tmdb.apiKey") || ""
             }).then(function (result) {
+              output.innerHTML = "";
+              var summary = document.createElement("p");
+              summary.className = "repo-meta";
               var count = result.results ? result.results.length : 0;
               if (result.ok) {
-                output.textContent = "Ejecución correcta: " + count + " resultado(s)." +
-                  (count ? " Primer resultado: " + String(result.results[0].title || result.results[0].name || "Sin título") : "");
+                summary.textContent = "Ejecución correcta: " + count + " resultado(s).";
               } else {
-                output.textContent = "Error: " + String(result.error || "El scraper no devolvió resultados válidos.");
+                summary.textContent = "Error: " + String(result.error || "El scraper no devolvió resultados válidos.");
+              }
+              output.appendChild(summary);
+              if (result.ok && count) {
+                var limit = Math.min(count, 20);
+                for (var k = 0; k < limit; k += 1) {
+                  (function (item, index) {
+                    var row = document.createElement("div");
+                    var label = document.createElement("span");
+                    var playButton = document.createElement("button");
+                    var url = typeof item === "string" ? item : item && (item.url || item.link || item.streamUrl || item.file);
+                    var title = item && typeof item === "object" ?
+                      (item.title || item.name || item.quality || item.resolution || ("Fuente " + (index + 1))) :
+                      ("Fuente " + (index + 1));
+                    row.className = "scraper-stream";
+                    label.className = "repo-meta";
+                    label.textContent = String(title) + (item && item.quality && item.title ? " · " + String(item.quality) : "");
+                    row.appendChild(label);
+                    if (typeof url === "string" && validUrl(url)) {
+                      playButton.className = "repo-remove scraper-play";
+                      playButton.textContent = "Reproducir";
+                      playButton.addEventListener("click", function () {
+                        if (window.NotflixPlayer && typeof window.NotflixPlayer.play === "function") {
+                          window.NotflixPlayer.play(url);
+                        } else {
+                          summary.textContent = "El reproductor no está disponible.";
+                        }
+                      });
+                      row.appendChild(playButton);
+                      if (item && item.headers && Object.keys(item.headers).length) {
+                        var warning = document.createElement("span");
+                        warning.className = "repo-meta";
+                        warning.textContent = "Esta fuente declara cabeceras HTTP; el reproductor webOS actual no puede aplicarlas.";
+                        row.appendChild(warning);
+                      }
+                    } else {
+                      var unavailable = document.createElement("span");
+                      unavailable.className = "repo-meta";
+                      unavailable.textContent = "Sin URL HTTP/HTTPS directa compatible para el reproductor.";
+                      row.appendChild(unavailable);
+                    }
+                    output.appendChild(row);
+                  }(result.results[k], k));
+                }
+                if (count > limit) {
+                  var more = document.createElement("p");
+                  more.className = "repo-meta";
+                  more.textContent = "Se muestran los primeros " + limit + " resultados.";
+                  output.appendChild(more);
+                }
               }
               if (result.logs && result.logs.length) {
-                output.textContent += " · " + result.logs.slice(0, 3).join(" | ").substring(0, 500);
+                var logs = document.createElement("p");
+                logs.className = "repo-meta";
+                logs.textContent = "Consola: " + result.logs.slice(0, 3).join(" | ").substring(0, 500);
+                output.appendChild(logs);
               }
             }, function (error) {
               output.textContent = "Error de runtime: " + String(error && error.message || error);
