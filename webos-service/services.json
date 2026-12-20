@@ -1,0 +1,9 @@
+{
+  "id": "com.juanalba.notflixwebos.torrent.service",
+  "description": "Notflix local BitTorrent playback service",
+  "services": [
+    {
+      "name": "com.juanalba.notflixwebos.torrent.service"
+    }
+  ]
+}
