@@ -15,19 +15,32 @@
   function request(url, done) {
     var xhr = new XMLHttpRequest(), ended = false;
     function finish(err, value) { if (ended) { return; } ended = true; done(err, value); }
-    xhr.open("GET", url, true);
-    xhr.timeout = 20000;
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) { return; }
-      if (xhr.status >= 200 && xhr.status < 300) {
-        try { finish(null, JSON.parse(xhr.responseText)); }
-        catch (e) { finish(new Error("La respuesta no es JSON válido.")); }
-      } else if (xhr.status === 0) { finish(new Error("La conexión fue bloqueada o falló (red, CORS o TLS); el navegador devolvió estado 0, no un código HTTP.")); }
-      else { finish(new Error("HTTP " + xhr.status + " al consultar el complemento.")); }
-    };
-    xhr.onerror = function () { finish(new Error("Error de red o CORS. El servidor debe permitir solicitudes desde webOS.")); };
-    xhr.ontimeout = function () { finish(new Error("El complemento ha tardado demasiado en responder.")); };
-    try { xhr.send(null); } catch (e) { finish(e); }
+    function hostOf(value) {
+      var match = /^https?:\\/\\/([^\\/?#]+)/i.exec(value || "");
+      return match ? match[1] : value;
+    }
+    function statusZero() {
+      return new Error("webOS no recibió una respuesta HTTP de " + hostOf(url) +
+        ". El estado 0 no permite distinguir entre bloqueo CORS, fallo TLS/certificado, DNS o conexión. " +
+        "No es un HTTP 0 enviado por Torrentio. Prueba la misma URL en el navegador del televisor; " +
+        "si abre allí pero falla en Notflix, es probable un bloqueo CORS. Si tampoco abre, revisa TLS/DNS o el certificado.");
+    }
+    try {
+      xhr.open("GET", url, true);
+      xhr.timeout = 20000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) { return; }
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try { finish(null, JSON.parse(xhr.responseText)); }
+          catch (e) { finish(new Error("La respuesta de " + hostOf(url) + " no es JSON válido.")); }
+        } else if (xhr.status === 0) { finish(statusZero()); }
+        else { finish(new Error("HTTP " + xhr.status + " al consultar " + hostOf(url) + ".")); }
+      };
+      xhr.onerror = function () { finish(statusZero()); };
+      xhr.ontimeout = function () { finish(new Error("La petición a " + hostOf(url) + " superó 20 segundos.")); };
+      xhr.onabort = function () { finish(new Error("La petición a " + hostOf(url) + " fue cancelada.")); };
+      xhr.send(null);
+    } catch (e) { finish(e); }
   }
   function normalizeUrl(raw) {
     var url = trim(raw);
