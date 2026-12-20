@@ -11,6 +11,7 @@ on:
     paths:
       - "webos/**"
       - "webos-service/**"
+      - "scripts/**"
       - ".github/workflows/webos-ipk.yml"
   pull_request:
     branches:
@@ -106,7 +107,7 @@ jobs:
         shell: bash
         run: |
           node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("webos/appinfo.json","utf8")); for (const p of [a.main,a.icon]) { if (!p || !fs.existsSync("webos/"+p)) throw new Error("Missing app resource: "+p); } if (a.type !== "web") throw new Error("Expected a web app"); console.log(a.id, a.version);'
-          for file in webos/js/*.js webos-service/*.js; do node --check "$file"; done
+          for file in webos/js/*.js webos-service/*.js scripts/fix-ipk-modes.js scripts/verify-webos-ipk.js; do node --check "$file"; done
           bash -n webos/native/toolchain.sh
           bash -n webos/native/build-engine.sh
           node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("webos/appinfo.json","utf8")); const s=JSON.parse(fs.readFileSync("webos/services.json","utf8")); const p=JSON.parse(fs.readFileSync("webos-service/services.json","utf8")); if (!s.some(x=>x.name===p.id) || !p.services.some(x=>x.name===p.id)) throw new Error("Torrent service is not registered in both package manifests"); if (!fs.existsSync("webos-service/launch.js") || !fs.existsSync("webos-service/package.json")) throw new Error("Missing torrent service files"); console.log("App and Luna service metadata OK:",a.id,p.id);'
@@ -119,6 +120,8 @@ jobs:
           ares-package --no-minify webos webos-service --outdir dist
           IPK="$(find dist -maxdepth 1 -type f -name '*.ipk' -print -quit)"
           test -n "$IPK"
+          node scripts/fix-ipk-modes.js "$IPK"
+          node scripts/verify-webos-ipk.js "$IPK"
           ares-package --info "$IPK"
           echo "ipk_path=$IPK" >> "$GITHUB_OUTPUT"
           echo "ipk_name=$(basename "$IPK")" >> "$GITHUB_OUTPUT"
