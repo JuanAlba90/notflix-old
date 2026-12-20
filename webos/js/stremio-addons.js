@@ -142,7 +142,7 @@
   }
   function catalogUrl(addon, catalog, extra) {
     var marker = addon.url.toLowerCase().indexOf("/manifest.json");
-    var base = marker >= 0 ? addon.url.substring(0, marker) : addon.url.replace(/\\/$/, "");
+    var base = marker >= 0 ? addon.url.substring(0, marker) : addon.url.replace(/\/$/, "");
     var url = base + "/catalog/" + encodePath(catalog.type) + "/" + encodePath(catalog.id) + ".json";
     var pairs = [], key;
     extra = extra || {};
