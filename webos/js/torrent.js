@@ -122,7 +122,7 @@
     checkButton.addEventListener("click", function () {
       var label = document.getElementById("torrent-status");
       label.textContent = "Comprobando servicio y ejecutable…";
-      check(function (error) {
+      check(function (error, result) {
         label.textContent = error ? error.message : "Motor Nuvio iniciado correctamente en el televisor (" + (result.engineVersion || "versión desconocida") + ").";
       });
     });
