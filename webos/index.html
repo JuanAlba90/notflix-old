@@ -33,19 +33,22 @@
     </div>
     <div class="hero-mark">N</div>
   </div>
-  <section class="content-section">
-    <h2>Empieza a descubrir</h2>
-    <div class="empty-state">
-      <h3>Tu catálogo, a un botón de distancia</h3>
-      <p>Explora los catálogos Stremio instalados o busca películas y series con TMDB. Selecciona un título para consultar sus fuentes.</p>
-      <button class="primary-button" id="home-catalog-button">Ver películas y series</button>
-    </div>
+  <section class="content-section home-content">
+    <div class="home-section-heading"><h2>Películas en tendencia</h2><p id="home-movies-status" class="home-status">Cargando recomendaciones…</p></div>
+    <div id="home-trending" class="home-rail"><p class="home-rail-status">Preparando carteles…</p></div>
   </section>
-  <section class="content-section">
-    <h2>Reproducción</h2>
-    <div class="empty-state">
-      <h3>Reproductor webOS</h3>
-      <p>La reproducción directa está disponible para fuentes HTTP compatibles. La compatibilidad torrent se incorporará en una fase específica del motor nativo.</p>
+  <section class="content-section home-content">
+    <div class="home-section-heading"><h2>Series populares</h2><p id="home-series-status" class="home-status">Cargando recomendaciones…</p></div>
+    <div id="home-series" class="home-rail"><p class="home-rail-status">Preparando carteles…</p></div>
+  </section>
+  <section class="content-section home-discover-actions">
+    <div class="home-action-copy">
+      <h2>Explora tus catálogos</h2>
+      <p>Busca películas y series, recorre los catálogos Stremio instalados y consulta fuentes HTTP o BitTorrent compatibles.</p>
+    </div>
+    <div class="home-action-buttons">
+      <button class="primary-button" id="home-catalog-button">Explorar catálogo</button>
+      <button class="secondary-button" id="home-settings-button" style="display:none">Configurar TMDB</button>
     </div>
   </section>
 </section>
@@ -149,5 +152,5 @@
 </main>
 <footer><span>NOTFLIX</span><span>Proyecto comunitario · webOS</span></footer>
 </div>
-<script src="js/remote.js"></script><script src="js/repos.js"></script><script src="js/stremio-addons.js"></script><script src="js/stremio-catalogs.js"></script><script src="js/torrent.js"></script><script src="js/player.js"></script><script src="js/catalog.js"></script><script src="js/runtime-diagnostics.js"></script><script src="js/quickjs-runtime.js"></script><script src="js/app.js"></script>
+<script src="js/remote.js"></script><script src="js/repos.js"></script><script src="js/stremio-addons.js"></script><script src="js/stremio-catalogs.js"></script><script src="js/torrent.js"></script><script src="js/player.js"></script><script src="js/catalog.js"></script><script src="js/runtime-diagnostics.js"></script><script src="js/quickjs-runtime.js"></script><script src="js/app.js"></script><script src="js/home.js"></script>
 </body></html>
