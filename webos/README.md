@@ -2,6 +2,8 @@
 
 Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 
+Esta versión incorpora la primera integración del protocolo de complementos Stremio. No equivale todavía a la reproducción BitTorrent de Android: en webOS solo se pueden abrir fuentes con URL HTTP/HTTPS directa.
+
 ## Cambios de 0.9.0
 
 - Añade instalación local de complementos compatibles con el protocolo Stremio mediante su `manifest.json`.
