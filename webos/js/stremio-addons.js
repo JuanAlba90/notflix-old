@@ -16,8 +16,12 @@
     var xhr = new XMLHttpRequest(), ended = false;
     function finish(err, value) { if (ended) { return; } ended = true; done(err, value); }
     function hostOf(value) {
-      var match = /^https?:\\/\\/([^\\/?#]+)/i.exec(value || "");
-      return match ? match[1] : value;
+      var text = String(value || ""), start = text.indexOf("://"), end;
+      if (start < 0) { return text; }
+      start += 3;
+      end = text.indexOf("/", start);
+      if (end < 0) { end = text.length; }
+      return text.substring(start, end);
     }
     function statusZero() {
       return new Error("webOS no recibió una respuesta HTTP de " + hostOf(url) +
