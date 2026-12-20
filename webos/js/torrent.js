@@ -108,5 +108,25 @@
   function stop() {
     callService("stop", {}, function () {});
   }
-  w.NotflixTorrent = { open: open, stop: stop };
+  function check(callback) {
+    callService("start", {}, function (startError) {
+      if (startError) return callback(startError);
+      callService("status", {}, function (error, result) {
+        if (error) return callback(error);
+        if (!result.ready || !result.engineBinary) return callback(new Error("Servicio activo, pero no se encuentra el ejecutable ARMv7 del motor."));
+        callback(null, result);
+      });
+    });
+  }
+  var checkButton = document.getElementById("torrent-check");
+  if (checkButton) {
+    checkButton.addEventListener("click", function () {
+      var label = document.getElementById("torrent-status");
+      label.textContent = "Comprobando servicio y ejecutable…";
+      check(function (error) {
+        label.textContent = error ? error.message : "Servicio webOS activo. Ejecutable ARMv7 presente. El motor se inicia al reproducir una fuente torrent.";
+      });
+    });
+  }
+  w.NotflixTorrent = { open: open, stop: stop, check: check };
 }(window));
