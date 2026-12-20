@@ -26,7 +26,7 @@
     function statusZero() {
       return new Error("webOS no recibió una respuesta HTTP de " + hostOf(url) +
         ". El estado 0 no permite distinguir entre bloqueo CORS, fallo TLS/certificado, DNS o conexión. " +
-        "No es un HTTP 0 enviado por Torrentio. Prueba la misma URL en el navegador del televisor; " +
+        "Prueba la misma URL en el navegador del televisor; " +
         "si abre allí pero falla en Notflix, es probable un bloqueo CORS. Si tampoco abre, revisa TLS/DNS o el certificado.");
     }
     try {
@@ -168,8 +168,6 @@
   function init() {
     var button = d.getElementById("stremio-addon-add");
     if (button) { button.addEventListener("click", function () { add(); }); }
-    var torrentio = d.getElementById("stremio-torrentio-install");
-    if (torrentio) { torrentio.addEventListener("click", function () { add("https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,mejortorrent,wolfmax4k|language=spanish|qualityfilter=threed,scr,cam,unknown|limit=10/manifest.json"); }); }
     var nuvio = d.getElementById("stremio-nuvio-install");
     if (nuvio) { nuvio.addEventListener("click", function () { add("https://catalog.nuvio.tv/%7B%22language%22%3A%22es-ES%22%2C%22region%22%3A%22ES%22%7D/manifest.json"); }); }
     render();

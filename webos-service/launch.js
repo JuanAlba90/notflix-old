@@ -12,10 +12,13 @@ var http = require("http");
 var fs = require("fs");
 var path = require("path");
 var url = require("url");
+var os = require("os");
+var crypto = require("crypto");
 var spawn = require("child_process").spawn;
 
 var SERVICE_ID = "com.juanalba.notflixwebos.torrent.service";
 var PORT = 11472;
+var REMOTE_PORT = 11473;
 var DIR = __dirname;
 var ENGINE_PATH = path.join(DIR, "bin", "sc-engine");
 var HOME = process.env.HOME || "/home/root";
@@ -41,6 +44,7 @@ var lastUse = Date.now();
 var serverReady = false;
 var serverError = "";
 var serverWaiters = [];
+var remoteSession = { active: false, pin: "", token: "", expires: 0, queue: [], pairAttempts: 0, lastPairAttempt: 0, lockedUntil: 0 };
 
 function log(message) {
   try {
@@ -324,7 +328,7 @@ function dropOtherTorrents(hash) {
 function handleRequest(request, response) {
   lastUse = Date.now();
   var parsed = url.parse(request.url, true);
-  if (parsed.pathname === "/health") return sendJson(response, { ok: true, version: "0.11.0", engine: !!engine });
+  if (parsed.pathname === "/health") return sendJson(response, { ok: true, version: "0.11.1", engine: !!engine });
   if (parsed.pathname === "/stats.json") return sendJson(response, { running: !!engine, torrents: Object.keys(torrents).length });
   var prepareOnly = parsed.pathname.indexOf("/prepare/") === 0;
   var addressUrl = prepareOnly
@@ -357,6 +361,77 @@ function handleRequest(request, response) {
   });
 }
 
+
+function remoteAddress() {
+  var interfaces = os.networkInterfaces(), names = Object.keys(interfaces), i, j, item;
+  for (i = 0; i < names.length; i += 1) {
+    for (j = 0; j < interfaces[names[i]].length; j += 1) {
+      item = interfaces[names[i]][j];
+      if (item && item.family === "IPv4" && !item.internal && item.address.indexOf("169.254.") !== 0) return item.address;
+    }
+  }
+  return "";
+}
+function remoteJson(response, status, value) {
+  response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+  response.end(JSON.stringify(value));
+}
+function remoteBody(request, callback) {
+  var body = "", ended = false;
+  request.on("data", function (chunk) {
+    body += chunk.toString();
+    if (body.length > 8192 && !ended) { ended = true; callback(new Error("request too large")); try { request.destroy(); } catch (ignore) {} }
+  });
+  request.on("end", function () {
+    if (ended) return;
+    ended = true;
+    try { callback(null, JSON.parse(body || "{}")); } catch (error) { callback(new Error("invalid JSON")); }
+  });
+}
+function remotePage() {
+  return '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#111"><title>Notflix · Teclado</title><style>*{box-sizing:border-box}body{margin:0;padding:22px;background:#101010;color:#fff;font:17px Arial,sans-serif}.card{max-width:620px;margin:0 auto;background:#1b1b1b;border:1px solid #383838;border-radius:16px;padding:22px}h1{margin:0 0 8px;color:#e50914;font-size:28px}p{color:#bbb;line-height:1.45}input,textarea{width:100%;font:20px Arial;padding:16px;border:2px solid #555;border-radius:10px;background:#090909;color:#fff;margin:12px 0}textarea{min-height:145px;resize:vertical}button{border:0;border-radius:10px;padding:16px 18px;font-size:18px;font-weight:bold;background:#e50914;color:#fff;margin:6px 5px 6px 0;min-height:54px}.secondary{background:#444}.row{display:flex;gap:8px}.row button{flex:1}.status{min-height:28px;color:#ddd}.small{font-size:14px;color:#999}</style><div class="card"><h1>NOTFLIX</h1><p>Teclado remoto · conectado a tu televisor</p><section id="pair"><p>Introduce el PIN que aparece en la pantalla del televisor.</p><input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="PIN de 6 dígitos"><button id="connect">Conectar</button></section><section id="keyboard" hidden><p>Conectado. Escribe y envía el texto al campo seleccionado en el televisor.</p><textarea id="text" autocomplete="off" autocapitalize="sentences" placeholder="Escribe aquí con el teclado de tu móvil"></textarea><div class="row"><button id="send">Enviar al televisor</button><button id="clear" class="secondary">Borrar</button></div><div class="row"><button id="space" class="secondary">Espacio</button><button id="backspace" class="secondary">⌫</button><button id="enter" class="secondary">Intro</button></div><p class="status" id="status" aria-live="polite"></p><p class="small">La conexión funciona solo mientras la sesión esté activa en el televisor.</p></section></div><script>(function(){var token="",pair=document.getElementById("pair"),keyboard=document.getElementById("keyboard"),pin=document.getElementById("pin"),text=document.getElementById("text"),status=document.getElementById("status");function post(path,data){return fetch(path,{method:"POST",headers:{"Content-Type":"application/json","X-Notflix-Token":token},body:JSON.stringify(data||{})}).then(function(r){return r.json().then(function(v){if(!r.ok)throw new Error(v.error||"Error de conexión");return v;});});}document.getElementById("connect").onclick=function(){post("/pair",{pin:pin.value}).then(function(v){token=v.token;pair.hidden=true;keyboard.hidden=false;text.focus();}).catch(function(e){status.textContent=e.message;});};function send(value){if(!value)return;post("/send",{text:value}).then(function(){status.textContent="Enviado al televisor.";text.value="";text.focus();}).catch(function(e){status.textContent=e.message;});}document.getElementById("send").onclick=function(){send(text.value);};document.getElementById("clear").onclick=function(){text.value="";text.focus();};document.getElementById("space").onclick=function(){text.value+=" ";text.focus();};document.getElementById("backspace").onclick=function(){text.value=text.value.slice(0,-1);text.focus();};document.getElementById("enter").onclick=function(){send("\\n");};text.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(text.value);}});}());</script></html>';
+}
+function handleRemoteRequest(request, response) {
+  var pathname = url.parse(request.url).pathname;
+  if (request.method === "GET" && pathname === "/") {
+    if (!remoteSession.active || Date.now() > remoteSession.expires) { response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }); response.end("Activa el teclado móvil desde Notflix en el televisor."); return; }
+    response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }); response.end(remotePage()); return;
+  }
+  if (request.method !== "POST") { response.writeHead(404); response.end(); return; }
+  if (pathname === "/pair") {
+    if (!remoteSession.active || Date.now() > remoteSession.expires) return remoteJson(response, 403, { error: "La sesión ha caducado. Activa de nuevo el teclado en el televisor." });
+    if (Date.now() < remoteSession.lockedUntil) return remoteJson(response, 429, { error: "Demasiados intentos. Espera un minuto." });
+    if (Date.now() - remoteSession.lastPairAttempt < 900) return remoteJson(response, 429, { error: "Espera un momento antes de volver a intentarlo." });
+    remoteSession.lastPairAttempt = Date.now();
+    return remoteBody(request, function (error, body) {
+      if (error) return remoteJson(response, 400, { error: error.message });
+      if (String(body.pin || "") !== remoteSession.pin) { remoteSession.pairAttempts += 1; if (remoteSession.pairAttempts >= 8) remoteSession.lockedUntil = Date.now() + 60000; return remoteJson(response, 401, { error: "PIN incorrecto." }); }
+      remoteSession.pairAttempts = 0;
+      remoteSession.token = crypto.randomBytes(24).toString("hex");
+      return remoteJson(response, 200, { ok: true, token: remoteSession.token });
+    });
+  }
+  if (pathname === "/send") {
+    if (!remoteSession.active || Date.now() > remoteSession.expires) return remoteJson(response, 403, { error: "La sesión ha caducado." });
+    if (!remoteSession.token || request.headers["x-notflix-token"] !== remoteSession.token) return remoteJson(response, 401, { error: "Dispositivo no emparejado." });
+    return remoteBody(request, function (error, body) {
+      var value;
+      if (error) return remoteJson(response, 400, { error: error.message });
+      value = String(body.text || "");
+      if (!value || value.length > 2048) return remoteJson(response, 400, { error: "El texto está vacío o supera los 2048 caracteres." });
+      if (remoteSession.queue.length >= 20) return remoteJson(response, 429, { error: "La cola está llena. Espera a que el televisor reciba el texto." });
+      remoteSession.queue.push(value);
+      return remoteJson(response, 200, { ok: true });
+    });
+  }
+  if (pathname === "/disconnect") { if (request.headers["x-notflix-token"] === remoteSession.token) { remoteSession.active = false; remoteSession.token = ""; remoteSession.queue = []; } return remoteJson(response, 200, { ok: true }); }
+  response.writeHead(404); response.end();
+}
+
+var remoteServer = http.createServer(handleRemoteRequest);
+remoteServer.on("error", function (error) { log("remote keyboard server error: " + error.message); });
+remoteServer.listen(REMOTE_PORT, "0.0.0.0", function () { log("mobile keyboard server listening on port " + REMOTE_PORT); });
+
 var server = http.createServer(handleRequest);
 server.on("error", function (error) {
   serverError = error.message || String(error);
@@ -367,6 +442,24 @@ server.listen(PORT, "127.0.0.1", function () {
   serverReady = true;
   log("torrent HTTP bridge listening on 127.0.0.1:" + PORT);
   settle(serverWaiters, null, true);
+});
+
+
+service.register("remoteStart", function (message) {
+  var ip = remoteAddress();
+  if (!ip) return message.respond({ returnValue: false, error: "No se ha encontrado una dirección IPv4 en la red local." });
+  remoteSession.active = true; remoteSession.pin = String(crypto.randomBytes(4).readUInt32BE(0) % 900000 + 100000);
+  remoteSession.token = ""; remoteSession.expires = Date.now() + 10 * 60 * 1000; remoteSession.queue = [];
+  remoteSession.pairAttempts = 0; remoteSession.lastPairAttempt = 0; remoteSession.lockedUntil = 0;
+  message.respond({ returnValue: true, address: "http://" + ip + ":" + REMOTE_PORT + "/", pin: remoteSession.pin, expiresIn: 600 });
+});
+service.register("remotePoll", function (message) {
+  if (!remoteSession.active || Date.now() > remoteSession.expires) { remoteSession.active = false; remoteSession.token = ""; remoteSession.queue = []; return message.respond({ returnValue: true, active: false, items: [] }); }
+  message.respond({ returnValue: true, active: true, items: remoteSession.queue.splice(0, 20) });
+});
+service.register("remoteStop", function (message) {
+  remoteSession.active = false; remoteSession.pin = ""; remoteSession.token = ""; remoteSession.queue = []; remoteSession.expires = 0;
+  message.respond({ returnValue: true, stopped: true });
 });
 
 service.register("start", function (message) {
