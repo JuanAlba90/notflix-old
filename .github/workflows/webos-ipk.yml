@@ -7,6 +7,12 @@ on:
     paths:
       - "webos/**"
       - ".github/workflows/webos-ipk.yml"
+  pull_request:
+    branches:
+      - webos-port
+    paths:
+      - "webos/**"
+      - ".github/workflows/webos-ipk.yml"
   workflow_dispatch:
     inputs:
       publish:
