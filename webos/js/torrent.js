@@ -88,10 +88,35 @@
       finish(new Error("No se pudo llamar al servicio torrent: " + error.message));
     }
   }
+  function prepareStream(prepareUrl, callback) {
+    var xhr = new XMLHttpRequest();
+    var finished = false;
+    function finish(error, result) {
+      if (finished) return;
+      finished = true;
+      if (error) callback(error);
+      else callback(null, result);
+    }
+    xhr.open("GET", prepareUrl, true);
+    xhr.timeout = 150000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      var data = null;
+      try { data = JSON.parse(xhr.responseText || "{}"); } catch (ignore) {}
+      if (xhr.status >= 200 && xhr.status < 300 && data && data.url) {
+        finish(null, data);
+      } else {
+        finish(new Error(data && data.error ? data.error : "No se pudo preparar el torrent (HTTP " + xhr.status + ")."));
+      }
+    };
+    xhr.onerror = function () { finish(new Error("No se pudo conectar con el motor torrent local.")); };
+    xhr.ontimeout = function () { finish(new Error("El torrent tardó demasiado en preparar el vídeo.")); };
+    try { xhr.send(null); } catch (error) { finish(new Error(error.message)); }
+  }
   function open(stream, callback) {
     var hash = hashFromStream(stream || {});
     var index = parseInt(stream && (stream.fileIdx != null ? stream.fileIdx : stream.file_idx), 10);
-    var trackers, query, localUrl;
+    var trackers, query, localUrl, prepareUrl;
     if (!hash) {
       callback(new Error("El complemento no ha proporcionado un infoHash válido."));
       return;
@@ -100,9 +125,13 @@
     trackers = trackersFromStream(stream || {});
     query = trackers.map(function (tracker) { return "tr=" + encodeURIComponent(tracker); }).join("&");
     localUrl = BRIDGE + hash + "/" + index + (query ? "?" + query : "");
+    prepareUrl = BRIDGE + "prepare/" + hash + "/" + index + (query ? "?" + query : "");
     callService("start", {}, function (error) {
       if (error) return callback(error);
-      callback(null, localUrl);
+      prepareStream(prepareUrl, function (prepareError) {
+        if (prepareError) return callback(prepareError);
+        callback(null, localUrl);
+      });
     });
   }
   function stop() {
