@@ -1,5 +1,6 @@
 (function (window, document) {
   "use strict";
+  // Spatial focus movement for the four-way LG Magic Remote / IR navigation keys.
   function RemoteNavigation(){this.items=[];this.index=0;}
   RemoteNavigation.prototype.refresh=function(){
     var nodes=document.querySelectorAll(".view.active button,.view.active input,.view.active select,.view.active textarea,#main-nav button");
