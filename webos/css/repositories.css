@@ -11,3 +11,8 @@
 .scraper-test { margin-right: 10px; }
 .scraper-test:disabled { opacity: .55; }
 .scraper-test-output { margin-top: 8px; white-space: normal; }
+
+.scraper-test-output { margin-top: 10px; }
+.scraper-stream { padding: 9px 10px; margin-top: 7px; border-left: 2px solid #555; background: #171717; }
+.scraper-stream .repo-meta { margin-bottom: 5px; }
+.scraper-play { margin-top: 3px; }
