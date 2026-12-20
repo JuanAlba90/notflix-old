@@ -11,7 +11,7 @@
   };
   RemoteNavigation.prototype.focusCurrent=function(){
     var el=this.items[this.index];
-    if(el){el.focus();try{el.scrollIntoView({block:"nearest",inline:"nearest"});}catch(ignore){el.scrollIntoView(false);}}
+    if(el){el.focus();el.scrollIntoView(false);}
   };
   RemoteNavigation.prototype.move=function(direction){
     this.refresh();if(!this.items.length){return;}
