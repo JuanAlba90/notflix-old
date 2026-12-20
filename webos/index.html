@@ -19,7 +19,7 @@
     <button class="nav-item" data-view="search">Explorar</button>
     <button class="nav-item" data-view="settings">Ajustes</button>
   </nav>
-  <div class="device-label">webOS TV</div>
+  <button id="mobile-keyboard-open" class="mobile-keyboard-nav">Teclado móvil</button>
 </header>
 <main>
 <section id="view-home" class="view active">
@@ -96,12 +96,11 @@
   </div>
   <div class="settings-card">
     <h2>Complementos Stremio</h2>
-    <p>Instala complementos compatibles con streams, como Torrentio. Introduce la URL de su manifest.json.</p>
+    <p>Añade complementos Stremio compatibles mediante la URL de su manifiesto. Notflix no instala complementos externos automáticamente.</p>
     <div class="repo-form">
       <label for="stremio-addon-url">URL del manifiesto Stremio</label>
       <input id="stremio-addon-url" type="url" placeholder="https://servidor/manifest.json">
       <button id="stremio-addon-add" class="primary-button">Instalar complemento</button>
-      <button id="stremio-torrentio-install" class="primary-button">Instalar Torrentio (español)</button>
       <button id="stremio-nuvio-install" class="primary-button">Instalar Nuvio Catalog Addon (España)</button>
     </div>
     <p id="stremio-addon-status" class="repo-status" role="status">No se han añadido complementos.</p>
@@ -150,7 +149,20 @@
   <p id="player-status" role="status">Esperando una fuente de vídeo.</p>
 </section>
 </main>
+<div id="mobile-keyboard-panel" class="mobile-keyboard-panel" aria-hidden="true">
+  <div class="mobile-keyboard-card">
+    <button id="mobile-keyboard-close" class="mobile-keyboard-close" aria-label="Cerrar">×</button>
+    <p class="eyebrow">ESCRIBIR DESDE EL MÓVIL</p>
+    <h2>Conecta tu teléfono</h2>
+    <p id="mobile-keyboard-status">Activa el teclado para generar una dirección y un PIN temporal.</p>
+    <p class="mobile-keyboard-address" id="mobile-keyboard-address">—</p>
+    <div class="mobile-keyboard-pin" id="mobile-keyboard-pin">—— ——</div>
+    <p class="muted">Conecta ambos dispositivos a la misma red Wi-Fi. Abre la dirección en el navegador del móvil e introduce el PIN.</p>
+    <button id="mobile-keyboard-start" class="primary-button">Activar teclado móvil</button>
+    <button id="mobile-keyboard-stop" class="secondary-button" disabled>Desconectar</button>
+  </div>
+</div>
 <footer><span>NOTFLIX</span><span>Proyecto comunitario · webOS</span></footer>
 </div>
-<script src="js/remote.js"></script><script src="js/repos.js"></script><script src="js/stremio-addons.js"></script><script src="js/stremio-catalogs.js"></script><script src="js/torrent.js"></script><script src="js/player.js"></script><script src="js/catalog.js"></script><script src="js/runtime-diagnostics.js"></script><script src="js/quickjs-runtime.js"></script><script src="js/app.js"></script><script src="js/home.js"></script>
+<script src="js/remote.js"></script><script src="js/repos.js"></script><script src="js/stremio-addons.js"></script><script src="js/stremio-catalogs.js"></script><script src="js/torrent.js"></script><script src="js/player.js"></script><script src="js/catalog.js"></script><script src="js/runtime-diagnostics.js"></script><script src="js/quickjs-runtime.js"></script><script src="js/app.js"></script><script src="js/home.js"></script><script src="js/mobile-keyboard.js"></script>
 </body></html>
