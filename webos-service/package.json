@@ -1,0 +1,6 @@
+{
+  "name": "com.juanalba.notflixwebos.torrent.service",
+  "version": "0.11.0",
+  "description": "Notflix local torrent playback service",
+  "main": "launch.js"
+}
