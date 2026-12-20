@@ -118,7 +118,7 @@ jobs:
           const app = JSON.parse(fs.readFileSync('webos/appinfo.json', 'utf8'));
           const releaseBase = 'https://github.com/JuanAlba90/notflix/releases/download/webos-' + process.env.RUN_NUMBER;
           const iconUri = 'https://raw.githubusercontent.com/JuanAlba90/notflix/webos-port/webos/icon.png';
-          const description = 'Port webOS de Notflix con catálogo TMDB, reproductor HTML5 y motor QuickJS asm.js. Permite importar y probar scrapers Nuvio individualmente; sus resultados aún no se integran automáticamente en el reproductor.';
+          const description = 'Port webOS de Notflix con catálogo TMDB, reproductor HTML5, motor QuickJS asm.js y soporte básico para complementos Stremio y scrapers Nuvio.';
           const manifest = {
             id: app.id,
             version: app.version,
