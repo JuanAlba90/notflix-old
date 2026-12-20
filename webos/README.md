@@ -1,6 +1,13 @@
-# Notflix para webOS TV — 0.8.0
+# Notflix para webOS TV — 0.9.0
 
 Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
+
+## Cambios de 0.9.0
+
+- Añade instalación local de complementos compatibles con el protocolo Stremio mediante su `manifest.json`.
+- Añade consulta del recurso `stream` para películas y series usando el identificador IMDb obtenido desde TMDB.
+- Muestra las fuentes recibidas y permite reproducir las que proporcionen una URL HTTP/HTTPS directa.
+- Mantiene la importación y ejecución de scrapers Nuvio de versiones anteriores.
 
 ## Cambios de 0.8.0
 
@@ -15,6 +22,7 @@ Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 - Búsqueda de películas y series con TMDB y ficha básica.
 - Reproductor HTML5 para URL directa MP4/HLS, sujeto a códecs y capacidades del firmware.
 - Importación y almacenamiento local de manifiestos Nuvio y código JavaScript.
+- Instalación local de manifiestos Stremio y consulta de recursos `stream`.
 - Runtime QuickJS compilado a asm.js.
 - Cargador CommonJS con resolución de rutas relativas y caché.
 - Puente Fetch asíncrono basado en XMLHttpRequest.
@@ -22,6 +30,15 @@ Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 - Adaptador parcial de Cheerio sobre DOMParser y selectores CSS.
 - Ejecución aislada de un scraper importado mediante `getStreams(tmdbId, mediaType, season, episode)`.
 - Prueba individual desde Ajustes, con límite de tiempo y memoria por ejecución.
+
+## Complementos Stremio
+
+1. En Ajustes → Complementos Stremio, introduce la URL del `manifest.json` del complemento. Los parámetros de configuración incluidos en la ruta (como los de Torrentio) se conservan.
+2. En Buscar, abre la ficha de una película o serie y pulsa **Buscar fuentes en complementos**.
+3. Notflix obtiene el IMDb ID desde TMDB y consulta el recurso `stream` de cada complemento instalado que declare soporte para ese tipo.
+4. Las fuentes que incluyan una URL HTTP/HTTPS directa muestran el botón **Reproducir**.
+
+La integración implementa el transporte HTTP básico de complementos Stremio. No implementa el protocolo BitTorrent, conversión de infoHash/magnet a vídeo, DRM, ni cabeceras HTTP personalizadas en el reproductor. Las fuentes sin URL directa se muestran como no reproducibles. La conexión también está sujeta a CORS del servidor del complemento; algunos servicios pueden rechazar peticiones desde el navegador del televisor. Para series se consulta inicialmente la temporada 1, episodio 1.
 
 ## Probar un scraper
 
@@ -56,4 +73,4 @@ El usuario configura su propia API key v3 desde Ajustes. Se almacena localmente 
 
 ## Reproductor
 
-No incluye DRM ni torrents. HLS depende del soporte nativo del firmware. El reproductor no puede añadir cabeceras HTTP específicas por fuente; algunos enlaces que devuelva un scraper pueden necesitar esas cabeceras y no reproducirse.
+No incluye DRM ni reproducción BitTorrent. HLS depende del soporte nativo del firmware. El reproductor no puede añadir cabeceras HTTP específicas por fuente; algunos enlaces que devuelva un scraper pueden necesitar esas cabeceras y no reproducirse.
