@@ -97,7 +97,7 @@
     var addons = read(), eligible = [], i, pending, results = [], errors = [];
     var resourceType = type === "tv" ? "series" : "movie";
     for (i = 0; i < addons.length; i += 1) {
-      if (addons[i].types.indexOf(resourceType) >= 0) { eligible.push(addons[i]); }
+      if (addons[i].types.indexOf(resourceType) >= 0 && hasResource({ resources: addons[i].resources || [] }, "stream")) { eligible.push(addons[i]); }
     }
     if (!eligible.length) { done(new Error("No hay complementos instalados compatibles con " + resourceType + ".")); return; }
     pending = eligible.length;
