@@ -50,20 +50,9 @@ jobs:
       - name: Install webOS TV CLI
         run: npm install --global @webos-tools/cli
 
-      - name: Cache ARMv7 torrent engine build dependencies
-        uses: actions/cache@v4
-        with:
-          path: .cache/notflix-torrent-build
-          key: webos-nuvio-engine-${{ hashFiles('webos/native/**') }}
-          restore-keys: |
-            webos-nuvio-engine-
-
-      - name: Build Nuvio Engine for ARMv7 webOS
+      - name: Fetch checksum-pinned ARMv7 torrent runtime
         shell: bash
-        run: |
-          SC_BUILD="$GITHUB_WORKSPACE/.cache/notflix-torrent-build" bash webos/native/build-engine.sh webos-service/bin
-          test -x webos-service/bin/sc-engine
-          file webos-service/bin/sc-engine
+        run: bash scripts/fetch-torrent-engine.sh webos-service/bin
 
       - name: Build QuickJS asm.js runtime for Chromium 53
         shell: bash
@@ -111,6 +100,7 @@ jobs:
           for file in webos/js/*.js webos-service/*.js scripts/fix-ipk-modes.js scripts/verify-webos-ipk.js; do node --check "$file"; done
           bash -n webos/native/toolchain.sh
           bash -n webos/native/build-engine.sh
+          bash -n scripts/fetch-torrent-engine.sh
           node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("webos/appinfo.json","utf8")); const s=JSON.parse(fs.readFileSync("webos/services.json","utf8")); const p=JSON.parse(fs.readFileSync("webos-service/services.json","utf8")); if (!s.some(x=>x.name===p.id) || !p.services.some(x=>x.name===p.id)) throw new Error("Torrent service is not registered in both package manifests"); if (!fs.existsSync("webos-service/launch.js") || !fs.existsSync("webos-service/package.json")) throw new Error("Missing torrent service files"); console.log("App and Luna service metadata OK:",a.id,p.id);'
 
       - name: Package IPK
