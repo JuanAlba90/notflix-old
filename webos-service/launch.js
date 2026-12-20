@@ -187,7 +187,7 @@ function startEngine(callback) {
   mkdirp(TORRENT_DIR);
   var child;
   try {
-    child = spawn(ENGINE_PATH, [TORRENT_DIR, String(5 * 60 * 1000)], {
+    child = spawn(ENGINE_PATH, [TORRENT_DIR, String(60 * 60 * 1000)], {
       cwd: DIR,
       stdio: ["pipe", "pipe", "ignore"]
     });
