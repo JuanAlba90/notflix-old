@@ -152,7 +152,7 @@
           streams.forEach(function (stream) {
             var row = node("div", "catalog-stream");
             row.appendChild(node("p", "catalog-meta", (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "")));
-            var details = [stream.quality, stream.infoHash ? "Torrent: requiere motor BitTorrent" : "", stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : ""].filter(Boolean).join(" · ");
+            var details = [stream.quality, stream.infoHash ? "Torrent BitTorrent" : "", stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : ""].filter(Boolean).join(" · ");
             if (details) { row.appendChild(node("p", "catalog-overview", details)); }
             if (stream.url && /^https?:\/\//i.test(stream.url)) {
               var play = node("button", "catalog-select", "Reproducir");
