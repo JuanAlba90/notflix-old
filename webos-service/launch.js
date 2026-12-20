@@ -144,7 +144,7 @@ function onEngineMessage(message) {
     }
     return;
   }
-  if (message.event === "stream") {
+  if (message.event === "stats") {\n    engine.stats = message;\n    return;\n  }\n  if (message.event === "stream") {
     taggedStream(message.tag, function (t, entry) {
       entry.url = message.url;
       entry.id = message.stream;
@@ -290,6 +290,19 @@ function sendJson(response, value, status) {
     "Access-Control-Allow-Origin": "*"
   });
   response.end(JSON.stringify(value));
+}
+function dropOtherTorrents(hash) {
+  Object.keys(torrents).forEach(function (other) {
+    if (other !== hash) {
+      var old = torrents[other];
+      delete torrents[other];
+      settle(old.waiting, "replaced by another torrent");
+      Object.keys(old.streams).forEach(function (index) {
+        settle(old.streams[index].waiting, "replaced by another torrent");
+      });
+      if (old.id) sendEngine("remove\t" + old.id);
+    }
+  });
 }
 function handleRequest(request, response) {
   lastUse = Date.now();
