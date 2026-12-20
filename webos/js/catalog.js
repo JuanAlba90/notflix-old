@@ -160,7 +160,7 @@
               label.className = "catalog-meta";
               label.textContent = (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "");
               details.className = "catalog-overview";
-              details.textContent = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent (no reproducible directamente en webOS)" : ""].filter(Boolean).join(" · ");
+              details.textContent = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent BitTorrent" : ""].filter(Boolean).join(" · ");
               row.appendChild(label);
               if (details.textContent) { row.appendChild(details); }
               if (stream.url && /^https?:\/\//i.test(stream.url)) {
