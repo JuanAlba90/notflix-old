@@ -302,7 +302,7 @@ function handleRequest(request, response) {
     response.end("Not found");
     return;
   }
-  streamFor(address.hash, address.index, address.trackers, function (error, entry) {
+  dropOtherTorrents(address.hash);\n  streamFor(address.hash, address.index, address.trackers, function (error, entry) {
     if (error) {
       log("torrent " + address.hash + ": " + error);
       response.writeHead(error === "timeout" ? 504 : 503, { "Content-Type": "text/plain", "Cache-Control": "no-store" });
