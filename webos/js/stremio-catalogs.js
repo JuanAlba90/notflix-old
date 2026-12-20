@@ -100,6 +100,28 @@
     status(metas.length + " resultado(s) · " + current.addon.name + ".");
     w.NotflixRemote.refresh();
   }
+  function resolveImdb(meta, done) {
+    var direct = meta.imdb_id || (/^tt\d+$/.test(meta.id || "") ? meta.id : "");
+    if (direct) { done(null, direct); return; }
+    var match = /^tmdb:(\d+)$/.exec(meta.id || "");
+    var key = "";
+    try { key = w.localStorage.getItem("notflix.webos.tmdb.apiKey") || ""; } catch (ignore) {}
+    if (!match || !key) { done(new Error("No hay IMDb ID y no se ha configurado una API key TMDB para resolverlo.")); return; }
+    var kind = current.catalog.type === "series" ? "tv" : "movie";
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "https://api.themoviedb.org/3/" + kind + "/" + match[1] + "/external_ids?api_key=" + encodeURIComponent(key), true);
+    xhr.timeout = 12000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) { return; }
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try { var data = JSON.parse(xhr.responseText); if (data.imdb_id) { done(null, data.imdb_id); } else { done(new Error("TMDB no devuelve un IMDb ID para este título.")); } }
+        catch (e) { done(new Error("No se pudo interpretar la respuesta de TMDB.")); }
+      } else { done(new Error(xhr.status ? "TMDB respondió HTTP " + xhr.status + "." : "No se pudo conectar con TMDB (red/CORS/TLS).")); }
+    };
+    xhr.onerror = function () { done(new Error("Error de red o CORS al resolver el IMDb ID en TMDB.")); };
+    xhr.ontimeout = function () { done(new Error("TMDB ha tardado demasiado en resolver el identificador.")); };
+    xhr.send(null);
+  }
   function showMeta(meta) {
     var root = byId("stremio-catalog-results"), card = node("div", "catalog-detail");
     root.innerHTML = "";
@@ -110,16 +132,17 @@
     card.appendChild(node("p", "catalog-overview", meta.description || meta.plot || "Sin sinopsis disponible."));
     if (meta.genres && meta.genres.length) { card.appendChild(node("p", "catalog-meta", "Géneros: " + meta.genres.join(", "))); }
     var sourceBox = node("div", "catalog-stream-results");
-    var imdb = meta.imdb_id || (/^tt\\d+$/.test(meta.id || "") ? meta.id : "");
     var back = node("button", "catalog-select", "Volver al catálogo");
     back.addEventListener("click", function () { renderMetas(lastMetas, currentExtra.skip || 0); });
     var sources = node("button", "catalog-select", "Buscar fuentes en Torrentio y otros complementos");
     sources.addEventListener("click", function () {
-      if (!imdb) { sourceBox.textContent = "Este resultado no incluye un IMDb ID. No puedo consultar Torrentio sin resolver antes su identificador."; return; }
       sources.disabled = true;
-      sourceBox.textContent = "Consultando complementos para " + imdb + "…";
-      var type = current.catalog.type === "series" ? "tv" : "movie";
-      w.NotflixStremio.getStreams(type, imdb, 1, 1, function (error, streams, warnings) {
+      sourceBox.textContent = "Resolviendo identificador IMDb…";
+      resolveImdb(meta, function (idError, imdb) {
+        if (idError) { sourceBox.textContent = idError.message; sources.disabled = false; return; }
+        sourceBox.textContent = "Consultando complementos para " + imdb + "…";
+        var type = current.catalog.type === "series" ? "tv" : "movie";
+        w.NotflixStremio.getStreams(type, imdb, 1, 1, function (error, streams, warnings) {
         sourceBox.innerHTML = "";
         if (error) { sourceBox.textContent = error.message; }
         else if (!streams.length) { sourceBox.textContent = "Los complementos no han devuelto fuentes."; }
@@ -143,6 +166,7 @@
         }
         sources.disabled = false;
         w.NotflixRemote.refresh();
+        });
       });
     });
     card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back); root.appendChild(card);
