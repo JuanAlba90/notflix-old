@@ -154,7 +154,7 @@
             row.appendChild(node("p", "catalog-meta", (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "")));
             var details = [stream.quality, stream.infoHash ? "Torrent BitTorrent" : "", stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : ""].filter(Boolean).join(" · ");
             if (details) { row.appendChild(node("p", "catalog-overview", details)); }
-            if (stream.url && /^https?:\\/\\//i.test(stream.url)) {
+            if (stream.url && (stream.url.indexOf("http://") === 0 || stream.url.indexOf("https://") === 0)) {
               var play = node("button", "catalog-select", "Reproducir");
               play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url); });
               row.appendChild(play);
