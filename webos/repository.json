@@ -13,18 +13,18 @@
       "shortDescription": "Port webOS de Notflix con catálogo TMDB, reproductor HTML5, motor QuickJS asm.js y soporte básico para complementos Stremio y scrapers Nuvio.",
       "manifest": {
         "id": "com.juanalba.notflixwebos",
-        "version": "0.10.1",
+        "version": "0.10.2",
         "type": "web",
         "title": "Notflix",
         "appDescription": "Port webOS de Notflix con catálogo TMDB, reproductor HTML5, motor QuickJS asm.js y soporte básico para complementos Stremio y scrapers Nuvio.",
         "iconUri": "https://raw.githubusercontent.com/JuanAlba90/notflix/webos-port/webos/icon.png",
         "sourceUrl": "https://github.com/JuanAlba90/notflix",
         "rootRequired": false,
-        "ipkUrl": "https://github.com/JuanAlba90/notflix/releases/download/webos-124/com.juanalba.notflixwebos_0.10.1_all.ipk",
+        "ipkUrl": "https://github.com/JuanAlba90/notflix/releases/download/webos-125/com.juanalba.notflixwebos_0.10.2_all.ipk",
         "ipkHash": {
-          "sha256": "b54fbff2a477f9cb829bfebd6edcb9a8be100ca394371a5e0fca683770f0b8f5"
+          "sha256": "a9e8a281fb04b47cdeda662297856a34481d5424ee56e6a145a751108b723fd7"
         },
-        "ipkSize": 392058
+        "ipkSize": 392754
       }
     }
   ]
