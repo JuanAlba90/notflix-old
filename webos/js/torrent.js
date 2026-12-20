@@ -58,35 +58,61 @@
     return result;
   }
   function callService(method, payload, callback) {
+    var maxAttempts = method === "start" ? 3 : 1;
+    var attemptTimeout = method === "test" ? 45000 : (method === "start" ? 10000 : 10000);
+    var attempts = 0;
+    var finished = false;
+    function finish(error, result) {
+      if (finished) return;
+      finished = true;
+      if (error) callback(error);
+      else callback(null, result);
+    }
+    function invoke() {
+      var bridge, attempt, timer;
+      if (finished) return;
+      attempts += 1;
+      attempt = attempts;
+      try {
+        bridge = new w.PalmServiceBridge();
+      } catch (error) {
+        if (attempts < maxAttempts) return setTimeout(invoke, 1500);
+        return finish(new Error("No se pudo crear PalmServiceBridge: " + error.message));
+      }
+      timer = setTimeout(function () {
+        try { if (bridge.cancel) bridge.cancel(); } catch (ignore) {}
+        if (attempts < maxAttempts) {
+          setTimeout(invoke, 1500);
+        } else {
+          finish(new Error("El servicio torrent de Notflix no responde."));
+        }
+      }, attemptTimeout);
+      bridge.onservicecallback = function (raw) {
+        var result;
+        if (finished || attempt !== attempts) return;
+        clearTimeout(timer);
+        try { result = typeof raw === "string" ? JSON.parse(raw) : raw; }
+        catch (error) { return finish(new Error("Respuesta no válida del servicio torrent.")); }
+        if (!result || result.returnValue === false) {
+          return finish(new Error(result && (result.error || result.errorText) || "El servicio torrent no pudo iniciarse."));
+        }
+        finish(null, result);
+        try { if (bridge.cancel) bridge.cancel(); } catch (ignore) {}
+      };
+      try {
+        bridge.call("luna://" + SERVICE + "/" + method, JSON.stringify(payload || {}));
+      } catch (error) {
+        clearTimeout(timer);
+        try { if (bridge.cancel) bridge.cancel(); } catch (ignore) {}
+        if (attempts < maxAttempts) setTimeout(invoke, 1500);
+        else finish(new Error("No se pudo llamar al servicio torrent: " + error.message));
+      }
+    }
     if (typeof w.PalmServiceBridge !== "function") {
       callback(new Error("webOS no ha expuesto PalmServiceBridge; no se puede iniciar el motor torrent."));
       return;
     }
-    var bridge = new w.PalmServiceBridge();
-    var finished = false;
-    var timer = setTimeout(function () { finish(new Error("El servicio torrent de Notflix no responde.")); }, 45000);
-    function finish(error, result) {
-      if (finished) return;
-      finished = true;
-      clearTimeout(timer);
-      if (error) callback(error);
-      else callback(null, result);
-      try { if (bridge.cancel) bridge.cancel(); } catch (ignore) {}
-    }
-    bridge.onservicecallback = function (raw) {
-      var result;
-      try { result = typeof raw === "string" ? JSON.parse(raw) : raw; }
-      catch (error) { return finish(new Error("Respuesta no válida del servicio torrent.")); }
-      if (!result || result.returnValue === false) {
-        return finish(new Error(result && (result.error || result.errorText) || "El servicio torrent no pudo iniciarse."));
-      }
-      finish(null, result);
-    };
-    try {
-      bridge.call("luna://" + SERVICE + "/" + method, JSON.stringify(payload || {}));
-    } catch (error) {
-      finish(new Error("No se pudo llamar al servicio torrent: " + error.message));
-    }
+    invoke();
   }
   function prepareStream(prepareUrl, callback) {
     var xhr = new XMLHttpRequest();
