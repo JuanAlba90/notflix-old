@@ -1,4 +1,4 @@
-# Notflix para webOS TV — 0.10.0
+# Notflix para webOS TV — 0.10.1
 
 Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 
