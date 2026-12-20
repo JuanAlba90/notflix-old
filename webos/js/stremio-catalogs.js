@@ -51,6 +51,7 @@
     w.NotflixStremio.getCatalog(entry, currentExtra, function (error, metas) {
       if (error) { status("No se pudo cargar el catálogo: " + error.message); return; }
       lastMetas = metas;
+      currentOffset = metas.length;
       renderMetas(metas, skip || 0);
     });
   }
