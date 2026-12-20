@@ -1,0 +1,148 @@
+(function (w, d) {
+  "use strict";
+  var current = null, currentExtra = {}, pageSize = 20, lastMetas = [];
+  function byId(id) { return d.getElementById(id); }
+  function clean(v) { return String(v || "").replace(/^\\s+|\\s+$/g, ""); }
+  function node(tag, cls, value) {
+    var el = d.createElement(tag);
+    if (cls) { el.className = cls; }
+    if (typeof value !== "undefined") { el.textContent = value; }
+    return el;
+  }
+  function status(value) { byId("stremio-catalog-status").textContent = value; }
+  function renderCatalogList() {
+    var root = byId("stremio-catalog-list"), entries = w.NotflixStremio.getCatalogs(), i;
+    root.innerHTML = "";
+    if (!entries.length) {
+      root.textContent = "Instala un complemento que proporcione catálogos, como Nuvio Catalog Addon.";
+      return;
+    }
+    for (i = 0; i < entries.length; i += 1) {
+      (function (entry) {
+        var b = node("button", "type-button", (entry.catalog.type === "series" ? "Series · " : "Películas · ") + entry.catalog.name);
+        b.addEventListener("click", function () { openCatalog(entry, {}, 0); });
+        root.appendChild(b);
+      }(entries[i]));
+    }
+    w.NotflixRemote.refresh();
+  }
+  function openCatalog(entry, extra, skip) {
+    current = entry;
+    currentExtra = extra || {};
+    currentExtra.skip = skip || 0;
+    status("Cargando " + entry.catalog.name + "…");
+    byId("stremio-catalog-results").innerHTML = "";
+    w.NotflixStremio.getCatalog(entry, currentExtra, function (error, metas) {
+      if (error) { status("No se pudo cargar el catálogo: " + error.message); return; }
+      lastMetas = metas;
+      renderMetas(metas, skip || 0);
+    });
+  }
+  function renderMetas(metas, skip) {
+    var root = byId("stremio-catalog-results"), i;
+    root.innerHTML = "";
+    if (!metas.length && !skip) {
+      root.textContent = "Este catálogo no contiene resultados.";
+      status("0 resultados.");
+      return;
+    }
+    for (i = 0; i < metas.length; i += 1) {
+      (function (meta) {
+        var card = node("div", "catalog-card"), copy = node("div"), title = node("h3", "", meta.name || "Sin título");
+        var poster = node("img"), info = node("p", "catalog-meta");
+        if (meta.poster) { poster.src = meta.poster; poster.alt = ""; }
+        else { poster.className = "poster-missing"; poster.alt = "Sin cartel"; }
+        info.textContent = (current.catalog.type === "series" ? "Serie" : "Película") +
+          (meta.releaseInfo ? " · " + meta.releaseInfo : "") +
+          (meta.year ? " · " + meta.year : "") +
+          (meta.imdbRating ? " · IMDb " + meta.imdbRating : "");
+        var desc = node("p", "catalog-overview", meta.description || meta.plot || "");
+        var open = node("button", "catalog-select", "Ver detalles y fuentes");
+        open.addEventListener("click", function () { showMeta(meta); });
+        copy.appendChild(title); copy.appendChild(info);
+        if (desc.textContent) { copy.appendChild(desc); }
+        copy.appendChild(open); card.appendChild(poster); card.appendChild(copy); root.appendChild(card);
+      }(metas[i]));
+    }
+    var more = node("button", "primary-button", "Cargar más");
+    more.addEventListener("click", function () {
+      var next = (skip || 0) + pageSize;
+      var extra = {};
+      var k;
+      for (k in currentExtra) { if (Object.prototype.hasOwnProperty.call(currentExtra, k)) { extra[k] = currentExtra[k]; } }
+      extra.skip = next;
+      status("Cargando más resultados…");
+      w.NotflixStremio.getCatalog(current, extra, function (error, nextMetas) {
+        if (error) { status(error.message); return; }
+        if (!nextMetas.length) { more.disabled = true; more.textContent = "No hay más resultados"; status("Fin del catálogo."); return; }
+        lastMetas = nextMetas;
+        renderMetas(nextMetas, next);
+      });
+    });
+    root.appendChild(more);
+    status(metas.length + " resultado(s) · " + current.addon.name + ".");
+    w.NotflixRemote.refresh();
+  }
+  function showMeta(meta) {
+    var root = byId("stremio-catalog-results"), card = node("div", "catalog-detail");
+    root.innerHTML = "";
+    card.appendChild(node("h2", "", meta.name || "Sin título"));
+    card.appendChild(node("p", "catalog-meta", (current.catalog.type === "series" ? "Serie" : "Película") +
+      (meta.releaseInfo ? " · " + meta.releaseInfo : "") + (meta.imdbRating ? " · IMDb " + meta.imdbRating : "")));
+    if (meta.poster) { var poster = node("img", "detail-poster"); poster.src = meta.poster; poster.alt = ""; card.appendChild(poster); }
+    card.appendChild(node("p", "catalog-overview", meta.description || meta.plot || "Sin sinopsis disponible."));
+    if (meta.genres && meta.genres.length) { card.appendChild(node("p", "catalog-meta", "Géneros: " + meta.genres.join(", "))); }
+    var sourceBox = node("div", "catalog-stream-results");
+    var imdb = meta.imdb_id || (/^tt\\d+$/.test(meta.id || "") ? meta.id : "");
+    var back = node("button", "catalog-select", "Volver al catálogo");
+    back.addEventListener("click", function () { renderMetas(lastMetas, currentExtra.skip || 0); });
+    var sources = node("button", "catalog-select", "Buscar fuentes en Torrentio y otros complementos");
+    sources.addEventListener("click", function () {
+      if (!imdb) { sourceBox.textContent = "Este resultado no incluye un IMDb ID. No puedo consultar Torrentio sin resolver antes su identificador."; return; }
+      sources.disabled = true;
+      sourceBox.textContent = "Consultando complementos para " + imdb + "…";
+      var type = current.catalog.type === "series" ? "tv" : "movie";
+      w.NotflixStremio.getStreams(type, imdb, 1, 1, function (error, streams, warnings) {
+        sourceBox.innerHTML = "";
+        if (error) { sourceBox.textContent = error.message; }
+        else if (!streams.length) { sourceBox.textContent = "Los complementos no han devuelto fuentes."; }
+        else {
+          sourceBox.appendChild(node("p", "catalog-meta", streams.length + " fuente(s) recibidas."));
+          streams.forEach(function (stream) {
+            var row = node("div", "catalog-stream");
+            row.appendChild(node("p", "catalog-meta", (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "")));
+            var details = [stream.quality, stream.infoHash ? "Torrent: requiere motor BitTorrent" : "", stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : ""].filter(Boolean).join(" · ");
+            if (details) { row.appendChild(node("p", "catalog-overview", details)); }
+            if (stream.url && /^https?:\\/\\//i.test(stream.url)) {
+              var play = node("button", "catalog-select", "Reproducir");
+              play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url); });
+              row.appendChild(play);
+            } else {
+              row.appendChild(node("p", "catalog-overview", "Sin URL HTTP directa: no reproducible en el reproductor webOS actual."));
+            }
+            sourceBox.appendChild(row);
+          });
+          if (warnings && warnings.length) { sourceBox.appendChild(node("p", "catalog-overview", "Avisos: " + warnings.join(" | "))); }
+        }
+        sources.disabled = false;
+        w.NotflixRemote.refresh();
+      });
+    });
+    card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back); root.appendChild(card);
+    status("Ficha del catálogo.");
+    w.NotflixRemote.refresh();
+  }
+  function init() {
+    renderCatalogList();
+    var search = byId("stremio-catalog-search"), genre = byId("stremio-catalog-genre");
+    byId("stremio-catalog-filter").addEventListener("click", function () {
+      if (!current) { status("Selecciona primero un catálogo."); return; }
+      var extra = {}, q = clean(search.value), g = genre.value;
+      if (q) { extra.search = q; }
+      if (g) { extra.genre = g; }
+      openCatalog(current, extra, 0);
+    });
+    byId("stremio-catalog-refresh").addEventListener("click", renderCatalogList);
+  }
+  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList };
+}(window, document));
