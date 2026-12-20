@@ -22,7 +22,8 @@
       if (xhr.status >= 200 && xhr.status < 300) {
         try { finish(null, JSON.parse(xhr.responseText)); }
         catch (e) { finish(new Error("La respuesta no es JSON válido.")); }
-      } else { finish(new Error("HTTP " + xhr.status + " al consultar el complemento.")); }
+      } else if (xhr.status === 0) { finish(new Error("La conexión fue bloqueada o falló (red, CORS o TLS); el navegador devolvió estado 0, no un código HTTP.")); }
+      else { finish(new Error("HTTP " + xhr.status + " al consultar el complemento.")); }
     };
     xhr.onerror = function () { finish(new Error("Error de red o CORS. El servidor debe permitir solicitudes desde webOS.")); };
     xhr.ontimeout = function () { finish(new Error("El complemento ha tardado demasiado en responder.")); };
