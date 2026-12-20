@@ -13,7 +13,7 @@
     }
   }
 
-  function setStatus(id, value) {
+  function setRailMessage(id, value) {\n    var root = d.getElementById(id);\n    var message;\n    if (!root) return;\n    root.innerHTML = "";\n    message = d.createElement("p");\n    message.className = "home-rail-status";\n    message.textContent = value;\n    root.appendChild(message);\n  }\n\n  function setStatus(id, value) {
     var element = d.getElementById(id);
     if (element) element.textContent = value;
   }
@@ -32,24 +32,24 @@
       if (xhr.readyState !== 4) return;
       if (xhr.status >= 200 && xhr.status < 300) {
         try {
-          callback(null, JSON.parse(xhr.responseText || "{}"));
+          done(null, JSON.parse(xhr.responseText || "{}"));
         } catch (error) {
-          callback(new Error("TMDB devolvió una respuesta que no se pudo interpretar."));
+          done(new Error("TMDB devolvió una respuesta que no se pudo interpretar."));
         }
       } else {
-        callback(new Error("TMDB respondió HTTP " + xhr.status + ". Revisa la clave en Ajustes."));
+        done(new Error("TMDB respondió HTTP " + xhr.status + ". Revisa la clave en Ajustes."));
       }
     };
     xhr.onerror = function () {
-      callback(new Error("No se pudo conectar con TMDB desde el televisor."));
+      done(new Error("No se pudo conectar con TMDB desde el televisor."));
     };
     xhr.ontimeout = function () {
-      callback(new Error("Se agotó el tiempo al cargar las recomendaciones."));
+      done(new Error("Se agotó el tiempo al cargar las recomendaciones."));
     };
     try {
       xhr.send(null);
     } catch (error) {
-      callback(new Error(error.message || "No se pudo iniciar la petición a TMDB."));
+      done(new Error(error.message || "No se pudo iniciar la petición a TMDB."));
     }
   }
 
@@ -71,7 +71,7 @@
     if (!root) return;
     root.innerHTML = "";
     results = results || [];
-    for (i = 0; i < results.length && count < 18; i += 1) {
+    for (i = 0; i < results.length && count < 12; i += 1) {
       item = results[i];
       if (!item || !item.poster_path) continue;
       button = d.createElement("button");
@@ -122,8 +122,8 @@
   }
 
   function configurePrompt() {
-    setStatus("home-movies-status", "Configura tu API key de TMDB para cargar recomendaciones.");
-    setStatus("home-series-status", "La clave se guarda localmente en el televisor.");
+    setStatus("home-movies-status", "Configura tu API key de TMDB para cargar recomendaciones.");\n    setRailMessage("home-trending", "Añade tu clave TMDB para ver las películas que son tendencia.");
+    setStatus("home-series-status", "La clave se guarda localmente en el televisor.");\n    setRailMessage("home-series", "Tus series populares aparecerán aquí.");
     showSettingsButton();
   }
 
