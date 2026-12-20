@@ -1,12 +1,13 @@
-# Notflix para webOS TV — 0.7.2
+# Notflix para webOS TV — 0.8.0
 
 Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 
-## Cambios de 0.7.2
+## Cambios de 0.8.0
 
-- Corrige `children()` para devolver solo hijos directos.
-- Añade filtros por selector, `closest()`, `is()` y `has()` al adaptador Cheerio.
-- Amplía la prueba automática del motor para comprobar estas operaciones.
+- Muestra en Ajustes los resultados devueltos por cada scraper probado.
+- Añade acciones para abrir en el reproductor las fuentes que proporcionen una URL HTTP/HTTPS directa.
+- Identifica las fuentes que declaran cabeceras HTTP, ya que el reproductor HTML5 actual no puede aplicarlas.
+- Limita la lista visual a 20 resultados para mantener la interfaz manejable.
 
 ## Funcionalidad
 
@@ -27,9 +28,9 @@ Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 1. En Ajustes, importa un repositorio Nuvio mediante su URL de `manifest.json`.
 2. En la lista de scrapers importados, pulsa **Probar scraper** en uno de ellos.
 3. La prueba utiliza TMDB ID `603` (The Matrix), película o episodio según los tipos declarados.
-4. Se muestran el número de resultados, el primer título y los mensajes de consola.
+4. Se muestran los resultados, títulos y mensajes de consola. Las fuentes con URL HTTP/HTTPS directa incluyen una acción **Reproducir**.
 
-La prueba ejecuta código de terceros dentro de un QuickJS aislado. No convierte todavía automáticamente los resultados en opciones del reproductor. Importa únicamente código de repositorios en los que confíes.
+La prueba ejecuta código de terceros dentro de un QuickJS aislado. Las URLs directas pueden enviarse al reproductor HTML5; las fuentes que requieran cabeceras personalizadas, DRM o protocolos no HTTP no se pueden reproducir mediante esta integración. Importa únicamente código de repositorios en los que confíes.
 
 ## APIs disponibles en esta versión
 
@@ -55,4 +56,4 @@ El usuario configura su propia API key v3 desde Ajustes. Se almacena localmente 
 
 ## Reproductor
 
-No incluye DRM ni torrents. HLS depende del soporte nativo del firmware.
+No incluye DRM ni torrents. HLS depende del soporte nativo del firmware. El reproductor no puede añadir cabeceras HTTP específicas por fuente; algunos enlaces que devuelva un scraper pueden necesitar esas cabeceras y no reproducirse.
