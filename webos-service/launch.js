@@ -368,6 +368,7 @@ service.register("status", function (message) {
     ready: serverReady,
     running: !!engine,
     engineReady: !!(engine && engine.ready),
+    engineBinary: fs.existsSync(ENGINE_PATH),
     torrents: Object.keys(torrents).length
   });
 });
