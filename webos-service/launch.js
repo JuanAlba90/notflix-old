@@ -124,7 +124,7 @@ function onEngineMessage(message) {
     return;
   }
   if (message.event === "added") {
-    torrent = torrents[message.tag] || findTorrent(message.torrent);
+    torrent = torrents[message.tag] || findTorrent(message.tag) || findTorrent(message.torrent);
     if (torrent) torrent.id = message.torrent;
     return;
   }
