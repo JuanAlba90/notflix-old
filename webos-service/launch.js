@@ -118,6 +118,7 @@ function onEngineMessage(message) {
   if (!engine) return;
   if (message.event === "ready") {
     engine.ready = true;
+    engine.version = message.version || "";
     var queued = engine.queue.splice(0);
     queued.forEach(function (line) { sendEngine(line); });
     settle(engine.readyWaiters, null, true);
