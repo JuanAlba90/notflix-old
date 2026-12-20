@@ -6,6 +6,7 @@ on:
       - webos-port
     paths:
       - "webos/**"
+      - "webos-service/**"
       - ".github/workflows/webos-ipk.yml"
   pull_request:
     branches:
@@ -41,6 +42,21 @@ jobs:
 
       - name: Install webOS TV CLI
         run: npm install --global @webos-tools/cli
+
+      - name: Cache ARMv7 torrent engine build dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/notflix-torrent-build
+          key: webos-nuvio-engine-${{ hashFiles('webos/native/**') }}
+          restore-keys: |
+            webos-nuvio-engine-
+
+      - name: Build Nuvio Engine for ARMv7 webOS
+        shell: bash
+        run: |
+          SC_BUILD="$RUNNER_TEMP/notflix-torrent-build" bash webos/native/build-engine.sh webos-service/bin
+          test -x webos-service/bin/sc-engine
+          file webos-service/bin/sc-engine
 
       - name: Build QuickJS asm.js runtime for Chromium 53
         shell: bash
@@ -85,14 +101,17 @@ jobs:
         shell: bash
         run: |
           node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("webos/appinfo.json","utf8")); for (const p of [a.main,a.icon]) { if (!p || !fs.existsSync("webos/"+p)) throw new Error("Missing app resource: "+p); } if (a.type !== "web") throw new Error("Expected a web app"); console.log(a.id, a.version);'
-          for file in webos/js/*.js; do node --check "$file"; done
+          for file in webos/js/*.js webos-service/*.js; do node --check "$file"; done
+          bash -n webos/native/toolchain.sh
+          bash -n webos/native/build-engine.sh
+          node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("webos/appinfo.json","utf8")); const s=JSON.parse(fs.readFileSync("webos/services.json","utf8")); const p=JSON.parse(fs.readFileSync("webos-service/services.json","utf8")); if (!s.some(x=>x.name===p.id) || !p.services.some(x=>x.name===p.id)) throw new Error("Torrent service is not registered in both package manifests"); if (!fs.existsSync("webos-service/launch.js") || !fs.existsSync("webos-service/package.json")) throw new Error("Missing torrent service files"); console.log("App and Luna service metadata OK:",a.id,p.id);'
 
       - name: Package IPK
         id: package
         shell: bash
         run: |
           mkdir -p dist
-          ares-package --no-minify webos --outdir dist
+          ares-package --no-minify webos webos-service --outdir dist
           IPK="$(find dist -maxdepth 1 -type f -name '*.ipk' -print -quit)"
           test -n "$IPK"
           ares-package --info "$IPK"
@@ -124,7 +143,7 @@ jobs:
           const app = JSON.parse(fs.readFileSync('webos/appinfo.json', 'utf8'));
           const releaseBase = 'https://github.com/JuanAlba90/notflix/releases/download/webos-' + process.env.RUN_NUMBER;
           const iconUri = 'https://raw.githubusercontent.com/JuanAlba90/notflix/webos-port/webos/icon.png';
-          const description = 'Port webOS de Notflix con catálogo TMDB, reproductor HTML5, motor QuickJS asm.js y soporte básico para complementos Stremio y scrapers Nuvio.';
+          const description = 'Port webOS de Notflix con catálogo TMDB, reproductor HTML5, motor QuickJS asm.js, servicio BitTorrent nativo ARMv7 y complementos Stremio.';
           const manifest = {
             id: app.id,
             version: app.version,
