@@ -117,6 +117,80 @@
       poster.alt = "";
       card.appendChild(poster);
     }
+    var streamsButton = d.createElement("button");
+    var streamsOutput = d.createElement("div");
+    streamsButton.className = "catalog-select";
+    streamsButton.textContent = "Buscar fuentes en complementos";
+    streamsOutput.className = "catalog-stream-results";
+    streamsButton.addEventListener("click", function () {
+      var resourceType = detailType === "tv" ? "tv" : "movie";
+      streamsButton.disabled = true;
+      streamsOutput.textContent = "Obteniendo identificador IMDb…";
+      var externalUrl = "https://api.themoviedb.org/3/" + detailType + "/" + item.id +
+        "/external_ids?api_key=" + encodeURIComponent(apiKey());
+      requestJson(externalUrl, function (externalError, external) {
+        if (externalError) { streamsOutput.textContent = externalError.message; streamsButton.disabled = false; return; }
+        if (!external || !external.imdb_id) {
+          streamsOutput.textContent = "TMDB no proporciona un identificador IMDb para este título.";
+          streamsButton.disabled = false;
+          return;
+        }
+        if (!w.NotflixStremio) {
+          streamsOutput.textContent = "El módulo de complementos Stremio no está disponible.";
+          streamsButton.disabled = false;
+          return;
+        }
+        streamsOutput.textContent = "Consultando complementos para " + external.imdb_id + "…";
+        w.NotflixStremio.getStreams(resourceType, external.imdb_id, 1, 1, function (streamError, streams, warnings) {
+          streamsOutput.innerHTML = "";
+          if (streamError) {
+            streamsOutput.textContent = streamError.message;
+          } else if (!streams.length) {
+            streamsOutput.textContent = "Los complementos no han devuelto fuentes para este título.";
+          } else {
+            var heading = d.createElement("p");
+            heading.className = "catalog-meta";
+            heading.textContent = streams.length + " fuente(s) recibidas.";
+            streamsOutput.appendChild(heading);
+            streams.forEach(function (stream) {
+              var row = d.createElement("div");
+              var label = d.createElement("p");
+              var details = d.createElement("p");
+              row.className = "catalog-stream";
+              label.className = "catalog-meta";
+              label.textContent = (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "");
+              details.className = "catalog-overview";
+              details.textContent = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent (no reproducible directamente en webOS)" : ""].filter(Boolean).join(" · ");
+              row.appendChild(label);
+              if (details.textContent) { row.appendChild(details); }
+              if (stream.url && /^https?:\/\//i.test(stream.url)) {
+                var play = d.createElement("button");
+                play.className = "catalog-select";
+                play.textContent = "Reproducir";
+                play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url); });
+                row.appendChild(play);
+              } else {
+                var unsupported = d.createElement("p");
+                unsupported.className = "catalog-overview";
+                unsupported.textContent = "Sin URL HTTP directa: el reproductor webOS no puede abrir esta fuente.";
+                row.appendChild(unsupported);
+              }
+              streamsOutput.appendChild(row);
+            });
+            if (warnings && warnings.length) {
+              var warning = d.createElement("p");
+              warning.className = "catalog-overview";
+              warning.textContent = "Avisos: " + warnings.join(" | ");
+              streamsOutput.appendChild(warning);
+            }
+          }
+          streamsButton.disabled = false;
+          w.NotflixRemote.refresh();
+        });
+      });
+    });
+    card.appendChild(streamsButton);
+    card.appendChild(streamsOutput);
     card.appendChild(back);
     node.appendChild(card);
     status("Ficha de TMDB.");
