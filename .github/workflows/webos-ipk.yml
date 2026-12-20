@@ -47,7 +47,7 @@ jobs:
       - name: Cache ARMv7 torrent engine build dependencies
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/notflix-torrent-build
+          path: .cache/notflix-torrent-build
           key: webos-nuvio-engine-${{ hashFiles('webos/native/**') }}
           restore-keys: |
             webos-nuvio-engine-
@@ -55,7 +55,7 @@ jobs:
       - name: Build Nuvio Engine for ARMv7 webOS
         shell: bash
         run: |
-          SC_BUILD="$RUNNER_TEMP/notflix-torrent-build" bash webos/native/build-engine.sh webos-service/bin
+          SC_BUILD="$GITHUB_WORKSPACE/.cache/notflix-torrent-build" bash webos/native/build-engine.sh webos-service/bin
           test -x webos-service/bin/sc-engine
           file webos-service/bin/sc-engine
 
