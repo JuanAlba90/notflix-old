@@ -7,15 +7,26 @@
 
   function getApiKey() {
     try {
-      return String(w.localStorage.getItem("notflix.webos.tmdb.apiKey") || "").replace(/^\s+|\s+$/g, "");
+      return String(w.localStorage.getItem("notflix.webos.tmdb.apiKey") || "").replace(/^\\s+|\\s+$/g, "");
     } catch (ignore) {
       return "";
     }
   }
 
-  function setRailMessage(id, value) {\n    var root = d.getElementById(id);\n    var message;\n    if (!root) return;\n    root.innerHTML = "";\n    message = d.createElement("p");\n    message.className = "home-rail-status";\n    message.textContent = value;\n    root.appendChild(message);\n  }\n\n  function setStatus(id, value) {
+  function setStatus(id, value) {
     var element = d.getElementById(id);
     if (element) element.textContent = value;
+  }
+
+  function setRailMessage(id, value) {
+    var root = d.getElementById(id);
+    var message;
+    if (!root) return;
+    root.innerHTML = "";
+    message = d.createElement("p");
+    message.className = "home-rail-status";
+    message.textContent = value;
+    root.appendChild(message);
   }
 
   function showSettingsButton() {
@@ -26,6 +37,12 @@
   function request(endpoint, callback) {
     var xhr = new XMLHttpRequest();
     var key = getApiKey();
+    var finished = false;
+    function done(error, data) {
+      if (finished) return;
+      finished = true;
+      callback(error, data);
+    }
     xhr.open("GET", API + endpoint + "?api_key=" + encodeURIComponent(key) + "&language=es-ES&include_adult=false", true);
     xhr.timeout = 15000;
     xhr.onreadystatechange = function () {
@@ -93,10 +110,7 @@
       count += 1;
     }
     if (!count) {
-      var empty = d.createElement("p");
-      empty.className = "home-rail-status";
-      empty.textContent = "No hay carteles disponibles en este momento.";
-      root.appendChild(empty);
+      setRailMessage(id, "No hay carteles disponibles en este momento.");
     }
     if (w.NotflixRemote && w.NotflixRemote.refresh) w.NotflixRemote.refresh();
   }
@@ -122,8 +136,10 @@
   }
 
   function configurePrompt() {
-    setStatus("home-movies-status", "Configura tu API key de TMDB para cargar recomendaciones.");\n    setRailMessage("home-trending", "Añade tu clave TMDB para ver las películas que son tendencia.");
-    setStatus("home-series-status", "La clave se guarda localmente en el televisor.");\n    setRailMessage("home-series", "Tus series populares aparecerán aquí.");
+    setStatus("home-movies-status", "Configura tu API key de TMDB para cargar recomendaciones.");
+    setRailMessage("home-trending", "Añade tu clave TMDB para ver las películas que son tendencia.");
+    setStatus("home-series-status", "La clave se guarda localmente en el televisor.");
+    setRailMessage("home-series", "Tus series populares aparecerán aquí.");
     showSettingsButton();
   }
 
@@ -154,6 +170,7 @@
       var results;
       if (error) {
         setStatus("home-movies-status", error.message);
+        setRailMessage("home-trending", error.message);
         showSettingsButton();
         return;
       }
@@ -167,6 +184,7 @@
       var results;
       if (error) {
         setStatus("home-series-status", error.message);
+        setRailMessage("home-series", error.message);
         showSettingsButton();
         return;
       }
