@@ -1,0 +1,130 @@
+(function (w, d) {
+  "use strict";
+  var KEY = "notflix.webos.stremioAddons.v1";
+  var MAX_RESULTS = 30;
+  function trim(v) { return String(v || "").replace(/^\s+|\s+$/g, ""); }
+  function validHttp(v) { return /^https?:\/\//i.test(v); }
+  function read() {
+    try { var a = JSON.parse(w.localStorage.getItem(KEY) || "[]"); return Object.prototype.toString.call(a) === "[object Array]" ? a : []; }
+    catch (e) { return []; }
+  }
+  function save(a) {
+    try { w.localStorage.setItem(KEY, JSON.stringify(a)); return true; }
+    catch (e) { return false; }
+  }
+  function request(url, done) {
+    var xhr = new XMLHttpRequest(), ended = false;
+    function finish(err, value) { if (ended) { return; } ended = true; done(err, value); }
+    xhr.open("GET", url, true);
+    xhr.timeout = 20000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) { return; }
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try { finish(null, JSON.parse(xhr.responseText)); }
+        catch (e) { finish(new Error("La respuesta no es JSON válido.")); }
+      } else { finish(new Error("HTTP " + xhr.status + " al consultar el complemento.")); }
+    };
+    xhr.onerror = function () { finish(new Error("Error de red o CORS. El servidor debe permitir solicitudes desde webOS.")); };
+    xhr.ontimeout = function () { finish(new Error("El complemento ha tardado demasiado en responder.")); };
+    try { xhr.send(null); } catch (e) { finish(e); }
+  }
+  function normalizeUrl(raw) {
+    var url = trim(raw);
+    if (!url) { throw new Error("Introduce la URL del manifiesto."); }
+    if (!/^https?:\/\//i.test(url)) { url = "https://" + url; }
+    if (!/\/manifest\.json(?:\?|$)/i.test(url)) { url = url.replace(/\/$/, "") + "/manifest.json"; }
+    return url;
+  }
+  function hasStreamResource(manifest) {
+    var resources = manifest.resources || [], i, r;
+    for (i = 0; i < resources.length; i += 1) {
+      r = resources[i];
+      if ((typeof r === "string" ? r : r && r.name) === "stream") { return true; }
+    }
+    return false;
+  }
+  function render() {
+    var node = d.getElementById("stremio-addon-list"), items = read(), i;
+    if (!node) { return; }
+    node.innerHTML = "";
+    if (!items.length) { node.textContent = "No hay complementos Stremio instalados."; return; }
+    for (i = 0; i < items.length; i += 1) {
+      (function (item, index) {
+        var row = d.createElement("li"), name = d.createElement("span"), meta = d.createElement("p"), remove = d.createElement("button");
+        name.className = "repo-name"; name.textContent = item.name || item.url;
+        meta.className = "repo-meta"; meta.textContent = "v" + (item.version || "?") + " · " + item.url;
+        remove.className = "repo-remove"; remove.textContent = "Eliminar";
+        remove.addEventListener("click", function () { var list = read(); list.splice(index, 1); save(list); render(); w.NotflixRemote.refresh(); });
+        row.appendChild(name); row.appendChild(meta); row.appendChild(remove); node.appendChild(row);
+      }(items[i], i));
+    }
+    w.NotflixRemote.refresh();
+  }
+  function add() {
+    var input = d.getElementById("stremio-addon-url"), status = d.getElementById("stremio-addon-status"), url;
+    try { url = normalizeUrl(input.value); } catch (e) { status.textContent = e.message; return; }
+    var list = read(), i;
+    for (i = 0; i < list.length; i += 1) { if (list[i].url === url) { status.textContent = "Ese complemento ya está instalado."; return; } }
+    status.textContent = "Descargando manifiesto Stremio…";
+    request(url, function (error, manifest) {
+      if (error) { status.textContent = "No se pudo instalar: " + error.message; return; }
+      if (!manifest || !manifest.id || !manifest.name || !manifest.version || !hasStreamResource(manifest)) {
+        status.textContent = "Manifiesto no compatible: se requiere id, name, version y recurso stream.";
+        return;
+      }
+      var types = manifest.types || [];
+      if (types.indexOf("movie") < 0 && types.indexOf("series") < 0) {
+        status.textContent = "El complemento no declara soporte para películas ni series.";
+        return;
+      }
+      list.push({ url: url, id: manifest.id, name: manifest.name, version: manifest.version, types: types, resources: manifest.resources || [] });
+      if (!save(list)) { status.textContent = "No hay espacio suficiente en el almacenamiento del televisor."; return; }
+      input.value = "";
+      render();
+      status.textContent = "Instalado: " + manifest.name + ".";
+    });
+  }
+  function encodePath(value) {
+    return encodeURIComponent(String(value)).replace(/[!'()*]/g, function (c) { return "%" + c.charCodeAt(0).toString(16).toUpperCase(); });
+  }
+  function streamUrl(addon, type, id) {
+    var base = addon.url.substring(0, addon.url.indexOf("/manifest.json"));
+    var query = addon.url.indexOf("?") >= 0 ? addon.url.substring(addon.url.indexOf("?")) : "";
+    return base + "/stream/" + type + "/" + encodePath(id) + ".json" + query;
+  }
+  function getStreams(type, imdbId, season, episode, done) {
+    var addons = read(), eligible = [], i, pending, results = [], errors = [];
+    var resourceType = type === "tv" ? "series" : "movie";
+    for (i = 0; i < addons.length; i += 1) {
+      if (addons[i].types.indexOf(resourceType) >= 0) { eligible.push(addons[i]); }
+    }
+    if (!eligible.length) { done(new Error("No hay complementos instalados compatibles con " + resourceType + ".")); return; }
+    pending = eligible.length;
+    eligible.forEach(function (addon) {
+      var mediaId = resourceType === "series" ? imdbId + ":" + (season || 1) + ":" + (episode || 1) : imdbId;
+      request(streamUrl(addon, resourceType, mediaId), function (error, payload) {
+        if (error) { errors.push(addon.name + ": " + error.message); }
+        else {
+          var streams = payload && payload.streams;
+          if (Object.prototype.toString.call(streams) === "[object Array]") {
+            streams.slice(0, MAX_RESULTS).forEach(function (stream) {
+              stream._addonName = addon.name;
+              results.push(stream);
+            });
+          }
+        }
+        pending -= 1;
+        if (!pending) {
+          if (!results.length && errors.length) { done(new Error(errors.join(" | "))); }
+          else { done(null, results, errors); }
+        }
+      });
+    });
+  }
+  function init() {
+    var button = d.getElementById("stremio-addon-add");
+    if (button) { button.addEventListener("click", add); }
+    render();
+  }
+  w.NotflixStremio = { init: init, render: render, getStreams: getStreams };
+}(window, document));
