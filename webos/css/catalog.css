@@ -52,3 +52,9 @@
 .stremio-catalog-panel .catalog-select,.stremio-catalog-panel .type-button{margin:0 12px 12px 0}
 @media(max-width:1100px){#catalog-results .catalog-card,#stremio-catalog-results .catalog-card{width:calc(25% - 16px);flex:0 0 calc(25% - 16px);-webkit-flex:0 0 calc(25% - 16px);margin-right:16px}}
 @media(max-width:760px){#catalog-results .catalog-card,#stremio-catalog-results .catalog-card{width:calc(33.333% - 14px);flex:0 0 calc(33.333% - 14px);-webkit-flex:0 0 calc(33.333% - 14px);margin-right:14px}}
+
+/* Netflix-style horizontal poster rails: arrows move across the row. */
+#catalog-results,#stremio-catalog-results{flex-wrap:nowrap;-webkit-flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:0 0 14px;white-space:normal}
+#catalog-results .catalog-card,#stremio-catalog-results .catalog-card{width:calc(16.666% - 20px);min-width:190px;flex:0 0 calc(16.666% - 20px);-webkit-flex:0 0 calc(16.666% - 20px)}
+#catalog-results .catalog-detail,#stremio-catalog-results .catalog-detail{min-width:100%;width:100%;flex:0 0 100%;-webkit-flex:0 0 100%}
+#catalog-results>.primary-button,#stremio-catalog-results>.primary-button{flex:0 0 auto;-webkit-flex:0 0 auto}
