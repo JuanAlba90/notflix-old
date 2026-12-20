@@ -1,8 +1,17 @@
-# Notflix para webOS TV — 0.9.0
+# Notflix para webOS TV — 0.10.0
 
 Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 
-Esta versión incorpora la primera integración del protocolo de complementos Stremio. No equivale todavía a la reproducción BitTorrent de Android: en webOS solo se pueden abrir fuentes con URL HTTP/HTTPS directa.
+Esta versión amplía la integración Stremio con navegación de catálogos. No equivale todavía a la reproducción BitTorrent de Android: en webOS solo se pueden abrir fuentes con URL HTTP/HTTPS directa.
+
+## Cambios de 0.10.0
+
+- Permite instalar complementos Stremio que declaren `catalog`, además de complementos `stream`.
+- Añade un acceso de instalación directa a Nuvio Catalog Addon con idioma español y región ES.
+- Muestra los catálogos de películas y series en Buscar, con resultados, filtros `search`/`genre` cuando el catálogo los declara y paginación mediante `skip`.
+- Conserva la configuración codificada en la ruta del manifiesto al construir las peticiones `/catalog/...`.
+- Permite consultar fuentes Stremio desde una ficha de catálogo; intenta resolver IDs `tmdb:` a IMDb mediante la API key TMDB configurada.
+- Mejora el diagnóstico de fallos XHR con estado 0 (red/CORS/TLS).
 
 ## Cambios de 0.9.0
 
@@ -35,10 +44,14 @@ Esta versión incorpora la primera integración del protocolo de complementos St
 
 ## Complementos Stremio
 
-1. En Ajustes → Complementos Stremio, introduce la URL del `manifest.json` del complemento. Los parámetros de configuración incluidos en la ruta (como los de Torrentio) se conservan.
-2. En Buscar, abre la ficha de una película o serie y pulsa **Buscar fuentes en complementos**.
-3. Notflix obtiene el IMDb ID desde TMDB y consulta el recurso `stream` de cada complemento instalado que declare soporte para ese tipo.
-4. Las fuentes que incluyan una URL HTTP/HTTPS directa muestran el botón **Reproducir**.
+1. En Ajustes → Complementos Stremio, utiliza **Instalar Nuvio Catalog Addon (España)** o introduce la URL de un `manifest.json`. También se mantiene el acceso de instalación de Torrentio.
+2. En Buscar, elige cualquiera de los catálogos que aparecen bajo **Catálogos de complementos**. Los catálogos que declaren `search` o `genre` permiten filtrar; la paginación utiliza `skip`.
+3. Abre un resultado para ver sus detalles. Si hay identificador IMDb, o puede resolverse desde un ID `tmdb:` usando la API key TMDB, puedes consultar los complementos de fuentes.
+
+Los parámetros de configuración incluidos en la ruta del manifiesto (como los de Torrentio y Nuvio) se conservan al formar las peticiones.
+
+4. Para fuentes de reproducción, en Ajustes → Complementos Stremio instala el complemento correspondiente. En la ficha, pulsa **Buscar fuentes en complementos**.
+5. Notflix consulta el recurso `stream` de cada complemento instalado que declare soporte para ese tipo. Las fuentes que incluyan una URL HTTP/HTTPS directa muestran el botón **Reproducir**.
 
 La integración implementa el transporte HTTP básico de complementos Stremio. No implementa el protocolo BitTorrent, conversión de infoHash/magnet a vídeo, DRM, ni cabeceras HTTP personalizadas en el reproductor. Las fuentes sin URL directa se muestran como no reproducibles. La conexión también está sujeta a CORS del servidor del complemento; algunos servicios pueden rechazar peticiones desde el navegador del televisor. Para series se consulta inicialmente la temporada 1, episodio 1.
 
