@@ -32,9 +32,9 @@
   }
   function escapeText(value) { return String(value || ""); }
   function render(items) {
-    var node = byId("catalog-results");
-    var i;
+    var node = byId("catalog-results"), i;
     node.innerHTML = "";
+    node.className = "catalog-poster-grid";
     if (!items.length) {
       node.textContent = "No se han encontrado resultados.";
       w.NotflixRemote.refresh();
@@ -42,15 +42,13 @@
     }
     for (i = 0; i < items.length; i += 1) {
       (function (item) {
-        var card = d.createElement("div");
-        var poster = d.createElement("img");
-        var copy = d.createElement("div");
-        var title = d.createElement("h3");
-        var meta = d.createElement("p");
-        var overview = d.createElement("p");
         var button = d.createElement("button");
+        var poster = d.createElement("img");
         var date = item.release_date || item.first_air_date || "";
-        card.className = "catalog-card";
+        button.className = "catalog-poster";
+        button.type = "button";
+        button.setAttribute("aria-label", escapeText(item.title || item.name || "Abrir título"));
+        button.setAttribute("title", escapeText(item.title || item.name || ""));
         if (item.poster_path) {
           poster.src = "https://image.tmdb.org/t/p/w342" + item.poster_path;
           poster.alt = "";
@@ -58,13 +56,7 @@
           poster.className = "poster-missing";
           poster.alt = "Sin cartel";
         }
-        title.textContent = escapeText(item.title || item.name || "Sin título");
-        meta.className = "catalog-meta";
-        meta.textContent = (type === "movie" ? "Película" : "Serie") + (date ? " · " + date.substring(0, 4) : "");
-        overview.className = "catalog-overview";
-        overview.textContent = escapeText(item.overview || "Sin sinopsis disponible.");
-        button.className = "catalog-select";
-        button.textContent = "Ver ficha";
+        button.appendChild(poster);
         button.addEventListener("click", function () {
           var detailType = type;
           var detailUrl = "https://api.themoviedb.org/3/" + detailType + "/" + item.id +
@@ -75,16 +67,10 @@
             showDetail(detail, detailType);
           });
         });
-        copy.appendChild(title);
-        copy.appendChild(meta);
-        copy.appendChild(overview);
-        copy.appendChild(button);
-        card.appendChild(poster);
-        card.appendChild(copy);
-        node.appendChild(card);
+        node.appendChild(button);
       }(items[i]));
     }
-    status(items.length + " resultado(s).");
+    status(items.length + " resultado(s). Selecciona una carátula.");
     w.NotflixRemote.refresh();
   }
   function showDetail(item, detailType) {
