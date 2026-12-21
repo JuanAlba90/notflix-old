@@ -139,10 +139,11 @@
     xhr.ontimeout = function () { finish(new Error("El torrent tardó demasiado en preparar el vídeo.")); };
     try { xhr.send(null); } catch (error) { finish(new Error(error.message)); }
   }
-  function open(stream, callback) {
+  function open(stream, callback, progress) {
     var hash = hashFromStream(stream || {});
     var index = parseInt(stream && (stream.fileIdx != null ? stream.fileIdx : stream.file_idx), 10);
     var trackers, query, localUrl, prepareUrl;
+    function report(message) { if (typeof progress === "function") progress(message); }
     if (!hash) {
       callback(new Error("El complemento no ha proporcionado un infoHash válido."));
       return;
@@ -152,13 +153,31 @@
     query = trackers.map(function (tracker) { return "tr=" + encodeURIComponent(tracker); }).join("&");
     localUrl = BRIDGE + hash + "/" + index + (query ? "?" + query : "");
     prepareUrl = BRIDGE + "prepare/" + hash + "/" + index + (query ? "?" + query : "");
+    report("Iniciando el servicio local del motor…");
     callService("start", {}, function (error) {
       if (error) return callback(error);
+      report("Servicio activo. Obteniendo metadatos y preparando el archivo torrent…");
       prepareStream(prepareUrl, function (prepareError) {
         if (prepareError) return callback(prepareError);
+        report("Archivo preparado. Abriendo el reproductor…");
         callback(null, localUrl);
       });
     });
+  }
+  function getStats(callback) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", BRIDGE + "stats.json", true);
+    xhr.timeout = 4000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try { callback(null, JSON.parse(xhr.responseText || "{}")); }
+        catch (error) { callback(error); }
+      } else callback(new Error("HTTP " + xhr.status));
+    };
+    xhr.onerror = function () { callback(new Error("No se pudo consultar el estado del motor torrent.")); };
+    xhr.ontimeout = function () { callback(new Error("Tiempo agotado al consultar el motor torrent.")); };
+    try { xhr.send(null); } catch (error) { callback(error); }
   }
   function stop() {
     callService("stop", {}, function () {});
@@ -182,5 +201,5 @@
       });
     });
   }
-  w.NotflixTorrent = { open: open, stop: stop, check: check };
+  w.NotflixTorrent = { open: open, stop: stop, check: check, getStats: getStats };
 }(window));
