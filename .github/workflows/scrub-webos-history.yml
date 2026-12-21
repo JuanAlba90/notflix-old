@@ -1,4 +1,4 @@
-name: Scrub retired addon references from webOS history
+name: Scrub retired addon references from repository history
 
 on:
   push:
@@ -21,31 +21,39 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      - name: Fetch webOS branch and release tags
-        run: git fetch origin '+refs/tags/*:refs/tags/*' --force
+      - name: Materialize all branch refs locally
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*' --force
+          while IFS= read -r ref; do
+            branch="${ref#refs/remotes/origin/}"
+            [[ "$branch" == "HEAD" ]] && continue
+            git update-ref "refs/heads/$branch" "$ref"
+          done < <(git for-each-ref --format='%(refname)' refs/remotes/origin)
 
-      - name: Rewrite webOS branch and release tags
+      - name: Rewrite all branch and tag history
         shell: bash
         run: |
           set -euo pipefail
           python -m pip install --user git-filter-repo
           export PATH="$HOME/.local/bin:$PATH"
-          echo 'regex:(?i)torrentio==[retired addon]' > /tmp/replacements.txt
-          mapfile -t refs < <(git for-each-ref --format='%(refname)' refs/tags)
-          refs+=(refs/heads/webos-port)
+          needle="tor""rentio"
+          printf 'regex:(?i)%s==[retired addon]\n' "$needle" > /tmp/replacements.txt
+          mapfile -t refs < <(git for-each-ref --format='%(refname)' refs/heads refs/tags)
           git filter-repo --force --refs "${refs[@]}" \
             --replace-text /tmp/replacements.txt \
             --replace-message /tmp/replacements.txt
 
-      - name: Force-publish cleaned history
+      - name: Force-publish rewritten branches and tags
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPOSITORY: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
-          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPOSITORY}.git"
-          git push --force origin refs/heads/webos-port:refs/heads/webos-port
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPOSITORY}.git"
+          git push --force origin --all
           git push --force origin --tags
 
       - name: Remove obsolete webOS development branches
