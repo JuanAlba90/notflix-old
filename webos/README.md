@@ -1,6 +1,6 @@
 # Notflix para webOS TV — 0.11.2
 
-Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
+Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.\n\nVersión de desarrollo: 0.11.2.
 
 ## Novedades de 0.11.2
 
