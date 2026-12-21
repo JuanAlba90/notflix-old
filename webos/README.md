@@ -1,8 +1,13 @@
-# Notflix para webOS TV — 0.11.1
+# Notflix para webOS TV — 0.11.2
 
 Port independiente de Notflix para televisores LG webOS 4.x / Chromium 53.
 
-## Novedades de 0.11.1
+## Novedades de 0.11.2
+
+- Rediseña Explorar con secciones separadas de películas y series y filas horizontales de carátulas, sin nubes de botones.
+- Sustituye las tarjetas de resultados por selección directa de carátulas.
+- Hace visible el inicio de la preparación BitTorrent, muestra errores que antes quedaban ocultos y expone estadísticas de pares/descarga durante la espera.
+- Añade diagnóstico de espera prolongada y códigos de error del reproductor.
 
 - Añade teclado remoto desde un móvil Android o iOS conectado a la misma red local.
 - El emparejamiento utiliza un PIN temporal de seis cifras, un token aleatorio de sesión, límite de intentos y caducidad automática a los diez minutos.
