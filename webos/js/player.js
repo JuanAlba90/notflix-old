@@ -22,6 +22,10 @@
     if (!w.NotflixTorrent || !w.NotflixTorrent.getStats) return;
     w.NotflixTorrent.getStats(function (error, data) {
       if (error || !data || (!torrentActive && !preparingTorrent)) return;
+      if (!data.stats) {
+        if (preparingTorrent) status("Preparando torrent · esperando la primera respuesta del motor…");
+        return;
+      }
       var stats = data.stats || {};
       var rate = Number(stats.downBps || 0);
       var peers = Number(stats.peers || 0);
@@ -87,6 +91,7 @@
       preparingTorrent = false;
       if (error) {
         if (statsTimer) { clearInterval(statsTimer); statsTimer = null; }
+        w.NotflixTorrent.stop();
         status("No se pudo preparar esta fuente torrent: " + error.message);
         return;
       }
