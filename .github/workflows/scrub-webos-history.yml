@@ -22,7 +22,7 @@ jobs:
           fetch-tags: true
 
       - name: Fetch webOS branch and release tags
-        run: git fetch origin '+refs/heads/webos-port:refs/heads/webos-port' '+refs/tags/*:refs/tags/*' --force
+        run: git fetch origin '+refs/tags/*:refs/tags/*' --force
 
       - name: Rewrite webOS branch and release tags
         shell: bash
