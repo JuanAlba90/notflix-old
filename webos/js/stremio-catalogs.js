@@ -34,6 +34,8 @@
     var series = node("button", selectedType === "series" ? "type-button selected" : "type-button", "Series");
     var entries = [], i, entry;
     root.innerHTML = "";
+    root.style.display = "block";
+    byId("stremio-catalog-results").innerHTML = "";
     movies.addEventListener("click", function () { if (selectedType !== "movie") { selectedType = "movie"; renderCatalogList(); } });
     series.addEventListener("click", function () { if (selectedType !== "series") { selectedType = "series"; renderCatalogList(); } });
     tabs.appendChild(movies); tabs.appendChild(series); root.appendChild(tabs);
@@ -101,6 +103,7 @@
   }
   function showMeta(meta) {
     var root = byId("stremio-catalog-results"), card = node("div", "catalog-detail");
+    byId("stremio-catalog-list").style.display = "none";
     root.innerHTML = "";
     card.appendChild(node("h2", "", meta.name || "Sin título"));
     card.appendChild(node("p", "catalog-meta", (current.catalog.type === "series" ? "Serie" : "Película") +
