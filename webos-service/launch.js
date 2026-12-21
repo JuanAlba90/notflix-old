@@ -328,8 +328,8 @@ function dropOtherTorrents(hash) {
 function handleRequest(request, response) {
   lastUse = Date.now();
   var parsed = url.parse(request.url, true);
-  if (parsed.pathname === "/health") return sendJson(response, { ok: true, version: "0.11.1", engine: !!engine });
-  if (parsed.pathname === "/stats.json") return sendJson(response, { running: !!engine, torrents: Object.keys(torrents).length });
+  if (parsed.pathname === "/health") return sendJson(response, { ok: true, version: "0.11.2", engine: !!engine });
+  if (parsed.pathname === "/stats.json") return sendJson(response, { running: !!engine, torrents: Object.keys(torrents).length, stats: engine && engine.stats ? engine.stats : null });
   var prepareOnly = parsed.pathname.indexOf("/prepare/") === 0;
   var addressUrl = prepareOnly
     ? "/" + parsed.pathname.substring(9) + (parsed.search || "")
@@ -502,4 +502,4 @@ setInterval(function () {
     log("stopping idle torrent engine");
     stopEngine();
   }
-}, 30000);
+}, 5000);

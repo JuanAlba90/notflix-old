@@ -58,3 +58,38 @@
 #catalog-results .catalog-card,#stremio-catalog-results .catalog-card{width:calc(16.666% - 20px);min-width:190px;flex:0 0 calc(16.666% - 20px);-webkit-flex:0 0 calc(16.666% - 20px)}
 #catalog-results .catalog-detail,#stremio-catalog-results .catalog-detail{min-width:100%;width:100%;flex:0 0 100%;-webkit-flex:0 0 100%}
 #catalog-results>.primary-button,#stremio-catalog-results>.primary-button{flex:0 0 auto;-webkit-flex:0 0 auto}
+
+/* Poster-first browse experience: no text cards or per-item action buttons. */
+.catalog-browse-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.catalog-browse-heading h2{margin:0;font-size:30px}
+.catalog-browse-heading .eyebrow{margin:0 0 7px;color:#e50914;font-size:13px;font-weight:800;letter-spacing:2px}
+#stremio-catalog-list{display:block;width:100%}
+.catalog-type-tabs{display:flex;align-items:center;margin:14px 0 26px}
+.catalog-type-tabs .type-button{min-width:150px;margin:0 12px 0 0}
+.catalog-shelf{display:block;width:100%;margin:0 0 30px}
+.catalog-shelf-title{font-size:23px;margin:0 0 13px}
+.catalog-rail{display:flex;display:-webkit-box;display:-webkit-flex;flex-wrap:nowrap;-webkit-flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;width:100%;padding:5px 5px 18px;white-space:nowrap}
+.catalog-poster{display:block;position:relative;flex:0 0 150px;-webkit-flex:0 0 150px;width:150px;height:225px;padding:0;margin:0 15px 0 0;border:0;border-radius:7px;overflow:hidden;background:#202020;box-shadow:0 3px 12px rgba(0,0,0,.4)}
+.catalog-poster img{display:block;width:100%;height:100%;object-fit:cover;border:0}
+.catalog-poster:focus{z-index:2;outline:4px solid #fff;outline-offset:2px;transform:scale(1.055);box-shadow:0 8px 22px rgba(0,0,0,.8)}
+#stremio-catalog-results{display:block;overflow:visible;padding:0;margin-top:8px;white-space:normal}
+#stremio-catalog-results .catalog-detail{display:block;width:100%;min-width:0;max-width:100%;margin:0 0 24px}
+#stremio-catalog-results .catalog-stream-results{display:block}
+#catalog-results.catalog-poster-grid{display:flex;display:-webkit-box;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap;overflow:visible;padding:0;white-space:normal}
+#catalog-results.catalog-poster-grid .catalog-poster{margin:0 18px 22px 0}
+#catalog-results.catalog-poster-grid .catalog-detail{width:100%;flex:0 0 100%;-webkit-flex:0 0 100%}
+.home-poster-title{display:none!important}
+
+#catalog-results.catalog-detail-mode{display:block;overflow:visible;padding:0;white-space:normal}
+#catalog-results.catalog-detail-mode .catalog-detail{display:block;width:100%;min-width:0;flex:none;margin:0 0 22px}
+#catalog-results.catalog-detail-mode .catalog-stream-results{display:block;clear:both}
+
+/* Home rails use the same poster-only language as Explore. */
+.home-rail{display:flex;display:-webkit-box;display:-webkit-flex;flex-wrap:nowrap;-webkit-flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:5px 5px 18px;white-space:nowrap}
+.home-poster{display:block;position:relative;flex:0 0 150px;-webkit-flex:0 0 150px;width:150px;height:225px;padding:0;margin:0 15px 0 0;border:0;border-radius:7px;overflow:hidden;background:#202020}
+.home-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.home-poster:focus{z-index:2;outline:4px solid #fff;outline-offset:2px;transform:scale(1.055)}
+.home-section-heading{display:flex;align-items:baseline;justify-content:space-between}
+.home-section-heading h2{margin-bottom:13px}
+.home-status{color:#777;font-size:14px}
+.home-rail-status{color:#aaa;padding:18px}
