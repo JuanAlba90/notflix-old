@@ -79,3 +79,7 @@
 #catalog-results.catalog-poster-grid .catalog-poster{margin:0 18px 22px 0}
 #catalog-results.catalog-poster-grid .catalog-detail{width:100%;flex:0 0 100%;-webkit-flex:0 0 100%}
 .home-poster-title{display:none!important}
+
+#catalog-results.catalog-detail-mode{display:block;overflow:visible;padding:0;white-space:normal}
+#catalog-results.catalog-detail-mode .catalog-detail{display:block;width:100%;min-width:0;flex:none;margin:0 0 22px}
+#catalog-results.catalog-detail-mode .catalog-stream-results{display:block;clear:both}
