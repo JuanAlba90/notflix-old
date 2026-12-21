@@ -2,7 +2,7 @@
   "use strict";
   var current = null, currentExtra = {}, lastMetas = [], selectedType = "movie";
   function byId(id) { return d.getElementById(id); }
-  function clean(v) { return String(v || "").replace(/^\\s+|\\s+$/g, ""); }
+  function clean(v) { return String(v || "").replace(/^\s+|\s+$/g, ""); }
   function node(tag, cls, value) {
     var el = d.createElement(tag);
     if (cls) el.className = cls;
@@ -75,9 +75,9 @@
     w.NotflixRemote.refresh();
   }
   function resolveImdb(meta, done) {
-    var direct = meta.imdb_id || (/^tt\\d+$/.test(meta.id || "") ? meta.id : "");
+    var direct = meta.imdb_id || (/^tt\d+$/.test(meta.id || "") ? meta.id : "");
     if (direct) { done(null, direct); return; }
-    var match = /^tmdb:(\\d+)$/.exec(meta.id || "");
+    var match = /^tmdb:(\d+)$/.exec(meta.id || "");
     var key = "";
     try { key = w.localStorage.getItem("notflix.webos.tmdb.apiKey") || ""; } catch (ignore) {}
     if (!match || !key) { done(new Error("No hay IMDb ID y no se ha configurado una API key TMDB para resolverlo.")); return; }
@@ -130,7 +130,7 @@
               row.appendChild(node("p", "catalog-meta", (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "")));
               var details = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", isTorrent(stream) ? "BitTorrent" : "HTTP"].filter(Boolean).join(" · ");
               if (details) row.appendChild(node("p", "catalog-overview", details));
-              if (stream.url && /^https?:\\/\\//i.test(stream.url)) {
+              if (stream.url && /^https?:\/\//i.test(stream.url)) {
                 var play = node("button", "catalog-select", "Reproducir");
                 play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url); });
                 row.appendChild(play);
