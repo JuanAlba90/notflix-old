@@ -1,0 +1,58 @@
+name: Scrub retired addon references from webOS history
+
+on:
+  push:
+    branches:
+      - webos-port
+    paths:
+      - .github/workflows/scrub-webos-history.yml
+
+permissions:
+  contents: write
+
+jobs:
+  scrub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout complete repository
+        uses: actions/checkout@v4
+        with:
+          ref: webos-port
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Fetch all branch refs
+        run: git fetch origin '+refs/heads/*:refs/heads/*' --force --tags
+
+      - name: Rewrite webOS branch and release tags
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --user git-filter-repo
+          echo 'regex:(?i)torrentio==[retired addon]' > /tmp/replacements.txt
+          git filter-repo --force --refs refs/heads/webos-port 'refs/tags/*' \
+            --replace-text /tmp/replacements.txt \
+            --replace-message /tmp/replacements.txt
+
+      - name: Force-publish cleaned history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPOSITORY}.git"
+          git push --force origin refs/heads/webos-port:refs/heads/webos-port
+          git push --force origin --tags
+
+      - name: Remove obsolete webOS development branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPOSITORY}.git"
+          for branch in feature/mobile-keyboard feature/webos-explore-player webos-0.10.2-addon-compat webos-netflix-ui; do
+            git push origin --delete "$branch" || true
+          done
